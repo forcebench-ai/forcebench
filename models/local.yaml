@@ -12,6 +12,37 @@
 # model and memory): a hardware model, never a machine's name. Unset while unknown.
 
 models:
+  # ---------------------------------------------------------------- Qwen4 35B-A3B (MoE)
+  # Qwen's own FP8 release; vLLM requantises the MoE experts to MXFP4 as it loads them, so the
+  # model fits one 32 GB card. Thinking is set by reasoning_effort (off, low, high, xhigh), and
+  # Qwen's thinking-mode sampling is used at every level, as on the other Qwen configurations.
+  - id: qwen4-35b-a3b-fp8-mxfp4
+    provider: direct-qwen4-35b
+    endpoint_model: qwen4-35b-a3b
+    proxy_model: qwen4-35b-a3b
+    display: Qwen4 35B-A3B
+    model_id: qwen4-35b-a3b
+    developer: qwen
+    family: Qwen4
+    base_model: Qwen4-35B-A3B
+    quant: FP8, MXFP4 experts
+    engine: vLLM
+    hardware: 1× NVIDIA GeForce RTX 5090 (32 GB)
+    context: 262144
+    notes: >-
+      Qwen's FP8 weights with the MoE experts requantised to MXFP4 on load, an NVFP4 KV cache, MTP
+      speculative decoding (3 tokens) and at most 4 concurrent requests. Speculative decoding
+      makes the server non-deterministic: the same seeded request does not repeat, even at
+      temperature 0.
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 20}
+    default_effort: high
+    efforts:
+      "off": {reasoning_effort: "off"}
+      low: {reasoning_effort: low}
+      high: {reasoning_effort: high}
+      xhigh: {reasoning_effort: xhigh}
+    effort_tiers: {"off": "off", low: low, high: high, xhigh: max}
+
   # ---------------------------------------------------------------- Qwen3.8 27B (dense)
   - id: qwen3.8-27b-awq-int4
     provider: direct-qwen27b
