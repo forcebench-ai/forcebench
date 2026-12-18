@@ -831,3 +831,58 @@ models:
       max: {chat_template_kwargs: {reasoning_effort: max}}
     effort_tiers: {low: low, medium: medium, high: high, max: max}
     notes: MiniMax's own release (HF revision 76faee1b; NVFP4 routed experts, MXFP8 attention and dense layers) on vLLM's MiniMax-M3.1 image (0.1.dev23341+g8744dd2fb), tensor-parallel over four GB10s on a switchless CX7 ring. The experts run weight-only on Marlin, the sparse attention on Triton with an fp8 KV cache; 8 concurrent requests at a 262,144-token window. The @high run's first attempt ran without drafting, its attempts 2 and 3 with the checkpoint's DSpark draft (3 tokens a step), which changes the speed, not the output distribution. Served text and image, tasks text-only.
+
+  # ---------------------------------------------------------------- Mistral 5 (NemoChonk preview)
+  # Mistral's own checkpoints on Mistral's vLLM fork (no vLLM release serves them yet), with an 11-line patch that
+  # sends GB10 (sm_121) down the fork's Hopper route: Humming MXFP4 kernels for the routed experts, Triton for the
+  # sparse attention. Reasoning has no off switch: reasoning_effort is low, high or max. Mistral's sampling.
+  - id: mistral-5-nano-mxfp4
+    provider: direct-mistral5-nano
+    endpoint_model: mistral-5-nano
+    display: Mistral 5 Nano
+    model_id: mistral-5-nano
+    developer: mistral
+    family: Mistral-5
+    base_model: Mistral-5-Nano
+    quant: MXFP4 experts, MXFP8 (as released)
+    engine: vLLM (Mistral fork)
+    hardware: 1× NVIDIA GB10, 128 GB (DGX Spark)
+    context: 1048576
+    notes: >-
+      Mistral's preview release (HF revision 734979ee; MXFP4 routed experts, part of the trunk MXFP8, the rest BF16)
+      on Mistral's NemoChonk vLLM fork (16916ca8) with vLLM's precompiled kernels; the experts on Humming, the sparse
+      attention on Triton with an fp8 KV cache. MTP speculative decoding (3 tokens), 16 concurrent requests, 1M
+      context. Speculative decoding makes the server non-deterministic. Served text and image, tasks text-only.
+    sampling: {temperature: 1.0, top_p: 1.0, min_p: 0.005}
+    default_effort: high
+    efforts:
+      low: {reasoning_effort: low}
+      high: {reasoning_effort: high}
+      max: {reasoning_effort: max}
+    effort_tiers: {low: low, high: high, max: max}
+
+  - id: mistral-5-flash-mxfp4
+    provider: direct-mistral5-flash
+    endpoint_model: mistral-5-flash
+    display: Mistral 5 Flash
+    model_id: mistral-5-flash
+    developer: mistral
+    family: Mistral-5
+    base_model: Mistral-5-Flash
+    quant: MXFP4 experts, BF16 (as released)
+    engine: vLLM (Mistral fork)
+    hardware: 4× NVIDIA GB10, 128 GB each (3× DGX Spark, 1× Gigabyte AI TOP ATOM)
+    context: 1048576
+    notes: >-
+      Mistral's preview release (HF revision 418b84aa; MXFP4 routed experts, BF16 elsewhere) on Mistral's NemoChonk
+      vLLM fork (16916ca8) with vLLM's precompiled kernels, tensor-parallel over four GB10s on a switchless CX7 ring;
+      the experts on Humming, the sparse attention on Triton with an fp8 KV cache. MTP speculative decoding
+      (3 tokens), 8 concurrent requests, 1M context. Speculative decoding makes the server non-deterministic. Served
+      text and image, tasks text-only.
+    sampling: {temperature: 1.0, top_p: 1.0, min_p: 0.005}
+    default_effort: high
+    efforts:
+      low: {reasoning_effort: low}
+      high: {reasoning_effort: high}
+      max: {reasoning_effort: max}
+    effort_tiers: {low: low, high: high, max: max}
