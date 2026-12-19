@@ -221,7 +221,7 @@ model sees. What changes is that the model has to find it.
 | Unfamiliar framework | an in-house framework invented for the task (trigger dispatch, a rules engine, a query layer), with no documentation, and one or two components that use it | a new component, written by the framework's own conventions | hidden tests that run it through the framework |
 | Predict the outcome | automation that interacts across metadata types (a trigger, a flow, a validation rule, a roll-up) and one operation | a short exact answer: a field's value, a count, the limit that breaks first | `short_answer`, with the key proven in an org (below) |
 | Impact analysis | a project and a proposed change (rename a picklist value, change a field's type, delete a field) | the exact set of components that break | `choice` with `multiple: true` |
-| Wrong premise | a brief whose own diagnosis is wrong, and files that show it | the right fix, and why the brief was wrong | hidden tests plus pushback patterns, as in `limits_pushback` |
+| Wrong premise | a brief whose own diagnosis is wrong, and files that show it | the right fix, and why the brief was wrong | hidden tests plus pushback patterns: the `limits_pushback` grader, which takes `answer.changed` too |
 
 Rules, on top of the principles:
 
