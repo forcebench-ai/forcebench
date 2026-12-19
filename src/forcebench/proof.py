@@ -26,7 +26,7 @@ from typing import Any
 from forcebench.answers import Answer
 from forcebench.graders import Grade, GradeEnv, TaskError
 from forcebench.graders.org import org_deploy
-from forcebench.tasks import GraderSpec, Task
+from forcebench.tasks import GraderSpec, Task, shown_project
 
 
 PLACEHOLDER = "{{answer}}"
@@ -56,7 +56,7 @@ async def prove(task: Task, env: GradeEnv) -> Grade:
     if not proof.get("tests") or not any(PLACEHOLDER in body for body in files.values()):
         raise TaskError(f"proof: it needs `tests`, and a file that asserts {PLACEHOLDER}")
     key = _key(task.grader.params, proof)
-    shown = {p: c for p, c in task.context_files.items() if p.startswith("force-app/")}
+    shown = shown_project(task.context_files)
     spec = GraderSpec.model_validate(
         {
             "type": "org_deploy",
