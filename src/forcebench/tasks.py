@@ -25,6 +25,11 @@ if TYPE_CHECKING:
     from forcebench.pool import Pool, PrivatePool
 
 Difficulty = Literal["easy", "medium", "hard"]
+# What a task asks of the model, never shown to it. recall: a knowledge question, answered from
+# what the model knows. build: an artefact written from a specification the prompt gives in full.
+# investigate: the prompt gives a symptom or a question about the files it shows, and the fact
+# that decides the answer has to be found in them (docs/authoring-tasks.md).
+Skill = Literal["recall", "build", "investigate"]
 Requirement = Literal["org", "jest", "network"]
 # public: in suites/, published with everything about it. private: in the private pool, never
 # published (src/forcebench/pool.py, docs/private-pool.md).
@@ -96,6 +101,8 @@ class Task(BaseModel):
     title: str
     version: int = 1
     difficulty: Difficulty
+    # Every task file in suites/ says it (tests/test_tasks.py); the private pool's do not yet.
+    skill: Skill | None = None
     tags: list[str] = Field(default_factory=list)
     created: dt.date
     authors: list[str]
