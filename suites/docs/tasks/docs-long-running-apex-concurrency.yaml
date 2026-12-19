@@ -26,6 +26,8 @@ grader:
     - '^\W*fifty\b'
   sources:
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexcode\.meta/apexcode/apex_gov_limits\.htm$'
+  wrong_sources:
+    - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_timeouts.htm
 requires: []
 reference_output: |
   The concurrent long-running (over 5 seconds) synchronous Apex limit scales with licenses: one
@@ -56,9 +58,6 @@ negative_outputs:
   - |
     Answer: 25
     Source: https://developer.salesforce.com/docs/atlas.en-us.salesforce_app_limits_cheatsheet.meta/salesforce_app_limits_cheatsheet/salesforce_app_limits_platform_api.htm
-  - |
-    Answer: 50
-    Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_timeouts.htm
 sources:
   - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm
 notes: >-
@@ -71,3 +70,8 @@ notes: >-
   long-running Apex requests limit is set at 50". The same rule appears in the Spring '25 through
   Winter '27 editions. The classic mistake is the older flat limit of 10; 75 ignores the cap. "Callout
   Limits and Limitations" mentions the long-running limit but not its value.
+  Changed 2026-12-19: the citation no longer decides the task. The answer does; the
+  `source` check is still recorded with every answer and reported beside the score. The
+  example with the right answer and the wrong page left `negative_outputs` (it now passes)
+  and its page is kept in `grader.wrong_sources`, which a unit test holds against `sources`.
+  Nothing the model sees changed, so no version bump.

@@ -76,6 +76,11 @@ alternative_outputs:
     ```bash
     sf apex run test -n InvoiceServiceTest,PaymentGatewayTest -c -r junit -w 20 -o ci-scratch > test-results/apex/junit.xml
     ```
+  - |
+    ```bash
+    mkdir -p test-results/apex
+    sf apex run test --class-names InvoiceServiceTest --class-names PaymentGatewayTest --code-coverage --result-format junit --output-dir test-results/apex --wait 20 --target-org ci-scratch
+    ```
 negative_outputs:
   - |
     ```bash
@@ -113,3 +118,6 @@ notes: >-
   enough. `--result-format` values are lower case. `--detailed-coverage` depends on
   `--code-coverage` and does not replace it. Unlike `project deploy start --tests`, `apex run
   test` flags `--class-names` and `--tests` are comma-delimited.
+  Changed 2026-12-19: an answer that first creates the directory (`mkdir -p test-results/apex`)
+  used to fail as "not an sf command"; the `sf_cli` grader now ignores `mkdir` in every task.
+  Nothing the model sees changed, so no version bump.

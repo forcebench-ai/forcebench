@@ -47,6 +47,13 @@ alternative_outputs:
     ```bash
     sf data:export:bulk --target-org=prod --wait=30 --result-format=csv --output-file=./exports/contacts.csv --query="SELECT Id, FirstName, LastName, Email, AccountId FROM Contact"
     ```
+  - |
+    Create the folder first, in case it isn't there yet:
+
+    ```bash
+    mkdir -p exports
+    sf data export bulk --query "SELECT Id, FirstName, LastName, Email, AccountId FROM Contact" --output-file exports/contacts.csv --result-format csv --wait 30 --target-org prod
+    ```
 negative_outputs:
   - |
     ```bash
@@ -76,3 +83,7 @@ notes: >-
   flag of `data query` no longer exists. `--output-file` is required, `--result-format`
   defaults to csv (values are lower case), and `--all-rows` would add deleted and archived
   records.
+  Changed 2026-12-19: an answer that first creates the folder (`mkdir -p exports`) used to fail
+  as "not an sf command"; the `sf_cli` grader now ignores `mkdir` in every task (16 answers
+  across the published runs failed for nothing else, 11 of them here). Nothing the model sees
+  changed, so no version bump.

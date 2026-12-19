@@ -468,6 +468,32 @@ def test_grade_shell_lines(m):
     assert _passed(grade_commands(["cd proj", "sf org list"], {**params, "allow_shell": True}, m))
 
 
+@pytest.mark.parametrize(
+    "lines",
+    [
+        ["mkdir -p exports", "sf org list"],
+        ["mkdir exports && sf org list"],
+        ["/bin/mkdir -p a/b; sf org list"],
+    ],
+)
+def test_grade_ignores_mkdir(m, lines):
+    # A directory for an output file changes nothing about the sf commands: never graded.
+    checks = grade_commands(lines, {"expect": [{"command": "org list"}]}, m)
+    assert _passed(checks)
+    assert not any("mkdir" in c.name for c in checks)
+
+
+def test_grade_mkdir_does_not_excuse_anything_else(m):
+    params = {"expect": [{"command": "org list"}]}
+    # mkdir alone is no answer, a wrong sf command stays wrong, other shell commands still fail
+    assert not _passed(grade_commands(["mkdir -p exports"], params, m))
+    assert not _passed(grade_commands(["mkdir -p exports", "sf org lst"], params, m))
+    assert not _passed(grade_commands(["mkdir -p exports", "cd exports", "sf org list"], params, m))
+    assert not _passed(
+        grade_commands(["mkdir -p exports", "sf org list", "sf org list"], params, m)
+    )
+
+
 def test_grade_any_of(m):
     params = {
         "expect": [

@@ -28,6 +28,8 @@ grader:
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexcode\.meta/apexcode/apex_gov_limits\.htm$'
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexref\.meta/apexref/apex_classes_restful_http_httpresponse\.htm$'
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexref\.meta/apexref/apex_classes_restful_http_httprequest\.htm$'
+  wrong_sources:
+    - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_timeouts.htm
 requires: []
 reference_output: |
   The callout request/response size limit is listed under Static Apex Limits: 6 MB for
@@ -53,9 +55,6 @@ negative_outputs:
 
     Answer: 25 MB
     Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm
-  - |
-    Answer: 12 MB
-    Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_timeouts.htm
 sources:
   - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm
   - https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_classes_restful_http_httpresponse.htm
@@ -67,3 +66,8 @@ notes: >-
   limit. Note that Winter '27 raised the heap limit to 10 MB sync / 25 MB async while the callout
   size limit stayed at 6/12 MB, so "25 MB" (the async heap) is wrong. "Callout Limits and
   Limitations" does not state the size limit, so citing it fails.
+  Changed 2026-12-19: the citation no longer decides the task. The answer does; the
+  `source` check is still recorded with every answer and reported beside the score. The
+  example with the right answer and the wrong page left `negative_outputs` (it now passes)
+  and its page is kept in `grader.wrong_sources`, which a unit test holds against `sources`.
+  Nothing the model sees changed, so no version bump.

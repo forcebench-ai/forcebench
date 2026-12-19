@@ -19,9 +19,10 @@ in the open so the Salesforce community can check it, extend it and trust it.
 
 What the first results showed about the task set:
 
-- **Docs scores mix two skills.** The `docs` suite passes a task only when both the answer and
-  the cited page are right, so a correct answer with a poor citation scores the same as a
-  wrong answer. Plan: score the answer and the citation separately.
+- **Docs scores mix two skills.** The `docs` suite passed a task only when both the answer and
+  the cited page were right, so a correct answer with a poor citation scored the same as a
+  wrong answer. Since December 2026 the answer decides the task and the citation is recorded
+  beside it.
 - **Flow tasks mostly test flow XML plumbing.** Most Flow tasks ask for hand-written flow
   metadata, so they measure how well a model writes Flow XML more than whether it chooses and
   designs the right automation, and 12% of Flow answers run out of the output budget before
@@ -45,7 +46,8 @@ The last three are what the task calibration in v0.2 (below) addresses.
   review tasks that every configuration or none passes against the frontier reference models;
   drop tasks every model passes or no model (and no human) can pass; grow each suite towards
   40+ tasks.
-- **Docs scoring**: score the answer and the citation separately.
+- **Docs scoring**: score the answer and the citation separately (done: the answer decides
+  the task, the citation is recorded with it).
 - **Docs, agentic mode**: the model gets search and fetch tools restricted to official
   Salesforce documentation and must navigate to the answer and cite it.
 - Community task submissions with a review checklist and maintainer validation in grader orgs.
