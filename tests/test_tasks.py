@@ -52,9 +52,7 @@ def test_lite_subset_is_stable_and_stratified():
     committed = yaml.safe_load((SUITES_DIR / "lite.yaml").read_text())["tasks"]
     assert ids == committed, "suites/lite.yaml is stale: run `forcebench subset --write`"
     assert load_subset("lite") == set(ids)
-    per_suite = {}
-    for t in all_tasks(suites):
-        if t.id in set(ids):
-            per_suite.setdefault(t.suite, []).append(t.difficulty)
-    for suite, diffs in per_suite.items():
-        assert len(diffs) == sum(SUBSET_MIX.values()), suite
+    for s in suites:
+        # Four of each suite, or all of a suite that is still being filled.
+        drawn = [t for t in s.tasks if t.id in set(ids)]
+        assert len(drawn) == min(sum(SUBSET_MIX.values()), len(s.tasks)), s.id
