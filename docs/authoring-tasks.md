@@ -342,8 +342,10 @@ this, not from how earlier API versions behaved:
 - `WITH SYSTEM_MODE`, `AccessLevel.SYSTEM_MODE` and `as system` drop field and object
   permissions everywhere. They drop record sharing only in a `without sharing` class or a
   trigger: in a `with sharing` class, or one with no keyword, the rows are still the user's.
-- A class whose `-meta.xml` says an older API version (60.0) keeps the old default: system mode,
-  so no field permissions, with sharing as its keyword or its caller says.
+- A class whose `-meta.xml` says an older API version (60.0) keeps the old default, system mode:
+  field permissions do not apply to its queries. Record sharing still did, for a `with sharing`
+  class and for one with no keyword called from an API 67.0 class (a `without sharing` class at
+  60.0 was not run: prove it before a task relies on it).
 - SOQL refuses `AND` mixed with `OR` without parentheses, so an injected `OR` works only where
   the filter around it is a single condition (or all `OR`).
 
