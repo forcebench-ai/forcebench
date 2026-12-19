@@ -5,6 +5,7 @@ Every task but the LWC Jest ones runs in the networked sandbox, and those in the
 grader type, not by suite.
 """
 
+import asyncio
 import os
 import re
 import shlex
@@ -202,3 +203,36 @@ def test_the_offline_pass_needs_only_the_offline_mounts(tmp_path):
     assert f"{n} tasks: 0 ok, 0 failing, {n} skipped" in done.stdout
     assert "make grade would skip these answers too" in done.stdout
     assert "sandbox" in done.stdout
+
+
+def test_validate_says_why_each_negative_fails(make_task):
+    task = make_task(
+        {"format": "text"},
+        {"type": "short_answer", "accept": ["150"]},
+        reference_output="Answer: 150",
+        negative_outputs=["Answer: 200", "No final line."],
+    )
+    tv = asyncio.run(validate_mod.validate_task(task, GradeEnv()))
+    assert tv.ok
+    assert len(tv.negatives) == 2, "one reason per negative, in order"
+    assert "200" in tv.negatives[0]
+    assert tv.negatives[0] != tv.negatives[1], "each for its own reason"
+
+
+def test_validate_verbose_prints_the_reasons(make_task, monkeypatch):
+    task = make_task({"format": "text"}, {"type": "short_answer", "accept": ["150"]})
+    result = validate_mod.TaskValidation(task=task, negatives=["answer: got [200]", "x" * 900])
+
+    async def fake_validate_tasks(tasks, env, on_done=None, authored=True):
+        on_done(result)
+        return [result]
+
+    monkeypatch.setattr(validate_mod, "validate_tasks", fake_validate_tasks)
+    monkeypatch.setattr("forcebench.cli.select_tasks", lambda *a, **k: ([], [task]))
+    out = CliRunner().invoke(app, ["validate", "--no-org", "-v"]).output
+    assert "negative #1 fails: answer: got [200]" in out, "brackets are printed, not read as markup"
+    flat = out.replace("\n", "")
+    assert "negative #2 fails: xxx" in flat
+    assert "x" * 500 not in flat, "a long report is cut"
+    quiet = CliRunner().invoke(app, ["validate", "--no-org"]).output
+    assert "negative #" not in quiet
