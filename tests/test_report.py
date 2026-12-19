@@ -998,6 +998,29 @@ def test_an_answer_recorded_as_failed_counts_as_no_answer():
     assert report.outcome(case) == "no_answer"
 
 
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "content_filter",
+        "error: ContentFilterError: Content filter triggered. Finish reason: 'refusal', body:",
+    ],
+)
+def test_a_reply_the_provider_reports_as_refused_is_its_own_outcome(suites, reason):
+    refused = {"finish_reason": reason, "answer_error": "no answer found"}
+    assert report.outcome(refused) == "refused"
+    # declining in words, with a normal end, is a wrong answer like any other
+    assert report.outcome({"finish_reason": "stop", "answer_error": None}) == "answered"
+
+    cases = [_case(t) for t in ("a-0", "a-1", "b-0", "b-1")]
+    cases[1] = {**cases[1], **refused, "passed": False}
+    e = build_entry([(_meta(), cases)], suites)
+    assert e["complete"], "a refused answer is graded, never left pending"
+    assert e["outcomes"]["refused"] == 1
+    assert e["outcomes"]["no_answer"] == 0
+    assert e["no_answer_tasks"] == []
+    assert e["per_task"]["a-1"] == 0.0
+
+
 def _answer(task, passed, sample=0, **kw):
     return {"task_id": task, "sample": sample, "passed": passed, **kw}
 

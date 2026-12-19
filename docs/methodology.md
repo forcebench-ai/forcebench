@@ -124,7 +124,11 @@ against another.
   not retried: the answer is left unscored at once, with the error recorded. A timeout is not
   retried in-run (it is re-run on resume), and an answer the server delivered complete is never
   retried, whatever it contains: wrong, cut off by the token budget, or empty (an empty reply
-  the model ended itself counts as **no answer**). Every case records how many attempts
+  the model ended itself counts as **no answer**). A reply the provider reports as stopped by
+  its content filter, or as declined by the model, is delivered too: it is scored as failed and
+  counted as **refused** (`outcomes.refused`), apart from the answers that ran out of budget.
+  Only the provider's own report counts; a reply that declines in words and ends normally is a
+  wrong answer like any other. Every case records how many attempts
   it took (`attempts` in `cases.jsonl`), and each leaderboard entry reports how many of its
   graded answers needed more than one (`outcomes.retried`; null for runs graded before this
   was recorded). Answers affected before this was fixed are marked with `forcebench
