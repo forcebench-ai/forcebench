@@ -19,8 +19,18 @@ grader.proof:
   profile: org profile (default "base").
 
 The task's ``context_files`` under ``force-app/`` are deployed with it, as the model sees them.
+
+A security review (the ``findings`` grader) has no value to prove but its planted flaws: that
+each is a flaw at all. Its proof asserts no ``{{answer}}``; instead
+
+  exploits: {planted id: TestClass.method} the test that exploits each planted flaw in the files
+      shown, and passes because the exploit works. Tests of the guarded look-alikes, which pass
+      because the same attempt fails there, need no entry.
+  not_executable: [planted id, ...] the flaws no Apex test can reach (markup, a credential in
+      source). Every planted flaw is in one list or the other.
 """
 
+import re
 from typing import Any
 
 from forcebench.answers import Answer
@@ -47,15 +57,39 @@ def _key(params: dict[str, Any], proof: dict[str, Any]) -> str:
     raise TaskError("proof: no key to prove (give `value`, or grade with `accept` or `numeric`)")
 
 
+def _check_exploits(params: dict[str, Any], proof: dict[str, Any], files: dict[str, str]) -> None:
+    """Every planted flaw of a review has its exploit test, or is said to have none."""
+    exploits: dict[str, str] = proof.get("exploits") or {}
+    skipped = set(proof.get("not_executable") or [])
+    planted = {str(f["id"]) for f in params.get("planted") or []}
+    unknown = sorted((set(exploits) | skipped) - planted)
+    if unknown:
+        raise TaskError(f"proof: not planted flaws: {', '.join(unknown)}")
+    missing = sorted(planted - set(exploits) - skipped)
+    if missing:
+        raise TaskError(f"proof: no exploit for {', '.join(missing)} (or list it not_executable)")
+    for flaw, test in sorted(exploits.items()):
+        cls, _, method = test.partition(".")
+        body = next((b for p, b in files.items() if p.endswith(f"/{cls}.cls")), "")
+        if cls not in (proof.get("tests") or []) or not re.search(rf"\bvoid\s+{method}\s*\(", body):
+            raise TaskError(f"proof: the exploit of {flaw} is not a test it runs: {test}")
+
+
 async def prove(task: Task, env: GradeEnv) -> Grade:
     """Run the task's proof in a grader org: passed when its tests confirm the key."""
     proof = proof_of(task)
     if proof is None:
         raise TaskError("proof: the task has none")
     files: dict[str, str] = proof.get("files") or {}
-    if not proof.get("tests") or not any(PLACEHOLDER in body for body in files.values()):
+    if task.grader.type == "findings":
+        if not proof.get("tests"):
+            raise TaskError("proof: it needs `tests`")
+        _check_exploits(task.grader.params, proof, files)
+        key = ""  # nothing to substitute: the tests are the claim
+    elif not proof.get("tests") or not any(PLACEHOLDER in body for body in files.values()):
         raise TaskError(f"proof: it needs `tests`, and a file that asserts {PLACEHOLDER}")
-    key = _key(task.grader.params, proof)
+    else:
+        key = _key(task.grader.params, proof)
     shown = shown_project(task.context_files)
     spec = GraderSpec.model_validate(
         {
