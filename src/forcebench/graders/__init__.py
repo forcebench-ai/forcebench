@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import tempfile
 import zlib
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -52,9 +52,15 @@ class Grade(BaseModel):
     artifacts: dict[str, Any] = Field(default_factory=dict)
 
     @classmethod
-    def from_checks(cls, checks: list[Check]) -> Grade:
-        n = len(checks)
-        ok = sum(c.passed for c in checks)
+    def from_checks(cls, checks: list[Check], reported: Collection[str] = ()) -> Grade:
+        """Passed when every check passed.
+
+        Checks named in ``reported`` are recorded with the others but decide nothing: neither
+        ``passed`` nor ``score`` counts them.
+        """
+        deciding = [c for c in checks if c.name not in reported]
+        n = len(deciding)
+        ok = sum(c.passed for c in deciding)
         return cls(passed=n > 0 and ok == n, score=ok / n if n else 0.0, checks=checks)
 
     @classmethod

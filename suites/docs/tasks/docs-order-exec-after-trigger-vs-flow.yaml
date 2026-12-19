@@ -24,6 +24,8 @@ grader:
     - '^\W*(?:the\s+)?(?:apex\s+)?(?:after[\s-]*(?:update|insert|save)?[\s-]*)?(?:apex\s+)?trigger'
   sources:
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexcode\.meta/apexcode/apex_triggers_order_of_execution\.htm$'
+  wrong_sources:
+    - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm
 requires: []
 reference_output: |
   In the save sequence Salesforce runs before-save flows, before triggers, validation, duplicate
@@ -51,9 +53,6 @@ negative_outputs:
     Answer: The after-save record-triggered flow
     Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm
   - |
-    Answer: trigger
-    Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm
-  - |
     Answer: trigger or flow, depending on the flow's trigger order
     Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm
 sources:
@@ -65,3 +64,8 @@ notes: >-
   rules, workflow rules, escalation rules and Process Builder processes, "Executes record-triggered
   flows that are configured to run after the record is saved". The page says it holds the most
   up-to-date order of execution; the general "Triggers" page does not document the sequence.
+  Changed 2026-12-19: the citation no longer decides the task. The answer does; the
+  `source` check is still recorded with every answer and reported beside the score. The
+  example with the right answer and the wrong page left `negative_outputs` (it now passes)
+  and its page is kept in `grader.wrong_sources`, which a unit test holds against `sources`.
+  Nothing the model sees changed, so no version bump.

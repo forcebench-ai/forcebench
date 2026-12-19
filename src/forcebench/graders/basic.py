@@ -102,25 +102,33 @@ def _norm_url(url: str) -> str:
     return norm
 
 
+# The citation check of ``docs_qa``: recorded with every answer, never part of the pass.
+SOURCE_CHECK = "source"
+
+
 @grader("docs_qa")
 async def docs_qa(task: Task, answer: Answer, env: GradeEnv) -> Grade:
-    """Short answer plus a citation.
+    """Short answer plus a citation. The answer decides the task; the citation is reported.
 
     params: accept/regex/numeric/allow_range/single_value (as short_answer) and
     sources: list of regexes; the cited URL (host+path, lower-cased, no trailing slash)
-    must match at least one. ``require_source`` (default true).
+    matches at least one, or the ``source`` check fails. That check is recorded with every
+    answer and never part of the pass: without tools a model recalls a URL, it cannot look one
+    up, so a right answer is not failed for the page it names. ``require_source`` (default
+    true) makes the check. ``wrong_sources``: pages that must not match ``sources``, e.g. one
+    that covers the subject without stating the fact (held by a unit test, not by the grader).
     """
     params = task.grader.params
     checks = [short_answer_check(answer.value or "", params, task.prompt)]
     if params.get("require_source", True):
         src = answer.source
         if not src:
-            checks.append(Check(name="source", passed=False, detail="no Source: url given"))
+            checks.append(Check(name=SOURCE_CHECK, passed=False, detail="no Source: url given"))
         else:
             norm = _norm_url(src)
             ok = any(re.search(p, norm, re.I) for p in params["sources"])
-            checks.append(Check(name="source", passed=ok, detail=f"cited {src}"))
-    return Grade.from_checks(checks)
+            checks.append(Check(name=SOURCE_CHECK, passed=ok, detail=f"cited {src}"))
+    return Grade.from_checks(checks, reported={SOURCE_CHECK})
 
 
 @grader("json_rules")

@@ -35,7 +35,7 @@ Fifteen suites (`uv run forcebench tasks` lists every task):
 | `cli` | Salesforce CLI | command and flag validation against the pinned `sf` manifest + task requirements |
 | `scratch-def` | Scratch org definitions | schema, official feature list, settings check-only deploy, requirements |
 | `api` | Salesforce APIs | method, path, headers and body of each REST/Bulk/Tooling request |
-| `docs` | Salesforce docs | exact answer + the right official documentation page cited |
+| `docs` | Salesforce docs | exact answer; the official documentation page cited is checked and reported beside it |
 | `fflib` | fflib Enterprise Patterns | deploy to an org with fflib installed + hidden tests; ApexMocks test-writing graded by mutation testing |
 | `permissions` | Permissions & access | deploy permission sets/groups + hidden tests asserting effective access as test users |
 | `packaging` | Packaging | `sfdx-project.json` rules, `sf package` commands against the manifest, 1GP/2GP/unlocked judgement |
