@@ -18,6 +18,12 @@ from pydantic import BaseModel, Field
 from forcebench.tasks import AnswerFormat, Task
 
 
+# The most characters a prompt may have, system prompt and shown files included (validate checks
+# it). The smallest context among the configurations is 65,536 tokens, 32,768 of them reserved
+# for the answer, and the tokenizer that splits finest among those run so far takes 2.4
+# characters per token on prompts full of code: 60,000 characters are at most 25,000 tokens.
+MAX_PROMPT_CHARS = 60_000
+
 SYSTEM_PROMPT = """\
 You are an expert Salesforce engineer taking a practical assessment. Each task describes \
 real Salesforce work. Solve it as you would for a production org: correct, secure, \
