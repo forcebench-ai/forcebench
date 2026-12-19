@@ -87,6 +87,11 @@ class AnswerSpec(BaseModel):
         return self
 
 
+# The graders that deploy the files shown under an answer of changed files (answer.changed):
+# org_deploy, and limits_pushback, which deploys through it and also reads the reply's prose.
+CHANGED_FILES_GRADERS = frozenset({"org_deploy", "limits_pushback"})
+
+
 def shown_project(context_files: dict[str, str]) -> dict[str, str]:
     """The files shown to the model that are project source (deployable), not other evidence."""
     return {p: c for p, c in context_files.items() if p.startswith("force-app/")}
@@ -153,8 +158,8 @@ class Task(BaseModel):
             return self
         if not shown_project(self.context_files):
             raise ValueError("answer.changed needs the files to change, in context_files")
-        if self.grader.type != "org_deploy":
-            raise ValueError("answer.changed is graded by org_deploy only")
+        if self.grader.type not in CHANGED_FILES_GRADERS:
+            raise ValueError("answer.changed is graded by org_deploy or limits_pushback only")
         return self
 
     @model_validator(mode="after")

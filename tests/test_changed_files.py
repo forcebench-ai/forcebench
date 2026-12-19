@@ -72,7 +72,7 @@ def test_a_task_lists_files_or_asks_for_the_changed_ones(make_task):
         make_task({"format": "text", "changed": True}, context_files=SHOWN)
     with pytest.raises(ValidationError, match="needs the files to change"):
         make_task({"format": "files", "changed": True}, context_files={"logs/x.log": "x"})
-    with pytest.raises(ValidationError, match="graded by org_deploy only"):
+    with pytest.raises(ValidationError, match="graded by org_deploy or limits_pushback only"):
         make_task(
             {"format": "files", "changed": True}, {"type": "static_code"}, context_files=SHOWN
         )
@@ -143,3 +143,23 @@ def test_an_agent_s_edits_in_the_project_are_its_answer(task, tmp_path):
     text, added = assemble_answer(task, "Done.", work)
     assert added == [LEDGER, "force-app/main/default/classes/LedgerKeys.cls"]
     assert set(extract(task, text).files) == set(added)
+
+
+def test_the_pushback_grader_deploys_the_files_left_out_too(make_task, deploys, tmp_path):
+    task = make_task(
+        {"format": "files", "changed": True},
+        {
+            "type": "limits_pushback",
+            "tests": ["FB_LedgerTest"],
+            "hidden_files": {TEST: "@IsTest class X {}"},
+            "pushback": ["not a timeout"],
+        },
+        context_files=SHOWN,
+        requires=["org"],
+    )
+    env = GradeEnv(orgs={"base": ["fb-test"]}, work_dir=tmp_path)
+    silent = asyncio.run(grade(task, extract(task, _reply()), env))
+    assert not silent.passed, "the fix without the explanation"
+    said = _reply().replace("The cache was only filled once.", "It is not a timeout: the cache.")
+    assert asyncio.run(grade(task, extract(task, said), env)).passed
+    assert deploys[-1][GATE].strip() == SHOWN[GATE]
