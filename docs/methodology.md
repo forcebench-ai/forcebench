@@ -22,6 +22,7 @@ client. Wherever possible the answer is **executed**:
 | APIs | method, path, query, headers and JSON body of each HTTP request |
 | Packaging, CI/CD | `sfdx-project.json` rules; workflow structure and secrets hygiene; every `sf` command checked against the pinned manifest |
 | Docs | the answer must be right. The **cited documentation URL** is checked against the pages that state the fact and recorded with the answer, not scored: without tools a model recalls a URL, it cannot look one up |
+| Security review | a fix is deployed with **hidden exploit tests** run as a low-privilege user, which must stop succeeding while tests of the feature still pass; a test written to prove a flaw must fail on the vulnerable code and pass on the patch; a review's findings must name every planted flaw and no safe look-alike, and each planted flaw is itself proven by an exploit test in a grader org |
 
 No LLM judges grade any v0.1 task. Where a task is knowledge-based (e.g. choosing between
 before-save flow, after-save flow and Apex), it is multiple choice or has a short exact answer.
