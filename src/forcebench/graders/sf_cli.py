@@ -55,7 +55,7 @@ params:
         exactly the expected commands).
     allow_deprecated: accept deprecated command aliases, flag aliases and flags (default false).
     allow_shell: ignore non-sf shell commands such as ``cd`` or ``echo`` (default false: they
-        fail the answer).
+        fail the answer). ``mkdir`` is ignored in every task (see ``SETUP_HELPERS``).
     any_of: [{expect, ordered, ...}, ...] whole alternative answers (e.g. one ``config set``
         with two keys or two commands with one key each); passes if any alternative passes.
         Other top-level params are shared defaults.
@@ -138,6 +138,10 @@ DEPRECATED_CONFIG_KEYS = {
 # Global flags the sf launcher strips before oclif parses (bin/run.js preprocessCliFlags),
 # with the number of values each takes.
 _LAUNCHER_FLAGS = {"--dev-debug": 0, "--debug-filter": 1}
+# Shell commands that are ignored in every task, as if they were not in the answer. Creating the
+# directory an output file goes in cannot make a wrong sf command right, and no prompt says
+# whether the directory exists, so an answer is not failed for being careful about it.
+SETUP_HELPERS = frozenset({"mkdir"})
 
 _ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 _URL_RE = re.compile(r"^[a-z][a-z0-9+.-]*://", re.I)
@@ -392,6 +396,7 @@ class ParsedCommand:
     errors: list[str] = field(default_factory=list)
     deprecations: list[str] = field(default_factory=list)
     shell: bool = False  # not an sf command
+    setup: bool = False  # a shell command in SETUP_HELPERS: never graded
     stdin: str | None = None  # `< file`
     stdout: str | None = None  # `> file` / `>> file`
 
@@ -798,6 +803,7 @@ def parse_command(
         return pc
     if exe != "sf":
         pc.shell = True
+        pc.setup = exe in SETUP_HELPERS
         pc.errors.append(f"not an sf command: `{toks[0]}`")
         return pc
     rest: list[str] = []
@@ -1076,7 +1082,7 @@ def grade_commands(lines: list[str], params: dict[str, Any], m: Manifest) -> lis
     checks: list[Check] = []
     cmds: list[ParsedCommand] = []
     for pc in parsed:
-        if pc.shell and allow_shell:
+        if pc.shell and (allow_shell or pc.setup):
             continue
         cmds.append(pc)
     for i, pc in enumerate(cmds, 1):
