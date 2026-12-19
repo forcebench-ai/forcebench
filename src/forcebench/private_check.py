@@ -37,7 +37,7 @@ from forcebench.pool import (
     write_checks,
 )
 from forcebench.similarity import Match, PublicIndex
-from forcebench.tasks import AnswerFormat, Task
+from forcebench.tasks import AnswerFormat, Task, shown_project
 
 
 MIN_NEGATIVES = 2
@@ -52,7 +52,8 @@ def trivial_outputs(task: Task) -> dict[str, str]:
     out = {"empty": "", "the prompt sent back": render_prompt(task)}
     spec = task.answer
     if spec.format is AnswerFormat.FILES:
-        files = (f"File: {p}\n```\n{task.context_files.get(p, '')}\n```" for p in spec.files)
+        paths = spec.files or list(shown_project(task.context_files))
+        files = (f"File: {p}\n```\n{task.context_files.get(p, '')}\n```" for p in paths)
         out["the files unchanged"] = "\n\n".join(files)
     elif spec.format is AnswerFormat.JSON:
         out["an empty JSON object"] = "```json\n{}\n```"

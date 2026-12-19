@@ -65,6 +65,10 @@ class AnswerSpec(BaseModel):
     format: AnswerFormat
     # FILES: the paths the model must return. Shown to the model.
     files: list[str] = Field(default_factory=list)
+    # FILES: no paths are listed; the model returns the files it changes or adds, and those it
+    # leaves out are kept as shown (the task's context_files). For tasks where naming the file
+    # to return would give the answer away.
+    changed: bool = False
     # CHOICE: options rendered into the prompt, keyed by letter.
     choices: dict[str, str] = Field(default_factory=dict)
     # CHOICE: "select all that apply".
@@ -74,11 +78,18 @@ class AnswerSpec(BaseModel):
 
     @model_validator(mode="after")
     def _check(self) -> AnswerSpec:
-        if self.format is AnswerFormat.FILES and not self.files:
-            raise ValueError("answer.files is required when format is 'files'")
+        if self.format is AnswerFormat.FILES and not self.files and not self.changed:
+            raise ValueError("answer.files is required when format is 'files' (or `changed`)")
+        if self.changed and (self.format is not AnswerFormat.FILES or self.files):
+            raise ValueError("answer.changed is for format 'files' and lists no files")
         if self.format is AnswerFormat.CHOICE and len(self.choices) < 2:
             raise ValueError("answer.choices needs at least two options")
         return self
+
+
+def shown_project(context_files: dict[str, str]) -> dict[str, str]:
+    """The files shown to the model that are project source (deployable), not other evidence."""
+    return {p: c for p, c in context_files.items() if p.startswith("force-app/")}
 
 
 class GraderSpec(BaseModel):
@@ -134,6 +145,17 @@ class Task(BaseModel):
     notes: str | None = None
 
     path: Path | None = Field(default=None, exclude=True)
+
+    @model_validator(mode="after")
+    def _changed_files(self) -> Task:
+        """An answer of changed files goes over the files shown, which only org_deploy deploys."""
+        if not self.answer.changed:
+            return self
+        if not shown_project(self.context_files):
+            raise ValueError("answer.changed needs the files to change, in context_files")
+        if self.grader.type != "org_deploy":
+            raise ValueError("answer.changed is graded by org_deploy only")
+        return self
 
     @model_validator(mode="after")
     def _pool_fields(self) -> Task:
