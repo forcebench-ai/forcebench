@@ -25,6 +25,7 @@ def deploys(monkeypatch):
     state = {"fail": False}
 
     async def fake_sf_json(*args, cwd=None, timeout=1800):  # noqa: ASYNC109 (sf_json's signature)
+        assert cwd is not None
         seen.append({str(p.relative_to(cwd)): p.read_text() for p in cwd.rglob("*") if p.is_file()})
         fails = [
             {"name": "FB_TierProofTest", "methodName": "t", "message": "Expected: 3, Actual: 2"}

@@ -57,12 +57,17 @@ async def prove(task: Task, env: GradeEnv) -> Grade:
         raise TaskError(f"proof: it needs `tests`, and a file that asserts {PLACEHOLDER}")
     key = _key(task.grader.params, proof)
     shown = {p: c for p, c in task.context_files.items() if p.startswith("force-app/")}
-    spec = GraderSpec(
-        type="org_deploy",
-        profile=proof.get("profile", "base"),
-        hidden_files={**shown, **{p: c.replace(PLACEHOLDER, key) for p, c in files.items()}},
-        tests=list(proof["tests"]),
-        min_tests=int(proof.get("min_tests", 1)),
+    spec = GraderSpec.model_validate(
+        {
+            "type": "org_deploy",
+            "profile": proof.get("profile", "base"),
+            "hidden_files": {
+                **shown,
+                **{p: c.replace(PLACEHOLDER, key) for p, c in files.items()},
+            },
+            "tests": list(proof["tests"]),
+            "min_tests": int(proof.get("min_tests", 1)),
+        }
     )
     # Nothing of an answer is deployed: the files shown and the proof are all there is.
     nothing = Answer(format=task.answer.format, text="")
