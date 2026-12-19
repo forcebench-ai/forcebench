@@ -38,6 +38,7 @@ suite: apex
 title: Group contacts by email domain  # short, shown on the leaderboard
 version: 1                             # bump when what the model sees changes (see Versioning)
 difficulty: easy | medium | hard
+skill: recall | build | investigate    # what the task asks of the model (see Skill); never shown
 tags: [soql, bulkification]
 created: 2026-09-26
 authors: [github-handle]
@@ -161,7 +162,8 @@ Stored answers are kept across task changes when they are still answers to the s
   `answer.choices`, `multiple`, `cite`): bump `version`. Answers to the old version become
   stale and are generated again.
 - **Only what the model never sees changed** (hidden tests, grader params such as the key or
-  its patterns, reference, alternative and negative outputs, `sources`, `difficulty`, `tags`):
+  its patterns, reference, alternative and negative outputs, `sources`, `difficulty`, `skill`,
+  `tags`):
   keep `version`. The fix applies to every stored answer when they are re-graded
   (`make regrade-all`). Add a dated changelog line to `notes` saying what changed and why.
 
@@ -184,3 +186,21 @@ refuses while a changed prompt still has its old version).
   senior engineer would need to look up or reason carefully about.
 
 Aim for roughly 30% easy, 40% medium, 30% hard in each suite.
+
+## Skill
+
+Every task says which of three things it asks of the model. The label is never shown to the
+model; results are also reported per skill.
+
+- **recall**: a knowledge question. The answer comes from what the model knows about the
+  platform: a choice question, a docs question, a short answer.
+- **build**: an artefact (code, a query, a command, a workflow, a definition file) written from
+  a specification the prompt gives in full. Existing files may be shown; the prompt still says
+  what to change.
+- **investigate**: the prompt gives a symptom, or asks a question about the files it shows, and
+  the fact that decides the answer has to be found in those files. "Fix this flow, these three
+  things go wrong" and "how many queries does this trigger chain run?" are investigate tasks;
+  "bulkify this trigger" is a build task, because the prompt names the change.
+
+When in doubt, ask where the deciding fact is: in the model's knowledge (recall), in the prompt
+(build), or in the files (investigate).
