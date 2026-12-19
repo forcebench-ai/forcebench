@@ -148,3 +148,92 @@ def test_a_prompt_too_long_for_the_smallest_context_fails_validation(task, tmp_p
     tv = _validate(long, tmp_path)
     assert not tv.ok
     assert "characters with its files" in tv.problems[0]
+
+
+# A security review proves its planted flaws: each has an exploit test, or is said to have none.
+
+SERVICE = "force-app/main/default/classes/Claims.cls"
+EXPLOITS = "force-app/main/default/classes/FB_ClaimsExploitTest.cls"
+EXPLOIT_BODY = (
+    "@IsTest class FB_ClaimsExploitTest {\n"
+    "    @IsTest static void anyoneApproves() {}\n"
+    "    @IsTest static void withdrawChecksTheOwner() {}\n"
+    "}"
+)
+
+
+@pytest.fixture
+def review(make_task):
+    def _review(proof):
+        return make_task(
+            {"format": "json"},
+            {
+                "type": "findings",
+                "planted": [
+                    {
+                        "id": "approve",
+                        "file": SERVICE,
+                        "component": "approve",
+                        "class": "access-control",
+                    },
+                    {
+                        "id": "markup",
+                        "file": "pages/Claim.page",
+                        "component": "apex:outputText",
+                        "class": "client-side",
+                    },
+                ],
+                "guarded": [{"file": SERVICE, "component": "withdraw"}],
+                "proof": proof,
+            },
+            context_files={SERVICE: "public class Claims {}", "pages/Claim.page": "<apex:page/>"},
+            reference_output=(
+                '```json\n{"findings": ['
+                f'{{"file": "{SERVICE}", "component": "approve", "class": "access-control"}}, '
+                '{"file": "pages/Claim.page", "component": "apex:outputText", '
+                '"class": "client-side"}'
+                "]}\n```"
+            ),
+            negative_outputs=['```json\n{"findings": []}\n```'],
+        )
+
+    return _review
+
+
+REVIEW_PROOF = {
+    "tests": ["FB_ClaimsExploitTest"],
+    "files": {EXPLOITS: EXPLOIT_BODY},
+    "exploits": {"approve": "FB_ClaimsExploitTest.anyoneApproves"},
+    "not_executable": ["markup"],
+}
+
+
+def test_a_review_s_proof_runs_its_exploits_on_the_files_shown(review, tmp_path, deploys):
+    seen, state = deploys
+    assert _validate(review(REVIEW_PROOF), tmp_path).ok
+    (project,) = seen
+    assert project[EXPLOITS].strip() == EXPLOIT_BODY, "nothing is substituted"
+    assert project[SERVICE].strip() == "public class Claims {}"
+    state["fail"] = True
+    tv = _validate(review(REVIEW_PROOF), tmp_path)
+    assert not tv.ok
+    assert "the org does not confirm" in tv.problems[0]
+
+
+@pytest.mark.parametrize(
+    ("change", "problem"),
+    [
+        ({"not_executable": []}, "no exploit for markup"),
+        ({"exploits": {}}, "no exploit for approve"),
+        ({"exploits": {"approve": "FB_ClaimsExploitTest.missing"}}, "is not a test it runs"),
+        ({"exploits": {"approve": "FB_OtherTest.anyoneApproves"}}, "is not a test it runs"),
+        ({"not_executable": ["markup", "withdraw"]}, "not planted flaws: withdraw"),
+        ({"tests": []}, "needs `tests`"),
+    ],
+)
+def test_every_planted_flaw_has_its_exploit_or_is_said_to_have_none(
+    review, tmp_path, deploys, change, problem
+):
+    tv = _validate(review({**REVIEW_PROOF, **change}), tmp_path)
+    assert not tv.ok
+    assert problem in tv.problems[0]

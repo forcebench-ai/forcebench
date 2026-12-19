@@ -331,6 +331,12 @@ Rules:
 9. **`skill: investigate`** for Find, Triage and Configuration exposure; `build` for Prove and
    Fix when the prompt names the flaw, `investigate` when it gives only the symptom.
 
+A Find or Configuration exposure task proves its planted flaws (`grader.proof`, as a prediction
+proves its key): `exploits` names, for each planted flaw, the Apex test that exploits it in the
+files shown and passes because the exploit works; a flaw no Apex test can reach (markup, a
+credential in source) is listed in `not_executable`. The other tests of the proof show the
+guarded look-alikes holding. `forcebench validate` runs them in a grader org.
+
 Scoring is pass per task, like every suite. The suite's page also reports pairs, recall (the
 `found:` checks) and the false-positive rate (guarded look-alikes named, out of those marked).
 A reply the provider reports as refused is scored as failed and counted apart
