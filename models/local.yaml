@@ -12,6 +12,37 @@
 # model and memory): a hardware model, never a machine's name. Unset while unknown.
 
 models:
+  # ---------------------------------------------------------------- Qwen4 35B-A3B (MoE)
+  # Qwen's own FP8 release; vLLM requantises the MoE experts to MXFP4 as it loads them, so the
+  # model fits one 32 GB card. Thinking is set by reasoning_effort (off, low, high, xhigh), and
+  # Qwen's thinking-mode sampling is used at every level, as on the other Qwen configurations.
+  - id: qwen4-35b-a3b-fp8-mxfp4
+    provider: direct-qwen4-35b
+    endpoint_model: qwen4-35b-a3b
+    proxy_model: qwen4-35b-a3b
+    display: Qwen4 35B-A3B
+    model_id: qwen4-35b-a3b
+    developer: qwen
+    family: Qwen4
+    base_model: Qwen4-35B-A3B
+    quant: FP8, MXFP4 experts
+    engine: vLLM
+    hardware: 1× NVIDIA GeForce RTX 5090 (32 GB)
+    context: 262144
+    notes: >-
+      Qwen's FP8 weights with the MoE experts requantised to MXFP4 on load, an NVFP4 KV cache, MTP
+      speculative decoding (3 tokens) and at most 4 concurrent requests. Speculative decoding
+      makes the server non-deterministic: the same seeded request does not repeat, even at
+      temperature 0.
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 20}
+    default_effort: high
+    efforts:
+      "off": {reasoning_effort: "off"}
+      low: {reasoning_effort: low}
+      high: {reasoning_effort: high}
+      xhigh: {reasoning_effort: xhigh}
+    effort_tiers: {"off": "off", low: low, high: high, xhigh: max}
+
   # ---------------------------------------------------------------- Qwen3.8 27B (dense)
   - id: qwen3.8-27b-awq-int4
     provider: direct-qwen27b
@@ -730,7 +761,7 @@ models:
       "off": {chat_template_kwargs: {enable_thinking: false}}
       "on": {chat_template_kwargs: {enable_thinking: true}}
     effort_tiers: {"off": "off", "on": "on"}
-    notes: Ornith AI's own NVFP4 checkpoint (HF revision dde0b1af) on vLLM 0.30.0, one GB10. Sampling is the model's generation config, the card's profile for precise coding.
+    notes: Ornith AI's own NVFP4 checkpoint (HF revision dde0b1af) on vLLM 0.30.0, one GB10. The @on run's first 163 answers came from one such server; the other 109 and attempts 2 and 3 from four identical copies of it, one per GB10 (three DGX Sparks and a Gigabyte AI TOP ATOM, the same chip and memory), 8 requests at a time each, behind a balancer that passes requests through unchanged. Sampling is the model's generation config, the card's profile for precise coding.
 
   - id: ornith-1.5-122b-bf16
     provider: direct-ornith
@@ -751,3 +782,107 @@ models:
       "on": {chat_template_kwargs: {enable_thinking: true}}
     effort_tiers: {"off": "off", "on": "on"}
     notes: Ornith AI's BF16 release (HF revision dfa07bab) on vLLM 0.30.0 across four GB10s on a switchless CX7 ring. Sampling is the model's generation config, the card's profile for precise coding.
+
+  - id: ornith-1.5-122b-exl3-tensorfold
+    provider: direct-ornith-tf
+    endpoint_model: Ornith-1.5-122B
+    display: Ornith 1.5 122B
+    model_id: ornith-1-5-122b
+    developer: ornith-ai
+    family: Ornith-1.5
+    base_model: Ornith-1.5-122B
+    quant: EXL3 4.05 bpw (EAQv1)
+    engine: TensorFold (Zig)
+    hardware: 1× NVIDIA DGX Spark (GB10, 128 GB)
+    context: 262144
+    sampling: {temperature: 0.6, top_p: 0.95, top_k: 20}
+    default_effort: "on"
+    efforts:
+      "off": {chat_template_kwargs: {enable_thinking: false}}
+      "on": {chat_template_kwargs: {enable_thinking: true}}
+    effort_tiers: {"off": "off", "on": "on"}
+    notes: Mia's AI Lab EXL3 EAQv1 quant at 4.05 bits per weight (HF revision 9c5c913b) on TensorFold's Zig engine (d1018b31) with MiaAI-Lab's single-Spark kit (0c8fd6a, 27 patches), built from source; DFlash2 drafting (incoai, revision a5ed7396), FP8 KV cache, 4 concurrent streams at a 262,144-token window. Sampling is the model's generation config, as for Ornith's other builds.
+
+  # ---------------------------------------------------------------- MiniMax M3.1 Flash (MoE)
+  # MiniMax's vision-language MoE (MiniMax Community License): ~428B total, 23B active, MiniMax
+  # Sparse Attention in all 60 layers, a built-in DSpark draft head. The weights are MiniMax's own
+  # quantisation-aware trained release. The chat template has no thinking switch: thinking is
+  # adaptive (the model decides each turn), and reasoning_effort adds an <effort> line to the system
+  # prompt. The card lists low, medium, high, xhigh and max; xhigh has no tier between high and max,
+  # so it is left out.
+  - id: minimax-m3.1-flash
+    provider: direct-minimax-m31
+    endpoint_model: minimax-m3.1-flash
+    display: MiniMax M3.1 Flash
+    model_id: minimax-m3-1-flash
+    developer: minimax
+    family: MiniMax-M3
+    base_model: MiniMax-M3.1-Flash
+    quant: NVFP4 experts, MXFP8 (QAT)
+    engine: vLLM
+    hardware: 4× NVIDIA GB10, 128 GB each (3× DGX Spark, 1× Gigabyte AI TOP ATOM)
+    context: 262144
+    sampling: {temperature: 1.0, top_p: 0.95}
+    default_effort: high
+    efforts:
+      low: {chat_template_kwargs: {reasoning_effort: low}}
+      medium: {chat_template_kwargs: {reasoning_effort: medium}}
+      high: {chat_template_kwargs: {reasoning_effort: high}}
+      max: {chat_template_kwargs: {reasoning_effort: max}}
+    effort_tiers: {low: low, medium: medium, high: high, max: max}
+    notes: MiniMax's own release (HF revision 76faee1b; NVFP4 routed experts, MXFP8 attention and dense layers) on vLLM's MiniMax-M3.1 image (0.1.dev23341+g8744dd2fb), tensor-parallel over four GB10s on a switchless CX7 ring. The experts run weight-only on Marlin, the sparse attention on Triton with an fp8 KV cache; 8 concurrent requests at a 262,144-token window. The @high run's first attempt ran without drafting, its attempts 2 and 3 with the checkpoint's DSpark draft (3 tokens a step), which changes the speed, not the output distribution. Served text and image, tasks text-only.
+
+  # ---------------------------------------------------------------- Mistral 5 (NemoChonk preview)
+  # Mistral's own checkpoints on Mistral's vLLM fork (no vLLM release serves them yet), with an 11-line patch that
+  # sends GB10 (sm_121) down the fork's Hopper route: Humming MXFP4 kernels for the routed experts, Triton for the
+  # sparse attention. Reasoning has no off switch: reasoning_effort is low, high or max. Mistral's sampling.
+  - id: mistral-5-nano-mxfp4
+    provider: direct-mistral5-nano
+    endpoint_model: mistral-5-nano
+    display: Mistral 5 Nano
+    model_id: mistral-5-nano
+    developer: mistral
+    family: Mistral-5
+    base_model: Mistral-5-Nano
+    quant: MXFP4 experts, MXFP8 (as released)
+    engine: vLLM (Mistral fork)
+    hardware: 1× NVIDIA GB10, 128 GB (DGX Spark)
+    context: 1048576
+    notes: >-
+      Mistral's preview release (HF revision 734979ee; MXFP4 routed experts, part of the trunk MXFP8, the rest BF16)
+      on Mistral's NemoChonk vLLM fork (16916ca8) with vLLM's precompiled kernels; the experts on Humming, the sparse
+      attention on Triton with an fp8 KV cache. MTP speculative decoding (3 tokens), 16 concurrent requests, 1M
+      context. Speculative decoding makes the server non-deterministic. Served text and image, tasks text-only.
+    sampling: {temperature: 1.0, top_p: 1.0, min_p: 0.005}
+    default_effort: high
+    efforts:
+      low: {reasoning_effort: low}
+      high: {reasoning_effort: high}
+      max: {reasoning_effort: max}
+    effort_tiers: {low: low, high: high, max: max}
+
+  - id: mistral-5-flash-mxfp4
+    provider: direct-mistral5-flash
+    endpoint_model: mistral-5-flash
+    display: Mistral 5 Flash
+    model_id: mistral-5-flash
+    developer: mistral
+    family: Mistral-5
+    base_model: Mistral-5-Flash
+    quant: MXFP4 experts, BF16 (as released)
+    engine: vLLM (Mistral fork)
+    hardware: 4× NVIDIA GB10, 128 GB each (3× DGX Spark, 1× Gigabyte AI TOP ATOM)
+    context: 1048576
+    notes: >-
+      Mistral's preview release (HF revision 418b84aa; MXFP4 routed experts, BF16 elsewhere) on Mistral's NemoChonk
+      vLLM fork (16916ca8) with vLLM's precompiled kernels, tensor-parallel over four GB10s on a switchless CX7 ring;
+      the experts on Humming, the sparse attention on Triton with an fp8 KV cache. MTP speculative decoding
+      (3 tokens), 8 concurrent requests, 1M context. Speculative decoding makes the server non-deterministic. Served
+      text and image, tasks text-only.
+    sampling: {temperature: 1.0, top_p: 1.0, min_p: 0.005}
+    default_effort: high
+    efforts:
+      low: {reasoning_effort: low}
+      high: {reasoning_effort: high}
+      max: {reasoning_effort: max}
+    effort_tiers: {low: low, high: high, max: max}
