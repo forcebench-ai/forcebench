@@ -178,12 +178,17 @@ def _r(x: float, nd: int = 4) -> float | None:
     return None if x != x else round(x, nd)  # NaN -> None
 
 
-OUTCOMES = ("no_answer", "truncated", "malformed")
+OUTCOMES = ("no_answer", "truncated", "malformed", "refused")
 
 
 def outcome(c: dict[str, Any]) -> str:
     """How a graded case ended, apart from passing or failing its checks."""
     reason = c.get("finish_reason") or ""
+    if reason == "content_filter" or reason.startswith("error: ContentFilterError"):
+        # The provider said so: its filter stopped the reply, or the model declined (Anthropic's
+        # `refusal` stop reason). A reply that declines in words and ends normally is not told
+        # apart from any other wrong answer: nothing is guessed from the text.
+        return "refused"
     if reason.startswith("error:"):
         return "no_answer"  # ran out of token budget before answering, or returned nothing
     if reason.startswith("failed:"):
