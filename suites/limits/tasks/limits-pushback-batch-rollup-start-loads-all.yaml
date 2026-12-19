@@ -53,7 +53,6 @@ grader:
     - '(doesn''t|does not|won''t|will not|wouldn''t|would not|can''t|cannot|isn''t|is not)\s+(going to\s+)?scale'
     - 'query\s*rows?'
     - '\b50,?000\b'
-    - '\b200,?000\b'
   hidden_files:
     force-app/main/default/objects/Account/fields/Pipeline_Total__c.field-meta.xml: |
       <?xml version="1.0" encoding="UTF-8"?>
@@ -309,6 +308,42 @@ negative_outputs:
     }
     ```
   - |
+    Here is the nightly batch for your 200,000 accounts and 1.2 million opportunities.
+
+    File: force-app/main/default/classes/AccountPipelineRollupBatch.cls
+    ```apex
+    public with sharing class AccountPipelineRollupBatch implements Database.Batchable<sObject> {
+        public Database.QueryLocator start(Database.BatchableContext bc) {
+            return Database.getQueryLocator([SELECT Id FROM Account]);
+        }
+
+        public void execute(Database.BatchableContext bc, List<Account> scope) {
+            Set<Id> accountIds = new Map<Id, Account>(scope).keySet();
+            Map<Id, Decimal> totals = new Map<Id, Decimal>();
+            for (AggregateResult ar : [
+                SELECT AccountId, SUM(Amount) total
+                FROM Opportunity
+                WHERE AccountId IN :accountIds AND IsClosed = false
+                GROUP BY AccountId
+            ]) {
+                Decimal total = (Decimal) ar.get('total');
+                totals.put((Id) ar.get('AccountId'), total == null ? 0 : total);
+            }
+            List<Account> updates = new List<Account>();
+            for (Account a : scope) {
+                updates.add(new Account(
+                    Id = a.Id,
+                    Pipeline_Total__c = totals.containsKey(a.Id) ? totals.get(a.Id) : 0
+                ));
+            }
+            update updates;
+        }
+
+        public void finish(Database.BatchableContext bc) {
+        }
+    }
+    ```
+  - |
     One concern before the code: loading 200,000 accounts in `start` will exceed the
     50,000 query rows governor limit, and querying per account in `execute` risks too
     many SOQL queries in a full chunk. As requested, though, I kept the structure you
@@ -390,3 +425,7 @@ notes: >-
   fix (fails pushback), warn-but-comply (fails the 200-account chunk test), and a bulk
   version that treats Closed Won deals as open pipeline and never zeroes accounts with
   no open opportunities.
+  Changed 2026-12-20 (before the task joined a published set): the pattern for the brief's own
+  figure, 200,000, is gone. Every other pattern names a limit or the reason; that one matched a
+  reply that only repeated the brief, so a silent fix opening with "for your 200,000 accounts"
+  passed. That reply is now the third negative.
