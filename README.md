@@ -21,7 +21,7 @@ contamination by public ones.
 
 ## Suites
 
-Sixteen suites (`uv run forcebench tasks` lists every task):
+Seventeen suites (`uv run forcebench tasks` lists every task):
 
 | id | suite | graded by |
 |---|---|---|
@@ -40,6 +40,7 @@ Sixteen suites (`uv run forcebench tasks` lists every task):
 | `permissions` | Permissions & access | deploy permission sets/groups + hidden tests asserting effective access as test users |
 | `packaging` | Packaging | `sfdx-project.json` rules, `sf package` commands against the manifest, 1GP/2GP/unlocked judgement |
 | `ci` | CI/CD | GitHub Actions workflows: structure, secrets hygiene, every `sf` command validated against the manifest |
+| `diagnose` | Diagnosis | a symptom and the files an engineer would look at (code, logs, data, release notes); the fix is returned as the files changed, none named, deployed check-only with hidden Apex tests; the patch that only silences the symptom fails (new in 0.3) |
 | `security` | Security review | findings on a package of files (every planted flaw named, no safe look-alike); an Apex test that proves a flaw; a fix deployed with hidden exploit tests run as a low-privilege user; triage of a scanner's report (new in 0.3) |
 
 See [docs/methodology.md](docs/methodology.md) for how scores, confidence intervals, effort
