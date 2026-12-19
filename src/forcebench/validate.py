@@ -1,9 +1,11 @@
 """Oracle validation: every task must be solvable and its grader must discriminate.
 
 For each task:
+- the prompt, files included, must fit the smallest context a configuration has,
 - the reference output must pass the grader,
 - an empty reply must fail,
-- every negative output must fail.
+- every negative output must fail,
+- a key that claims what a system does must be confirmed by an org (``forcebench.proof``).
 Tasks whose requirements (org, jest, network) are unavailable are reported as skipped.
 
 Only the task authors' own outputs are graded here, never model output, so LWC Jest tests may
@@ -18,9 +20,10 @@ import contextlib
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from forcebench.answers import extract
-from forcebench.graders import Grade, GradeEnv, get_grader, grade
+from forcebench.answers import MAX_PROMPT_CHARS, SYSTEM_PROMPT, extract, render_prompt
+from forcebench.graders import Grade, GradeEnv, TaskError, get_grader, grade
 from forcebench.graders.lwc import authored_answers
+from forcebench.proof import proof_of, prove
 from forcebench.tasks import Task
 
 
@@ -71,6 +74,11 @@ async def validate_task(task: Task, env: GradeEnv) -> TaskValidation:
     except KeyError as e:
         tv.problems.append(str(e))
         return tv
+    size = len(SYSTEM_PROMPT) + len(render_prompt(task))
+    if size > MAX_PROMPT_CHARS:
+        tv.problems.append(
+            f"the prompt is {size:,} characters with its files; the most is {MAX_PROMPT_CHARS:,}"
+        )
     ref = await grade(task, extract(task, task.reference_output), env)
     tv.reference = ref
     if ref.skipped:
@@ -96,6 +104,19 @@ async def validate_task(task: Task, env: GradeEnv) -> TaskValidation:
             tv.problems.append(f"negative #{i + 1}: {_infra(task, g)}")
         elif g.passed:
             tv.problems.append(f"negative #{i + 1} passes (grader does not discriminate)")
+    if proof_of(task) is not None and not tv.problems:
+        try:
+            proof = await prove(task, env)
+        except TaskError as e:
+            tv.problems.append(str(e))
+            return tv
+        if proof.skipped:
+            # Graded without an org, proven only with one.
+            tv.skipped = f"{proof.skipped}, which the proof of the key needs"
+        elif proof.infra_error:
+            tv.problems.append(f"proof: {_infra(task, proof)}")
+        elif not proof.passed:
+            tv.problems.append(f"the org does not confirm the key: {_report(task, proof)}")
     return tv
 
 
