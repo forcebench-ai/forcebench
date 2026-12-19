@@ -224,6 +224,7 @@ def test_validate_verbose_prints_the_reasons(make_task, monkeypatch):
     result = validate_mod.TaskValidation(task=task, negatives=["answer: got [200]", "x" * 900])
 
     async def fake_validate_tasks(tasks, env, on_done=None, authored=True):
+        assert on_done is not None
         on_done(result)
         return [result]
 
