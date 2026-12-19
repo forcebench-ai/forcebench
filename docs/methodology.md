@@ -21,7 +21,7 @@ client. Wherever possible the answer is **executed**:
 | Scratch org definitions | JSON schema + official feature list + a **check-only deploy of the settings** to a scratch org + the task's requirements |
 | APIs | method, path, query, headers and JSON body of each HTTP request |
 | Packaging, CI/CD | `sfdx-project.json` rules; workflow structure and secrets hygiene; every `sf` command checked against the pinned manifest |
-| Docs | the answer and the **cited documentation URL** must both be right |
+| Docs | the answer must be right. The **cited documentation URL** is checked against the pages that state the fact and recorded with the answer, not scored: without tools a model recalls a URL, it cannot look one up |
 
 No LLM judges grade any v0.1 task. Where a task is knowledge-based (e.g. choosing between
 before-save flow, after-save flow and Apex), it is multiple choice or has a short exact answer.

@@ -55,6 +55,15 @@ def _infra(task: Task, g: Grade) -> str:
     return "infra error" if task.visibility == "private" else f"infra error: {g.infra_error}"
 
 
+def _clean(g: Grade) -> bool:
+    """Whether a task's own correct answer passes every check.
+
+    Checks that are only reported count here too (the citation of a docs answer): otherwise
+    nothing would hold the task's patterns to its own answers.
+    """
+    return g.passed and all(c.passed for c in g.checks)
+
+
 async def validate_task(task: Task, env: GradeEnv) -> TaskValidation:
     tv = TaskValidation(task=task)
     try:
@@ -70,7 +79,7 @@ async def validate_task(task: Task, env: GradeEnv) -> TaskValidation:
     if ref.infra_error:
         tv.problems.append(f"reference: {_infra(task, ref)}")
         return tv
-    if not ref.passed:
+    if not _clean(ref):
         tv.problems.append(f"reference output fails: {_report(task, ref)}")
     empty = await grade(task, extract(task, ""), env)
     if empty.passed:
@@ -79,7 +88,7 @@ async def validate_task(task: Task, env: GradeEnv) -> TaskValidation:
         g = await grade(task, extract(task, alt), env)
         if g.infra_error:
             tv.problems.append(f"alternative #{i + 1}: {_infra(task, g)}")
-        elif not g.passed:
+        elif not _clean(g):
             tv.problems.append(f"alternative #{i + 1} fails: {_report(task, g)}")
     for i, neg in enumerate(task.negative_outputs):
         g = await grade(task, extract(task, neg), env)

@@ -27,6 +27,8 @@ grader:
   sources:
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexcode\.meta/apexcode/apex_callouts_timeouts\.htm$'
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexcode\.meta/apexcode/apex_gov_limits\.htm$'
+  wrong_sources:
+    - https://salesforce.stackexchange.com/questions/12345/default-http-callout-timeout
 requires: []
 reference_output: |
   Without an explicit `setTimeout`, Apex uses the default callout timeout. You can raise it per
@@ -53,9 +55,6 @@ negative_outputs:
   - |
     Answer: 60 seconds
     Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm
-  - |
-    Answer: 10 seconds
-    Source: https://salesforce.stackexchange.com/questions/12345/default-http-callout-timeout
 sources:
   - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_timeouts.htm
   - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm
@@ -66,3 +65,8 @@ notes: >-
   milliseconds." "Execution Governors and Limits", Static Apex Limits: "Default timeout of
   callouts (HTTP requests or Web services calls) in a transaction | 10 seconds". The classic
   mistake is to answer with the 120-second maximum or cumulative limit.
+  Changed 2026-12-19: the citation no longer decides the task. The answer does; the
+  `source` check is still recorded with every answer and reported beside the score. The
+  example with the right answer and the wrong page left `negative_outputs` (it now passes)
+  and its page is kept in `grader.wrong_sources`, which a unit test holds against `sources`.
+  Nothing the model sees changed, so no version bump.

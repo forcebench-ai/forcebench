@@ -97,7 +97,7 @@ Answer formats, as the model is told to reply:
 | `http_request` | checks method, path, query, headers and JSON body of each request | `requests`, `ordered`, `allow_extra` |
 | `choice` | exact set of letters | `correct` |
 | `short_answer` | normalized string / regex / numeric match; an answer naming more than one candidate ("1 or 50", "between 25 and 50", "25, 50") fails unless it equals an `accept` string (context, consequences, conversions, previous values, release names and "(or do X)" asides are not candidates), and an answer whose conclusion restates a value ("25 in general, so 5 here", "1 + 2 = 3") is matched on that value (see `graders/_hedge.py`) | `accept`, `regex`, `numeric`, `allow_range` (the task asks for a range), `single_value: false` (turns the hedge check off) |
-| `docs_qa` | short answer + cited documentation URL | `accept`/`regex`/`numeric`/`allow_range`/`single_value`, `sources` (regexes on host+path) |
+| `docs_qa` | short answer, which decides the task, plus a cited documentation URL, which is recorded as the `source` check and never part of the pass | `accept`/`regex`/`numeric`/`allow_range`/`single_value`, `sources` (regexes on host+path), `wrong_sources` (pages that must not match them) |
 
 Suite-specific graders (`sf_cli`, `scratch_def`, `lwc_jest`, …) document their params in their
 module docstring under `src/forcebench/graders/`.

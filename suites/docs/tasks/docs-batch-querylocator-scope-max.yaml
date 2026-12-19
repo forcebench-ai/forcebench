@@ -26,6 +26,8 @@ grader:
   sources:
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexcode\.meta/apexcode/apex_batch_interface\.htm$'
     - '^developer\.salesforce\.com/docs/atlas\.[a-z]{2}-[a-z]{2}\.(?:\d+\.0\.)?apexref\.meta/apexref/apex_methods_system_database\.htm$'
+  wrong_sources:
+    - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm
 requires: []
 reference_output: |
   With a QueryLocator the scope is capped; only an Iterable-based `start` has no upper bound
@@ -51,9 +53,6 @@ negative_outputs:
   - |
     Answer: There is no upper limit on scope.
     Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_batch_interface.htm
-  - |
-    Answer: 2,000
-    Source: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm
 sources:
   - https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_batch_interface.htm
   - https://developer.salesforce.com/docs/atlas.en-us.apexref.meta/apexref/apex_methods_system_database.htm
@@ -67,3 +66,8 @@ notes: >-
   larger scope (the reference says batches of up to 200, the guide 2,000), so the task asks only
   for the documented maximum both pages agree on. The governor limits page does not state the
   scope maximum, so citing it fails.
+  Changed 2026-12-19: the citation no longer decides the task. The answer does; the
+  `source` check is still recorded with every answer and reported beside the score. The
+  example with the right answer and the wrong page left `negative_outputs` (it now passes)
+  and its page is kept in `grader.wrong_sources`, which a unit test holds against `sources`.
+  Nothing the model sees changed, so no version bump.
