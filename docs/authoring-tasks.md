@@ -331,6 +331,26 @@ Rules:
 9. **`skill: investigate`** for Find, Triage and Configuration exposure; `build` for Prove and
    Fix when the prompt names the flaw, `investigate` when it gives only the symptom.
 
+What the grader orgs do at API 67.0, checked by execution on 2026-12-20 as a Standard User with
+a permission set, on an object with a Private sharing model. Write flaws and look-alikes from
+this, not from how earlier API versions behaved:
+
+- A query or a DML statement runs in **user mode** unless it says otherwise: record sharing,
+  object and field permissions all apply. This holds in a `without sharing` class, in a class
+  with no sharing keyword and in a trigger. A query that selects or sorts by a field the user
+  cannot read throws; so does DML on one.
+- `WITH SYSTEM_MODE`, `AccessLevel.SYSTEM_MODE` and `as system` drop field and object
+  permissions everywhere. They drop record sharing only in a `without sharing` class or a
+  trigger: in a `with sharing` class, or one with no keyword, the rows are still the user's.
+- A class whose `-meta.xml` says an older API version (60.0) keeps the old default: system mode,
+  so no field permissions, with sharing as its keyword or its caller says.
+- SOQL refuses `AND` mixed with `OR` without parentheses, so an injected `OR` works only where
+  the filter around it is a single condition (or all `OR`).
+
+So a `without sharing` class with a plain query is a guarded look-alike, and a flaw needs system
+mode, an older API version, or a check the code should make itself (who may approve, whose
+record an id names).
+
 A Find or Configuration exposure task proves its planted flaws (`grader.proof`, as a prediction
 proves its key): `exploits` names, for each planted flaw, the Apex test that exploits it in the
 files shown and passes because the exploit works; a flaw no Apex test can reach (markup, a
