@@ -33,6 +33,9 @@ class TaskValidation:
     problems: list[str] = field(default_factory=list)
     skipped: str | None = None
     reference: Grade | None = None
+    # Why each negative output fails, in order: a negative that fails for another reason than
+    # the one it was written for tests nothing, and only its author can tell (`validate -v`).
+    negatives: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -104,6 +107,8 @@ async def validate_task(task: Task, env: GradeEnv) -> TaskValidation:
             tv.problems.append(f"negative #{i + 1}: {_infra(task, g)}")
         elif g.passed:
             tv.problems.append(f"negative #{i + 1} passes (grader does not discriminate)")
+        else:
+            tv.negatives.append(_report(task, g))
     if proof_of(task) is not None and not tv.problems:
         try:
             proof = await prove(task, env)

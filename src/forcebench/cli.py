@@ -275,6 +275,11 @@ def select_tasks(
     return suites, tasks
 
 
+# How much of a negative output's failure `validate -v` prints: enough to tell which check failed
+# and why, not a whole compile log.
+NEGATIVE_REASON_CHARS = 400
+
+
 @app.command()
 def version() -> None:
     """Show harness and benchmark versions."""
@@ -392,6 +397,11 @@ def validate(
                 console.print(f"     {p}")
         elif verbose:
             console.print(f"{pos} [green]ok[/]   {r.task.id}")
+            for i, why in enumerate(r.negatives):
+                # Not markup: a grader's report quotes code, brackets included.
+                console.print(
+                    f"     negative #{i + 1} fails: {why[:NEGATIVE_REASON_CHARS]}", markup=False
+                )
 
     results = asyncio.run(validation.validate_tasks(tasks, env, on_done=show, authored=authored))
     bad = sum(bool(r.problems) and not r.skipped for r in results)
