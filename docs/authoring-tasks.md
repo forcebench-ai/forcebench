@@ -53,6 +53,8 @@ context_files:                         # optional: existing code/config shown to
 answer:
   format: files | command | json | choice | text | soql | http
   files: [force-app/main/default/classes/X.cls]   # format=files: paths the model must return
+  changed: true                                   # format=files, instead of `files`: the model returns the files it
+                                                  # changes or adds; the rest are graded as shown in context_files
   choices: {A: ..., B: ..., C: ..., D: ...}       # format=choice
   multiple: false                                 # format=choice: select-all-that-apply
   cite: false                                     # format=text: also require `Source: <url>`
