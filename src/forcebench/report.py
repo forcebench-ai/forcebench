@@ -549,8 +549,11 @@ def build_entry(
     pending = pending_in.total()
     per_task = {tid: mean(v) for tid, v in samples.items()}
     by_suite: dict[str, list[float]] = defaultdict(list)
+    by_skill: dict[str, list[float]] = defaultdict(list)
     for tid, score in per_task.items():
         by_suite[current[tid].suite].append(score)
+        if skill := current[tid].skill:
+            by_skill[skill].append(score)
     # A suite is complete when every one of its tasks has a graded answer and none of its
     # answers is pending. Pending answers are not a random sample (slow answers, answers
     # invalidated or cut off by the endpoint are more often failures), so a suite with some
@@ -610,6 +613,9 @@ def build_entry(
         if complete
         else {},
         "suites": suite_scores,
+        # The score on the tasks of each skill (recall, build, investigate: tasks.Skill), over
+        # tasks rather than suites; empty until the entry is complete.
+        "skills": {k: _suite_score(by_skill[k]) for k in sorted(by_skill)} if complete else {},
         "per_task": {k: _r(v, 3) for k, v in sorted(per_task.items())},
         # Over the answers whose usage the server reported; None when it reported none.
         "tokens": {
@@ -841,6 +847,7 @@ def build_leaderboard(
                 "suite": t.suite,
                 "title": t.title,
                 "difficulty": t.difficulty,
+                "skill": t.skill,
                 "observed_difficulty": observed[t.id]["proposed"],
             }
             for s in suites

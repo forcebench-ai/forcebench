@@ -1316,3 +1316,24 @@ def test_a_provisional_ranking_carries_usage_on_its_own_suites(suites, tmp_path,
     assert block["suites"] == ["a"]
     for scored in block["entries"].values():
         assert scored["usage"]["1"]["overall"]["tasks"] == 2, "suite a's tasks only"
+
+
+def test_a_complete_entry_is_scored_per_skill_over_tasks(suites):
+    """The mean pass@1 of the tasks labelled with each skill; an unlabelled task is in none."""
+    by_id = {t.id: t for s in suites for t in s.tasks}
+    by_id["a-0"].skill = by_id["a-1"].skill = by_id["b-0"].skill = "build"
+    by_id["b-1"].skill = "investigate"
+    cases = [_case("a-0"), _case("a-1", passed=False), _case("b-0"), _case("b-1", passed=False)]
+
+    e = build_entry([(_meta(), cases)], suites)
+    assert e["complete"]
+    assert set(e["skills"]) == {"build", "investigate"}
+    assert e["skills"]["build"]["n"] == 3
+    assert e["skills"]["build"]["score"] == pytest.approx(2 / 3, abs=1e-4)
+    assert e["skills"]["investigate"]["score"] == 0.0
+    # Suites weigh equally in the overall score, tasks in a skill's.
+    assert e["overall"]["score"] == pytest.approx(0.5)
+
+    by_id["b-1"].skill = None
+    assert set(build_entry([(_meta(), cases)], suites)["skills"]) == {"build"}
+    assert build_entry([(_meta(), cases[:3])], suites)["skills"] == {}

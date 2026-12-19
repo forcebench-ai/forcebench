@@ -99,6 +99,7 @@ Answer formats, as the model is told to reply:
 | `choice` | exact set of letters | `correct` |
 | `short_answer` | normalized string / regex / numeric match; an answer naming more than one candidate ("1 or 50", "between 25 and 50", "25, 50") fails unless it equals an `accept` string (context, consequences, conversions, previous values, release names and "(or do X)" asides are not candidates), and an answer whose conclusion restates a value ("25 in general, so 5 here", "1 + 2 = 3") is matched on that value (see `graders/_hedge.py`) | `accept`, `regex`, `numeric`, `allow_range` (the task asks for a range), `single_value: false` (turns the hedge check off) |
 | `docs_qa` | short answer, which decides the task, plus a cited documentation URL, which is recorded as the `source` check and never part of the pass | `accept`/`regex`/`numeric`/`allow_range`/`single_value`, `sources` (regexes on host+path), `wrong_sources` (pages that must not match them) |
+| `findings` | a security review answered as JSON, `{"findings": [{file, component, class}]}`. Pass = every planted flaw is named (its file, one of its components, its class) and no guarded look-alike is named. Findings that name neither are recorded as the `unlisted` check and decide nothing unless the task is `strict` | `planted: [{id, file, component, class, also}]`, `guarded: [{file, component}]` (at least one), `classes`, `strict` |
 
 Suite-specific graders (`sf_cli`, `scratch_def`, `lwc_jest`, …) document their params in their
 module docstring under `src/forcebench/graders/`.
