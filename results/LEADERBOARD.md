@@ -1,6 +1,6 @@
 # Forcebench v0.3.0 results
 
-Generated 2026-12-20T14:31:10+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@3** is the overall score within three attempts, each retry shown what the environment reported about the last (deploy and test errors), with the failed answers it fixed; — until the attempts are done.
+Generated 2026-12-20T14:43:56+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@3** is the overall score within three attempts, each retry shown what the environment reported about the last (deploy and test errors), with the failed answers it fixed; — until the attempts are done.
 
 ## Provisional ranking, full set: 8 of 17 suites (142 tasks)
 
@@ -47,11 +47,11 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | 37 | Claude Sonnet 5 | Unknown | Unknown | medium | 64 (57 to 71) |
 | 38 | Claude Haiku 5.5 | Unknown | Unknown | low | 62 (54 to 69) |
 | 39 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | low | 61 (54 to 69) |
-| 40 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | 60 (53 to 67) |
-| 41 | MiMo V2.6 Pro | FP8 | Unknown | on | 60 (52 to 67) |
-| 42 | DeepSeek V4 Pro | FP8 | Unknown | high | 59 (51 to 66) |
-| 43 | Claude Sonnet 5 | Unknown | Unknown | off | 55 (47 to 62) |
-| 44 | Claude Sonnet 5 | Unknown | Unknown | low | 53 (45 to 60) |
+| 40 | Claude Sonnet 5 | Unknown | Unknown | off | 61 (54 to 69) |
+| 41 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | 60 (53 to 67) |
+| 42 | MiMo V2.6 Pro | FP8 | Unknown | on | 60 (52 to 67) |
+| 43 | DeepSeek V4 Pro | FP8 | Unknown | high | 59 (51 to 66) |
+| 44 | Claude Sonnet 5 | Unknown | Unknown | low | 58 (50 to 65) |
 | 45 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | off | 50 (43 to 58) |
 | 46 | Inkling Small | FP8 | Unknown | high | 48 (41 to 55) |
 | 47 | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | high | 46 (38 to 54) |
@@ -120,11 +120,11 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | 16 | Claude Haiku 5.5 | Unknown | Unknown | high | full | 63 (58 to 67) | 76 (58/146 fixed) | complete | 59 | 88 | 88 | 75 | 77 | 76 | 44 | 50 | 72 | 94 | 62 | 50 | 59 | 22 | 40 | 72 | 39 | 3 | 7769 | 33 |
 | 17 | Claude Sonnet 5 | Unknown | Unknown | medium | full | 62 (57 to 66) | 76 (53/144 fixed) | complete | 50 | 82 | 53 | 75 | 87 | 76 | 50 | 61 | 68 | 94 | 50 | 50 | 65 | 28 | 56 | 68 | 33 | 0 | 2821 | 29 |
 | 18 | Claude Haiku 5.5 | Unknown | Unknown | low | full | 61 (56 to 65) | 74 (47/143 fixed) | complete | 53 | 76 | 76 | 80 | 89 | 71 | 39 | 33 | 72 | 94 | 56 | 50 | 59 | 11 | 62 | 80 | 28 | 0 | 3148 | 13 |
-| 19 | Claude Haiku 4.5 | Unknown | Unknown | on | full | 37 (33 to 42) | 50 (53/237 fixed) | complete | 38 | 41 | 41 | 30 | 60 | 41 | 39 | 6 | 48 | 72 | 38 | 22 | 47 | 6 | 33 | 44 | 28 | 0 | 6554 | 53 |
-| 20 | Claude Haiku 4.5 | Unknown | Unknown | off | full | 29 (25 to 34) | 44 (64/276 fixed) | complete | 26 | 41 | 47 | 30 | 38 | 41 | 28 | 6 | 28 | 50 | 31 | 17 | 24 | 6 | 11 | 52 | 22 | 0 | 1346 | 11 |
-| 21 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | full | 10 (7 to 14) | 15 (25/347 fixed) | complete | 6 | 24 | 18 | 0 | 13 | 6 | 0 | 0 | 12 | 6 | 19 | 11 | 24 | 0 | 11 | 24 | 6 | 26 | 19808 | 141 |
-| — | Claude Sonnet 5 | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 80\* | 71 | 50\* | 65 | - | 24 | 50 | 38\* | 68\* | 89 | 56 | 39 | 67\* | 12\* | - | 79\* | 28 | 0 | 747 | 7 |
-| — | Claude Sonnet 5 | Unknown | Unknown | off | full | — | — | partial (8/17 suites complete) | 85\* | 76 | 44\* | 70 | - | 24 | 50 | 50\* | 63\* | 94 | 56 | 39 | 67\* | 19\* | - | 84\* | 28 | 0 | 935 | 9 |
+| 19 | Claude Sonnet 5 | Unknown | Unknown | off | full | 57 (53 to 62) | 72 (57/162 fixed) | complete | 59 | 76 | 47 | 70 | 68 | 76 | 50 | 44 | 60 | 94 | 56 | 39 | 65 | 17 | 51 | 76 | 28 | 0 | 1659 | 16 |
+| 20 | Claude Sonnet 5 | Unknown | Unknown | low | full | 55 (51 to 60) | 68 (48/165 fixed) | complete | 50 | 71 | 53 | 65 | 83 | 65 | 50 | 33 | 64 | 89 | 56 | 39 | 65 | 11 | 53 | 68 | 28 | 0 | 1517 | 15 |
+| 21 | Claude Haiku 4.5 | Unknown | Unknown | on | full | 37 (33 to 42) | 50 (53/237 fixed) | complete | 38 | 41 | 41 | 30 | 60 | 41 | 39 | 6 | 48 | 72 | 38 | 22 | 47 | 6 | 33 | 44 | 28 | 0 | 6554 | 53 |
+| 22 | Claude Haiku 4.5 | Unknown | Unknown | off | full | 29 (25 to 34) | 44 (64/276 fixed) | complete | 26 | 41 | 47 | 30 | 38 | 41 | 28 | 6 | 28 | 50 | 31 | 17 | 24 | 6 | 11 | 52 | 22 | 0 | 1346 | 11 |
+| 23 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | full | 10 (7 to 14) | 15 (25/347 fixed) | complete | 6 | 24 | 18 | 0 | 13 | 6 | 0 | 0 | 12 | 6 | 19 | 11 | 24 | 0 | 11 | 24 | 6 | 26 | 19808 | 141 |
 | — | DeepSeek V4 Flash Vision (exp) | FP8 + FP4 experts | vLLM | high | full | — | — | partial (8/17 suites complete) | 25\* | 47 | 50\* | 50 | - | 29 | 11 | 6\* | 74\* | 50 | 19 | 28 | 33\* | 19\* | - | 74\* | 28 | 19 | 15886 | 927 |
 | — | DeepSeek V4 Pro | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 45\* | 65 | 62\* | 80 | - | 53 | 39 | 6\* | 74\* | 83 | 56 | 28 | 67\* | 25\* | - | 89\* | 67 | 6 | 11324 | 161 |
 | — | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | full | — | — | partial (8/17 suites complete) | 60\* | 71 | 81\* | 85 | - | 59 | 39 | 25\* | 68\* | 89 | 50 | 44 | 60\* | 19\* | - | 84\* | 78 | 3 | 9068 | 626 |
