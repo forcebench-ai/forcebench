@@ -275,7 +275,10 @@ grader:
 
 **Stated or found.** To measure what finding the fact costs, an investigation task can have a
 study twin (`status: study`) that is the same task with the cause stated in the prompt. The gap
-between the two pass rates is the skill; the twin is never ranked.
+between the two pass rates is the skill; the twin is never ranked. The twins live in the study
+suite `stated`: `suites/stated/tasks/stated-<id>.yaml`, `suite: stated`, tagged `pair:<id>` with
+the id of its original, whose files, grader and outputs it copies. One paragraph of the prompt
+is added, nothing else.
 
 ## Security tasks
 
