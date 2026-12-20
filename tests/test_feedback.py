@@ -176,6 +176,50 @@ def test_attempts_live_in_the_run_and_only_failures_are_retried(fake, make_task,
     assert json.loads((out3 / "run.json").read_text())["task_ids"] == []
 
 
+def test_a_retry_written_for_an_older_task_version_is_generated_again(fake, make_task, tmp_path):
+    reg, calls, replies, _ = fake
+    rules = [{"path": "fixed", "equals": True}]
+    env = GradeEnv(work_dir=tmp_path / "work")
+
+    def case(directory):
+        (row,) = (json.loads(x) for x in (directory / "cases.jsonl").read_text().splitlines())
+        return row
+
+    def attempt(n, task):
+        out = asyncio.run(feedback.generate_attempt(reg, run_dir, n, [task], concurrency=1))
+        asyncio.run(grade(out, [task], env, progress=False))
+        return out
+
+    old = make_task({"format": "json"}, {"type": "json_rules", "rules": rules})
+    run_dir = asyncio.run(
+        generate(reg, MODEL, "low", [old], run_dir=tmp_path / RUN, progress=False)
+    )
+    asyncio.run(grade(run_dir, [old], env, progress=False))
+    for n in (2, 3):
+        assert not case(attempt(n, old))["passed"]
+
+    # The task changes: a resume answers it again, and that answer fails too.
+    task = make_task({"format": "json"}, {"type": "json_rules", "rules": rules}, version=2)
+    replies[0] = "still not json"
+    asyncio.run(generate(reg, MODEL, "low", [task], run_dir=run_dir, progress=False))
+    asyncio.run(grade(run_dir, [task], env, progress=False))
+    n = len(calls)
+    out = attempt(2, task)
+    assert len(calls) == n + 1, "the retry of the older version's answer is not kept"
+    assert calls[-1][1] == [(render_prompt(task), "still not json")]
+    assert json.loads((out / "run.json").read_text())["generation_pending"] == 0
+    assert (case(out)["task_version"], case(out)["stale"], case(out)["skipped"]) == (2, False, None)
+
+    # Attempt 3 held a retry for the older version as well.
+    replies[0] = '```json\n{"fixed": true}\n```'
+    out3 = attempt(3, task)
+    assert len(calls) == n + 2
+    assert len(calls[-1][1]) == 2, "it carries attempt 1's and attempt 2's answers"
+    assert (case(out3)["task_version"], case(out3)["passed"]) == (2, True)
+    attempt(3, task)
+    assert len(calls) == n + 2, "an answer to the task as it is now is kept"
+
+
 def test_only_numbered_attempts_of_a_run_are_run_directories(tmp_path):
     run = tmp_path / RUN
     runner.check_run_dir(attempt_dir(run, 2))
