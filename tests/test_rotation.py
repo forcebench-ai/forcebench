@@ -9,7 +9,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from forcebench import CANARY_GUID
+from forcebench import BENCHMARK_VERSION, CANARY_GUID
 from forcebench.answers import prompt_sha
 from forcebench.cli import app
 from forcebench.pool import (
@@ -171,8 +171,15 @@ def test_retired_from_private_is_for_public_tasks():
         )
 
 
-def test_the_command_is_a_dry_run_unless_applied_and_waits_for_a_version_bump(setup):
+def test_the_command_is_a_dry_run_unless_applied_and_waits_for_a_version_bump(
+    setup, tmp_path, monkeypatch
+):
     suites, pool = setup
+    # The published leaderboard is of this benchmark version: nothing was bumped since.
+    results = tmp_path / "results"
+    results.mkdir()
+    (results / "leaderboard.json").write_text(json.dumps({"version": BENCHMARK_VERSION}))
+    monkeypatch.setattr("forcebench.cli.RESULTS_DIR", results)
     source = pool.suites_dir / "alpha" / "tasks" / "alpha-hidden-one.yaml"
     dry = CliRunner().invoke(app, ["private", "retire", "alpha-hidden-one"])
     assert dry.exit_code == 0
