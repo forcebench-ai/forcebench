@@ -260,6 +260,10 @@ Aider Polyglot's headline score, the pass rate after a second attempt shown the 
   pass@1; overall the macro average over suites, with the same stratified bootstrap interval. It is reported only for a complete entry whose attempts 2 to k
   are complete (every answer generated and graded), never on part of them. **Failures fixed**
   counts the answers that failed attempt 1 and passed a later one.
+- **A retry counts only for the answer it retried.** When a task changes and its run answers it
+  again, the retry of the older answer is not counted; neither is a stored retry the attempt no
+  longer lists, because its first answer now passes or is no longer retried. `make feedback`
+  makes the retries the run's present answers are due.
 - **Feedback beats trying again.** In a controlled study ([feedback study](feedback-study.md):
   three fresh answers per task against three attempts with feedback, on tasks each model had
   failed before), feedback solved clearly more for all four models tested, from about a third

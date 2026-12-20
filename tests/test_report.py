@@ -1078,6 +1078,32 @@ def test_c_at_k_per_suite(suites):
     assert e["c_at"]["2"]["suites"]["a"]["score"] == 0.5
 
 
+def test_c_at_k_does_not_follow_a_retry_of_another_task_version():
+    # Task a changed and the run answered it again (version 2), failing without the environment
+    # saying why: the stored retry replied to feedback on the version 1 answer.
+    answers = [("r", _answer(t, False, task_version=v)) for t, v in (("a", 2), ("b", 1))]
+    retries = [_answer(t, True, task_version=1) for t in ("a", "b")]
+    out = _c_at(answers, {"a": "s", "b": "s"}, {"r": {2: ({"generation_pending": 0}, retries)}})
+    assert out["2"]["score"] == 0.5
+    assert out["fixed"] == {"fixed": 1, "failed": 2, "within": 2}
+
+
+def test_an_attempt_row_its_run_json_no_longer_lists_is_left_out(tmp_path):
+    # Grading keeps the rows it does not grade again: b is no longer retried (it failed without
+    # the environment saying why), and c has since passed, its old retry graded as stale.
+    attempt = tmp_path / _rid("r1") / "attempts" / "2"
+    attempt.mkdir(parents=True)
+    rows = [_answer("a", True), _answer("b", True), _answer("c", False, skipped="stale")]
+    meta = {"attempt": 2, "generation_pending": 0, "task_ids": ["a"]}
+    (attempt / "run.json").write_text(json.dumps(meta))
+    (attempt / "cases.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    attempts = {"r": report.load_attempts(attempt.parent.parent)}
+    assert [r["task_id"] for r in attempts["r"][2][1]] == ["a"]
+    answers = [("r", _answer("a", False)), ("r", _answer("b", False)), ("r", _answer("c", True))]
+    out = _c_at(answers, dict.fromkeys("abc", "s"), attempts)
+    assert out["fixed"] == {"fixed": 1, "failed": 2, "within": 2}
+
+
 def test_c_at_k_waits_for_complete_attempts():
     answers = [("r", _answer("a", False))]
     pending = {"generation_pending": 1}

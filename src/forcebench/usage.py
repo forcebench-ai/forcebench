@@ -64,7 +64,8 @@ def follow(
 
     ``later[(run id, k)]`` holds attempt k's answers by (task, sample). A chain stops at the
     attempt that passed, or at the first attempt that holds no retry of it (the environment
-    reported nothing to fix).
+    reported nothing to fix). A retry written for another version of the task is no retry of it:
+    it replied to feedback on an answer the run has since replaced.
     """
     chains: list[Chain] = []
     for run_id, c in answers:
@@ -73,7 +74,7 @@ def follow(
             if passed:
                 break
             retry = later[(run_id, k)].get((c["task_id"], c["sample"]))
-            if retry is None:
+            if retry is None or retry.get("task_version") != c.get("task_version"):
                 break
             cases.append(retry)
             passed = k if retry["passed"] else None

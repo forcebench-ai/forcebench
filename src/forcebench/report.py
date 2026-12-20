@@ -387,15 +387,24 @@ MAX_ATTEMPTS = 3
 
 
 def load_attempts(run_dir: Path) -> Attempts:
-    """A run's graded attempts (forcebench.feedback), by number; an ungraded one is left out."""
+    """A run's graded attempts (forcebench.feedback), by number; an ungraded one is left out.
+
+    Only the retries an attempt holds now. Grading keeps the rows it does not grade again, so an
+    attempt's cases.jsonl can still have the retry of an answer that has since passed or is no
+    longer retried: its run.json no longer lists the task, and the row is left out.
+    """
     found: Attempts = {}
     base = run_dir / ATTEMPTS
     for meta_path in sorted(base.glob("*/run.json")) if base.is_dir() else []:
         n, cases_path = meta_path.parent.name, meta_path.parent / "cases.jsonl"
         if not (n.isdigit() and int(n) >= 2) or not cases_path.exists():
             continue
+        meta = json.loads(meta_path.read_text())
         rows = [json.loads(x) for x in cases_path.read_text().splitlines() if x.strip()]
-        found[int(n)] = (json.loads(meta_path.read_text()), rows)
+        if "task_ids" in meta:
+            held = set(meta["task_ids"])
+            rows = [r for r in rows if r["task_id"] in held]
+        found[int(n)] = (meta, rows)
     return found
 
 
