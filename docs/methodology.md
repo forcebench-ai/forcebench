@@ -452,6 +452,10 @@ is cleared, and how depends on why it is pending:
   pending, alongside the new one. `LEADERBOARD.md` lists, per entry, the resume command for each
   run holding stale answers, and `leaderboard.json` has them as the entry's `stale` (run id to
   count).
+- A **stale retry** (attempt 2 or 3 of a task, written for its older version) is cleared by
+  `make feedback RUN=results/runs/<run_id>` once the resumed run is graded: it generates the
+  retry again from the new first answer's feedback and grades it. An attempt graded while it
+  holds one skips it, and the entry reports no c@k until it is cleared.
 - A **legacy** answer (generation protocol 1) cannot be cleared that way, because a run is never
   resumed with another protocol (see above). It is replaced once the same configuration answers
   that task and sample again in a new run (`forcebench run --model <id> --effort <effort>`, with

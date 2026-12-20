@@ -207,6 +207,21 @@ class GenerationStore:
         stored = self.provenance.get(key, {}).get("task_version")
         return stored if stored is not None else run_versions.get(key.partition("#")[0], 1)
 
+    def current(
+        self, key: str, version: int, sha: str, run_versions: dict[str, int]
+    ) -> Generation | None:
+        """The stored answer for ``key`` if it answers the task as it is now, else None.
+
+        ``version`` and ``sha`` are the task's version and the hash of its rendered prompt. An
+        answer written for an older version of the task, or for another prompt, is generated
+        again: by a resume, and by an attempt for its retries (forcebench.feedback).
+        """
+        gen = self.done.get(key)
+        if gen is None or self.task_version(key, run_versions) != version:
+            return None
+        stored_prompt = self.provenance.get(key, {}).get("prompt_sha")
+        return gen if stored_prompt in (None, sha) else None  # older records have no hash
+
     def append(self, records: list[dict[str, Any]]) -> None:
         """Append records durably: one write per complete line, synced to disk before returning.
 
@@ -777,13 +792,8 @@ async def _generate(
         task = by_id[task_id]
         prompt = render_prompt(task)
         sha = prompt_sha(task)  # of exactly `prompt`, as suites/prompt-hashes.json records it
-        gen = store.done.get(key)
-        stored_prompt = store.provenance.get(key, {}).get("prompt_sha")
-        if gen is not None and (
-            store.task_version(key, run_versions) != task.version
-            or stored_prompt not in (None, sha)  # older records have no hash
-        ):
-            gen = None  # it answered an older version of the task, or another prompt
+        # None too when it answered an older version of the task, or another prompt.
+        gen = store.current(key, task.version, sha, run_versions)
         if gen is None:
             if agent_client is not None:
                 gen = await agent_client.generate_task(task, int(sample), SYSTEM_PROMPT, prompt)

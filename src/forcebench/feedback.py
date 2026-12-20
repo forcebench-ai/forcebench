@@ -199,6 +199,8 @@ async def generate_attempt(
         }
         write_run(out, meta)
         store = GenerationStore(out / "raw" / "generations.jsonl")
+        # Task versions as this attempt recorded them: its older answers carry none of their own.
+        run_versions: dict[str, int] = meta.get("task_versions") or {}
         client = Client(m, registry.provider_for(m), effort)
         sem = asyncio.Semaphore(concurrency)
 
@@ -214,8 +216,17 @@ async def generate_attempt(
             if on_answer is not None:
                 on_answer(key, gen)
 
-        await asyncio.gather(*(attempt(k) for k in sorted(todo) if k not in store.done))
+        def answered(key: str) -> bool:
+            """Whether the attempt holds a retry of the task as it is now.
+
+            A retry stored for an older version of the task replied to feedback on an answer
+            attempt 1 no longer holds (a resume regenerated it): it is generated again too.
+            """
+            task = by_id[key.partition("#")[0]]
+            return store.current(key, task.version, prompt_sha(task), run_versions) is not None
+
+        await asyncio.gather(*(attempt(k) for k in sorted(todo) if not answered(k)))
         meta["generated_at"] = dt.datetime.now(dt.UTC).isoformat()
-        meta["generation_pending"] = sum(k not in store.done for k in todo)
+        meta["generation_pending"] = sum(not answered(k) for k in todo)
         write_run(out, meta)
     return out
