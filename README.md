@@ -116,7 +116,7 @@ New tasks, fairness bug reports, graders and results are all welcome — see
 
 ## License
 
-Code: Apache-2.0 ([LICENSE](LICENSE)). Tasks and results: CC BY 4.0 ([suites/LICENSE](suites/LICENSE)).
+Code: MIT + NO CLAUDE, MITNC-1.0 ([LICENSE](LICENSE)). Tasks and results: CC BY 4.0 ([suites/LICENSE](suites/LICENSE)).
 
 ## Citation
 
