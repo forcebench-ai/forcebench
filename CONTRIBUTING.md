@@ -40,4 +40,4 @@ the Salesforce CLI outside the sandbox, so your own logged-in orgs are never at 
   `main`: new tasks land together with a benchmark version bump (see Versioning in
   [docs/authoring-tasks.md](docs/authoring-tasks.md)).
 - By contributing tasks you license them under CC BY 4.0 (see `suites/LICENSE`); code is
-  Apache-2.0 (see `LICENSE`).
+  MIT + NO CLAUDE, MITNC-1.0 (see `LICENSE`).
