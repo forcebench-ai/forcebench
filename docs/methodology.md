@@ -281,9 +281,13 @@ Runs follow the shape of established code benchmarks (SWE-bench, EvalPlus, LiveC
 Headline results use the **full** task set. Expensive sweeps (several reasoning-effort levels
 of one model) use **lite**, a fixed stratified subset of 4 tasks per suite (1 easy, 2 medium,
 1 hard) chosen by a salted hash of the task id (`suites/lite.yaml`); lite results are only
-compared with lite results. The subset is fixed within a benchmark version: it was drawn with
-the difficulty labels of the time, so relabelling a task later does not change it
-(`LITE_DRAW_DIFFICULTY` in `src/forcebench/tasks.py`).
+compared with lite results. The subset is fixed within a benchmark version. v0.3 drew it again,
+stratified by the difficulty results showed where at least five complete configurations had
+answered a task (easy when two thirds or more of them passed it, hard when a third or fewer
+did), and by the author's label elsewhere. Those draw-time labels are kept in
+`suites/lite-difficulty.yaml`, so neither later results nor a relabelled task redraws the
+subset. A task keeps its author's label; the label results suggest is published beside it
+(`observed_difficulty`).
 
 ## 8. Reproducibility
 

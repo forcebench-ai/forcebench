@@ -451,19 +451,27 @@ class TaskFilter:
 # --------------------------------------------------------------------------- subsets
 
 SUBSET_MIX = {"easy": 1, "medium": 2, "hard": 1}
-# The lite subset is fixed within a benchmark version (docs/methodology.md): it is drawn with the
-# difficulty labels tasks had when it was drawn, so relabelling a task does not redraw it. These
-# are the draw-time labels of tasks relabelled since; recalibrating the labels and redrawing
-# lite is planned for v0.2 (docs/roadmap.md).
-LITE_DRAW_DIFFICULTY: dict[str, Difficulty] = {"taf-register-flow-action": "easy"}
+# The lite subset is fixed within a benchmark version (docs/methodology.md). v0.3 drew it again,
+# stratified by the difficulty results showed (forcebench.difficulty) where enough configurations
+# had answered a task, and by the author's label elsewhere. LITE_DIFFICULTY_FILE holds those
+# draw-time labels where they differ from the author's (`forcebench difficulty --write-lite-draw`,
+# once per version), so neither later results nor a relabelled task redraws the subset.
+LITE_DIFFICULTY_FILE = "lite-difficulty.yaml"
+
+
+def lite_draw_difficulty() -> dict[str, Difficulty]:
+    """The draw-time difficulty of each task whose label then differed from its author's."""
+    path = SUITES_DIR / LITE_DIFFICULTY_FILE
+    return dict(yaml.safe_load(path.read_text())["difficulty"]) if path.exists() else {}
 
 
 def lite_selection(suites: list[Suite], salt: str = "forcebench-lite-v1") -> list[str]:
     """A fixed, stratified subset for expensive sweeps: per suite, 1 easy, 2 medium, 1 hard.
 
-    Difficulty is by the labels of ``LITE_DRAW_DIFFICULTY``, else the task's own. Tasks are chosen
-    by a salted hash of the task id (reproducible, and not hand-picked).
+    Difficulty is by the draw-time labels (lite_draw_difficulty), else the task's own. Tasks are
+    chosen by a salted hash of the task id (reproducible, and not hand-picked).
     """
+    drawn_as = lite_draw_difficulty()
     chosen: list[str] = []
     for s in suites:
         ranked = sorted(
@@ -471,9 +479,7 @@ def lite_selection(suites: list[Suite], salt: str = "forcebench-lite-v1") -> lis
         )
         picked: list[str] = []
         for diff, n in SUBSET_MIX.items():
-            picked += [
-                t.id for t in ranked if LITE_DRAW_DIFFICULTY.get(t.id, t.difficulty) == diff
-            ][:n]
+            picked += [t.id for t in ranked if drawn_as.get(t.id, t.difficulty) == diff][:n]
         # top up from any difficulty if a suite lacks a level
         want = sum(SUBSET_MIX.values())
         picked += [t.id for t in ranked if t.id not in picked][: max(0, want - len(picked))]
