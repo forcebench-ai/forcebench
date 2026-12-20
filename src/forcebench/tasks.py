@@ -46,6 +46,9 @@ Tier = Literal["private", "semi-private"]
 Status = Literal["active", "ready", "draft", "example", "study"]
 ACTIVE: frozenset[Status] = frozenset({"active", "ready"})
 STUDY: frozenset[Status] = frozenset({"study"})
+# What a run of the study tasks records as its `subset` (`run --subset study`): no subset file
+# has this name, and such a run is on no leaderboard.
+STUDY_SUBSET = "study"
 EVERY_STATUS: frozenset[Status] = frozenset({"active", "ready", "draft", "example", "study"})
 
 

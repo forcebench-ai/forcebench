@@ -278,7 +278,9 @@ study twin (`status: study`) that is the same task with the cause stated in the 
 between the two pass rates is the skill; the twin is never ranked. The twins live in the study
 suite `stated`: `suites/stated/tasks/stated-<id>.yaml`, `suite: stated`, tagged `pair:<id>` with
 the id of its original, whose files, grader and outputs it copies. One paragraph of the prompt
-is added, nothing else.
+is added, nothing else. `forcebench study stated` prints each configuration's pass rate on the
+twins against their originals, from its full-set runs and its runs of the study tasks
+(`forcebench run --subset study -s stated`).
 
 ## Security tasks
 

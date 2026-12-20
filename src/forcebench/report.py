@@ -49,7 +49,7 @@ from forcebench.models import THINKING_SWITCH, ModelConfig, Registry, load_regis
 from forcebench.prices import Price, PriceList, load_prices
 from forcebench.provisional import provisional
 from forcebench.stats import mean, stratified_bootstrap_ci, wilson_ci
-from forcebench.tasks import Suite, _manifest_ids, load_subset
+from forcebench.tasks import STUDY_SUBSET, Suite, _manifest_ids, load_subset
 from forcebench.usage import (
     Chain,
     Prices,
@@ -779,6 +779,10 @@ def build_leaderboard(
     known = known_task_ids(suites, visibility) if known is None else known
     grouped: dict[str, list[Run]] = {}
     for meta, cases in load_runs(runs_dir, visibility, known, track):
+        # A run of the study tasks is checked like any run and is on no leaderboard: the
+        # studies read it (forcebench.stated).
+        if meta.get("subset") == STUDY_SUBSET:
+            continue
         agent = agent_label(meta.get("agent"))
         grouped.setdefault(
             f"{meta['config_id']}|{meta.get('subset', 'full')}|{agent or ''}", []

@@ -184,8 +184,9 @@ everything if anything private turns up. Pushing is a separate step. After a tas
   without the MCP server) and `make agent-report`. See [docs/agent-track.md](docs/agent-track.md),
   [docs/harness-study.md](docs/harness-study.md) and [docs/mcp-study.md](docs/mcp-study.md).
 - **Studies.** `forcebench study contamination` (public against private tasks,
-  [docs/contamination-study.md](docs/contamination-study.md)), `forcebench study harness` and
-  `forcebench study mcp`.
+  [docs/contamination-study.md](docs/contamination-study.md)), `forcebench study harness`,
+  `forcebench study mcp` and `forcebench study stated` (investigation tasks against their twins
+  with the deciding fact stated; run the twins with `--subset study -s stated`).
   The site's other studies (quantisation, effort, max effort, local vs hosted) are computed from
   `results/leaderboard.json`, so new runs update them.
 
