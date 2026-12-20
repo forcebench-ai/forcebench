@@ -35,6 +35,7 @@ from forcebench import (
     org,
     prompt_manifest,
     runner,
+    stated,
 )
 from forcebench import leakcheck as leaks
 from forcebench import validate as validation
@@ -71,6 +72,7 @@ from forcebench.report import (
     build_leaderboard,
     check_leaderboard,
     known_task_ids,
+    load_runs,
     publishable_files,
     removed_publishable,
     snapshot_publishable,
@@ -93,7 +95,7 @@ from forcebench.runner import (
 from forcebench.runner import generate as do_generate
 from forcebench.runner import grade as do_grade
 from forcebench.similarity import PublicIndex
-from forcebench.stats import mean
+from forcebench.stats import N_BOOT, mean
 from forcebench.task_folder import WORK_DIR, TaskFolderError, pack_into_pool, unpack
 from forcebench.tasks import (
     ACTIVE,
@@ -698,6 +700,44 @@ def study_mcp(
                 markup=False,
             )
     console.print(f"wrote {target.relative_to(REPO_ROOT)}")
+
+
+@study_app.command("stated")
+def study_stated(
+    samples: Annotated[int, typer.Option(help="Bootstrap resamples.")] = N_BOOT,
+    as_json: Annotated[bool, typer.Option("--json", help="The whole study as JSON.")] = False,
+) -> None:
+    """Stated or found: each configuration's pass@1 on the twins against their originals.
+
+    A twin is an investigation task with the deciding fact stated in its prompt (suite `stated`,
+    docs/methodology.md). The originals' answers come from full-set runs, the twins' from runs
+    of the study tasks (`forcebench run --subset study -s stated`). Printed, not written:
+    studies/ holds published studies only.
+    """
+    every = load_suites(statuses=EVERY_STATUS)
+    with _results_errors():
+        runs = load_runs(RESULTS_DIR / "runs", "public", known_task_ids(every))
+    out = stated.study(runs, all_tasks(every), n_boot=samples)
+    if as_json:
+        typer.echo(json.dumps(out, indent=1))
+        return
+    if not out["entries"]:
+        console.print(
+            f"no configuration has answered {stated.MIN_PAIRS} of the {out['pairs']} pairs on "
+            "both sides (a full-set run and a run with --subset study -s stated)",
+            style="red",
+            markup=False,
+            soft_wrap=True,
+        )
+        raise typer.Exit(1)
+    for e in out["entries"]:
+        g = e["gap"]
+        console.print(
+            f"{e['config_id']:<40} stated {e['stated']:.2f}  found {e['found']:.2f}  "
+            f"gap {g['score']:+.2f} [{g['ci_low']:+.2f}, {g['ci_high']:+.2f}] "
+            f"over {e['pairs']} pairs",
+            markup=False,
+        )
 
 
 @app.command()
