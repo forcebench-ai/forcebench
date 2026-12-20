@@ -51,7 +51,15 @@ def test_unfinished_configurations_do_not_count(make_task):
 def test_the_leaderboard_publishes_it_beside_the_authors_label():
     lb = json.loads((SUITES_DIR.parent / "results" / "leaderboard.json").read_text())
     assert all(set(t) >= {"difficulty", "observed_difficulty"} for t in lb["tasks"])
-    assert any(t["observed_difficulty"] not in (None, t["difficulty"]) for t in lb["tasks"])
+    finished = [
+        e for e in lb["entries"] if e.get("subset", "full") == "full" and e.get("complete", True)
+    ]
+    observed = [t for t in lb["tasks"] if t["observed_difficulty"] is not None]
+    if len(finished) < MIN_CONFIGS:
+        # After a version bump, until enough configurations have answered every task of it.
+        assert not observed
+    else:
+        assert any(t["observed_difficulty"] != t["difficulty"] for t in observed)
 
 
 def test_the_command_writes_nothing_and_counts_changes():
