@@ -74,6 +74,36 @@ models:
       xhigh: {reasoning_effort: xhigh}
     effort_tiers: {low: low, medium: medium, high: high, xhigh: max}
 
+  # ---------------------------------------------------------------- Nemotron-Labs Cascade-3 30B-A3B (MoE)
+  # NVIDIA's agentic-coding post-train of the Nemotron 3 Nano 30B-A3B base (Mamba + MoE + 6 attention layers).
+  # NVIDIA publishes BF16 only; this is an NVFP4 post-training quant of it made with NVIDIA's Model Optimizer.
+  # A single thinking switch (enable_thinking), no graded effort levels. NVIDIA's sampling.
+  - id: nemotron-labs-cascade-3-30b-nvfp4
+    provider: direct-nemotron-cascade-3
+    endpoint_model: nemotron-cascade-3
+    proxy_model: nemotron-cascade-3
+    display: Nemotron-Labs Cascade-3 30B-A3B
+    model_id: nemotron-labs-cascade-3-30b-a3b
+    developer: nvidia
+    family: Nemotron-Labs-Cascade-3
+    base_model: Nemotron-Labs-Cascade-3-30B-A3B
+    quant: NVFP4 post-training quant (NVIDIA ModelOpt)
+    engine: vLLM
+    hardware: 1× NVIDIA GeForce RTX 5090 (32 GB)
+    context: 262144
+    notes: >-
+      NVIDIA's BF16 release (HF revision 69f8b672) quantized to NVFP4 with ModelOpt 0.49.0 the way NVIDIA quantized
+      Nemotron 3 Nano: MoE experts and Mamba projections NVFP4 (weights and activations), the 6 attention layers, the
+      6 Mamba layers feeding them, conv1d, routers and lm_head BF16; max calibration on 512 samples of
+      Nemotron-Post-Training-Dataset-v1, no quantization-aware distillation. vLLM v0.35.0, bf16 KV cache, float32
+      Mamba state, at most 8 concurrent requests.
+    sampling: {temperature: 1.0, top_p: 0.95}
+    default_effort: "on"
+    efforts:
+      "off": {chat_template_kwargs: {enable_thinking: false}}
+      "on": {chat_template_kwargs: {enable_thinking: true}}
+    effort_tiers: {"off": "off", "on": "on"}
+
   # ---------------------------------------------------------------- Qwen3.8 27B (dense)
   - id: qwen3.8-27b-awq-int4
     provider: direct-qwen27b
