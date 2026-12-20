@@ -20,12 +20,14 @@ except PackageNotFoundError:  # running from source without installation (e.g. t
 # A task whose prompt (what the model sees) changes bumps its own `version` instead,
 # enforced by suites/prompt-hashes.json; a fix to hidden tests or grader rules bumps neither
 # and is applied to stored answers by re-grading (docs/methodology.md, Versioning).
-BENCHMARK_VERSION = "0.2.0"
+BENCHMARK_VERSION = "0.3.0"
 
 # Earlier benchmark versions whose runs are still results of this one. v0.2.0 adds c@k (later
 # attempts with the environment's feedback) on the same task set: a v0.1.0 run is a v0.2.0 run's
-# attempt 1.
-COMPATIBLE_VERSIONS = frozenset({"0.1.0", BENCHMARK_VERSION})
+# attempt 1. v0.3.0 adds tasks and two suites and retires seven tasks: an earlier run is a v0.3.0
+# run of the tasks it answered, its entry partial until the run has answered the rest
+# (`forcebench run --resume` generates only those).
+COMPATIBLE_VERSIONS = frozenset({"0.1.0", "0.2.0", BENCHMARK_VERSION})
 
 # Version of the generation protocol: how answers are requested from a model. The leaderboard
 # never merges answers from different protocols; answers from an older one wait to be

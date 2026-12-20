@@ -42,13 +42,14 @@ from forcebench import (
     run_protocol,
 )
 from forcebench.agent.harness import label as agent_label
+from forcebench.breakdown import citations, security
 from forcebench.difficulty import propose
 from forcebench.fsutil import atomic_write_text, check_results_dir
 from forcebench.models import THINKING_SWITCH, ModelConfig, Registry, load_registry
 from forcebench.prices import Price, PriceList, load_prices
 from forcebench.provisional import provisional
 from forcebench.stats import mean, stratified_bootstrap_ci, wilson_ci
-from forcebench.tasks import Suite, _manifest_ids, load_subset
+from forcebench.tasks import STUDY_SUBSET, Suite, _manifest_ids, load_subset
 from forcebench.usage import (
     Chain,
     Prices,
@@ -178,12 +179,17 @@ def _r(x: float, nd: int = 4) -> float | None:
     return None if x != x else round(x, nd)  # NaN -> None
 
 
-OUTCOMES = ("no_answer", "truncated", "malformed")
+OUTCOMES = ("no_answer", "truncated", "malformed", "refused")
 
 
 def outcome(c: dict[str, Any]) -> str:
     """How a graded case ended, apart from passing or failing its checks."""
     reason = c.get("finish_reason") or ""
+    if reason == "content_filter" or reason.startswith("error: ContentFilterError"):
+        # The provider said so: its filter stopped the reply, or the model declined (Anthropic's
+        # `refusal` stop reason). A reply that declines in words and ends normally is not told
+        # apart from any other wrong answer: nothing is guessed from the text.
+        return "refused"
     if reason.startswith("error:"):
         return "no_answer"  # ran out of token budget before answering, or returned nothing
     if reason.startswith("failed:"):
@@ -544,8 +550,11 @@ def build_entry(
     pending = pending_in.total()
     per_task = {tid: mean(v) for tid, v in samples.items()}
     by_suite: dict[str, list[float]] = defaultdict(list)
+    by_skill: dict[str, list[float]] = defaultdict(list)
     for tid, score in per_task.items():
         by_suite[current[tid].suite].append(score)
+        if skill := current[tid].skill:
+            by_skill[skill].append(score)
     # A suite is complete when every one of its tasks has a graded answer and none of its
     # answers is pending. Pending answers are not a random sample (slow answers, answers
     # invalidated or cut off by the endpoint are more often failures), so a suite with some
@@ -605,6 +614,13 @@ def build_entry(
         if complete
         else {},
         "suites": suite_scores,
+        # The score on the tasks of each skill (recall, build, investigate: tasks.Skill), over
+        # tasks rather than suites; empty until the entry is complete.
+        "skills": {k: _suite_score(by_skill[k]) for k in sorted(by_skill)} if complete else {},
+        # How often the docs suite's cited page was right, and the security suite's recall,
+        # false-positive rate and pairs (forcebench.breakdown); empty until the entry is complete.
+        "citations": citations(valid) if complete else {},
+        "security": security(valid, current, per_task) if complete else {},
         "per_task": {k: _r(v, 3) for k, v in sorted(per_task.items())},
         # Over the answers whose usage the server reported; None when it reported none.
         "tokens": {
@@ -763,6 +779,10 @@ def build_leaderboard(
     known = known_task_ids(suites, visibility) if known is None else known
     grouped: dict[str, list[Run]] = {}
     for meta, cases in load_runs(runs_dir, visibility, known, track):
+        # A run of the study tasks is checked like any run and is on no leaderboard: the
+        # studies read it (forcebench.stated).
+        if meta.get("subset") == STUDY_SUBSET:
+            continue
         agent = agent_label(meta.get("agent"))
         grouped.setdefault(
             f"{meta['config_id']}|{meta.get('subset', 'full')}|{agent or ''}", []
@@ -836,6 +856,7 @@ def build_leaderboard(
                 "suite": t.suite,
                 "title": t.title,
                 "difficulty": t.difficulty,
+                "skill": t.skill,
                 "observed_difficulty": observed[t.id]["proposed"],
             }
             for s in suites

@@ -133,8 +133,8 @@ make grade ARGS="results/runs/<run_id>"
 
 | Option | Use |
 |---|---|
-| (default) full set | 272 tasks in 15 suites: the headline, ranked results |
-| `--subset lite` | A fixed 60-task subset (4 per suite) for effort sweeps and quick looks; shown in the studies, not ranked |
+| (default) full set | 388 tasks in 17 suites: the headline, ranked results |
+| `--subset lite` | A fixed 68-task subset (4 per suite) for effort sweeps and quick looks; shown in the studies, not ranked |
 | `-t <task id>` / `-s <suite>` | One task or one suite: a quick feel for a model's speed and behaviour |
 | `-c <n>` | Concurrent requests (default 4) |
 | `--samples <k>` | Answers per task (default 1) |
@@ -184,8 +184,9 @@ everything if anything private turns up. Pushing is a separate step. After a tas
   without the MCP server) and `make agent-report`. See [docs/agent-track.md](docs/agent-track.md),
   [docs/harness-study.md](docs/harness-study.md) and [docs/mcp-study.md](docs/mcp-study.md).
 - **Studies.** `forcebench study contamination` (public against private tasks,
-  [docs/contamination-study.md](docs/contamination-study.md)), `forcebench study harness` and
-  `forcebench study mcp`.
+  [docs/contamination-study.md](docs/contamination-study.md)), `forcebench study harness`,
+  `forcebench study mcp` and `forcebench study stated` (investigation tasks against their twins
+  with the deciding fact stated; run the twins with `--subset study -s stated`).
   The site's other studies (quantisation, effort, max effort, local vs hosted) are computed from
   `results/leaderboard.json`, so new runs update them.
 

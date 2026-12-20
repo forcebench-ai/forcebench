@@ -13,11 +13,11 @@ from forcebench.tasks import load_task
 
 async def test_fix_broken_definition_prompt_states_what_is_graded():
     task = load_task(next(SUITES_DIR.glob("*/tasks/scratch-def-fix-broken-definition.yaml")))
-    assert task.version == 2
+    assert task.version == 3
     prompt = " ".join(task.prompt.split())
     # Graded beyond an error-free `sf org create scratch`: the org name (a rule), the schema
-    # (edition casing), the current feature list (retired MultiCurrency) and lower camel case
-    # settings names (the CLI accepts `LightningExperienceSettings`).
+    # (edition casing), the current feature list (`PersonAccounts`, `Entitlements`) and lower
+    # camel case settings names (the CLI accepts `LightningExperienceSettings`).
     for stated in ("org name", "schema", "Scratch Org Features list", "lower camel case"):
         assert stated in prompt
     doc = extract(task, task.reference_output).json_value

@@ -15,8 +15,14 @@ from urllib.parse import parse_qs
 
 from pydantic import BaseModel, Field
 
-from forcebench.tasks import AnswerFormat, Task
+from forcebench.tasks import AnswerFormat, Task, shown_project
 
+
+# The most characters a prompt may have, system prompt and shown files included (validate checks
+# it). The smallest context among the configurations is 65,536 tokens, 32,768 of them reserved
+# for the answer, and the tokenizer that splits finest among those run so far takes 2.4
+# characters per token on prompts full of code: 60,000 characters are at most 25,000 tokens.
+MAX_PROMPT_CHARS = 60_000
 
 SYSTEM_PROMPT = """\
 You are an expert Salesforce engineer taking a practical assessment. Each task describes \
@@ -60,6 +66,15 @@ FORMAT_INSTRUCTIONS: dict[AnswerFormat, str] = {
         "multiple requests with a line containing only `###`."
     ),
 }
+
+# FILES with `answer.changed`: no file is named, so the list does not point at the answer.
+CHANGED_FILES_INSTRUCTIONS = (
+    "Return the complete content of every file you change or add, and only those: a file you "
+    "leave out is kept exactly as shown above. For each file, write a line `File: <path>` "
+    "followed by a fenced code block containing the whole file. Never abbreviate or omit parts "
+    "of a file. For Apex classes and triggers you may omit the `-meta.xml` files; they are "
+    "generated for you."
+)
 
 _LANG_BY_SUFFIX = {
     ".cls": "apex",
@@ -106,7 +121,9 @@ def render_prompt(task: Task) -> str:
             " Then add a final line `Source: <url>` with the URL of the official Salesforce "
             "documentation page that supports your answer."
         )
-    if spec.format is AnswerFormat.FILES:
+    if spec.format is AnswerFormat.FILES and spec.changed:
+        instructions = CHANGED_FILES_INSTRUCTIONS
+    elif spec.format is AnswerFormat.FILES:
         listing = "\n".join(f"- {p}" for p in spec.files)
         instructions += f"\n\nFiles to return:\n{listing}"
     parts.append(f"## Answer format\n{instructions}")
@@ -558,7 +575,9 @@ def extract(task: Task, reply: str) -> Answer:
                     for c in ans.commands:
                         shlex.split(c, comments=True)  # raises on unbalanced quotes
             case AnswerFormat.FILES:
-                ans.files = _extract_files(text, task.answer.files)
+                # With `changed`, a shortened path names one of the files shown.
+                expected = task.answer.files or list(shown_project(task.context_files))
+                ans.files = _extract_files(text, expected)
                 # A model that echoes a reference file it was shown (e.g. a package API outside
                 # force-app/) hasn't answered with it; drop it rather than fail the whole answer.
                 for path in [p for p in ans.files if p in task.context_files]:

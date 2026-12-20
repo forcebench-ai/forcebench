@@ -35,6 +35,7 @@ from forcebench import (
     org,
     prompt_manifest,
     runner,
+    stated,
 )
 from forcebench import leakcheck as leaks
 from forcebench import validate as validation
@@ -71,6 +72,7 @@ from forcebench.report import (
     build_leaderboard,
     check_leaderboard,
     known_task_ids,
+    load_runs,
     publishable_files,
     removed_publishable,
     snapshot_publishable,
@@ -93,11 +95,12 @@ from forcebench.runner import (
 from forcebench.runner import generate as do_generate
 from forcebench.runner import grade as do_grade
 from forcebench.similarity import PublicIndex
-from forcebench.stats import mean
+from forcebench.stats import N_BOOT, mean
 from forcebench.task_folder import WORK_DIR, TaskFolderError, pack_into_pool, unpack
 from forcebench.tasks import (
     ACTIVE,
     EVERY_STATUS,
+    LITE_DIFFICULTY_FILE,
     STUDY,
     SUBSET_MIX,
     Difficulty,
@@ -275,6 +278,11 @@ def select_tasks(
     return suites, tasks
 
 
+# How much of a negative output's failure `validate -v` prints: enough to tell which check failed
+# and why, not a whole compile log.
+NEGATIVE_REASON_CHARS = 400
+
+
 @app.command()
 def version() -> None:
     """Show harness and benchmark versions."""
@@ -392,6 +400,11 @@ def validate(
                 console.print(f"     {p}")
         elif verbose:
             console.print(f"{pos} [green]ok[/]   {r.task.id}")
+            for i, why in enumerate(r.negatives):
+                # Not markup: a grader's report quotes code, brackets included.
+                console.print(
+                    f"     negative #{i + 1} fails: {why[:NEGATIVE_REASON_CHARS]}", markup=False
+                )
 
     results = asyncio.run(validation.validate_tasks(tasks, env, on_done=show, authored=authored))
     bad = sum(bool(r.problems) and not r.skipped for r in results)
@@ -690,16 +703,83 @@ def study_mcp(
     console.print(f"wrote {target.relative_to(REPO_ROOT)}")
 
 
+@study_app.command("stated")
+def study_stated(
+    samples: Annotated[int, typer.Option(help="Bootstrap resamples.")] = N_BOOT,
+    as_json: Annotated[bool, typer.Option("--json", help="The whole study as JSON.")] = False,
+) -> None:
+    """Stated or found: each configuration's pass@1 on the twins against their originals.
+
+    A twin is an investigation task with the deciding fact stated in its prompt (suite `stated`,
+    docs/methodology.md). The originals' answers come from full-set runs, the twins' from runs
+    of the study tasks (`forcebench run --subset study -s stated`). Printed, not written:
+    studies/ holds published studies only.
+    """
+    every = load_suites(statuses=EVERY_STATUS)
+    with _results_errors():
+        runs = load_runs(RESULTS_DIR / "runs", "public", known_task_ids(every))
+    out = stated.study(runs, all_tasks(every), n_boot=samples)
+    if as_json:
+        typer.echo(json.dumps(out, indent=1))
+        return
+    if not out["entries"]:
+        console.print(
+            f"no configuration has answered {stated.MIN_PAIRS} of the {out['pairs']} pairs on "
+            "both sides (a full-set run and a run with --subset study -s stated)",
+            style="red",
+            markup=False,
+            soft_wrap=True,
+        )
+        raise typer.Exit(1)
+    for e in out["entries"]:
+        g = e["gap"]
+        console.print(
+            f"{e['config_id']:<40} stated {e['stated']:.2f}  found {e['found']:.2f}  "
+            f"gap {g['score']:+.2f} [{g['ci_low']:+.2f}, {g['ci_high']:+.2f}] "
+            f"over {e['pairs']} pairs",
+            markup=False,
+        )
+
+
 @app.command()
 def difficulty(
     as_json: Annotated[bool, typer.Option("--json", help="Every task's proposal as JSON.")] = False,
+    write_lite_draw: Annotated[
+        bool,
+        typer.Option(
+            "--write-lite-draw",
+            help="Write the proposals that differ from the author's label to "
+            "suites/lite-difficulty.yaml, the labels the lite subset is drawn by. Once per "
+            "benchmark version, before `forcebench subset --write`: it redraws the subset.",
+        ),
+    ] = False,
 ) -> None:
     """Propose difficulty labels from the published results' pass rates.
 
-    See src/forcebench/difficulty.py. Writes nothing: relabelling a task stays a deliberate edit.
+    See src/forcebench/difficulty.py. No task is relabelled: a task keeps its author's label, and
+    --write-lite-draw records the labels the lite subset is drawn by.
     """
     leaderboard = json.loads((RESULTS_DIR / "leaderboard.json").read_text())
     proposals = propose(leaderboard, all_tasks(load_suites()))
+    if write_lite_draw:
+        moved = {
+            task_id: p["proposed"]
+            for task_id, p in sorted(proposals.items())
+            if p["proposed"] not in (None, p["author"])
+        }
+        body = {
+            "description": (
+                "The difficulty the lite subset was drawn by, where results showed another than "
+                f"the author's label (the leaderboard of {leaderboard['generated_at'][:10]}). "
+                "Fixed within a benchmark version."
+            ),
+            "difficulty": moved,
+        }
+        (SUITES_DIR / LITE_DIFFICULTY_FILE).write_text(
+            yaml.safe_dump(body, sort_keys=False, width=100)
+        )
+        console.print(f"wrote suites/{LITE_DIFFICULTY_FILE} ({len(moved)} tasks)")
+        return
     if as_json:
         typer.echo(json.dumps(proposals, indent=1))
         return

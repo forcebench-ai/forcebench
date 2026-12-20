@@ -998,6 +998,29 @@ def test_an_answer_recorded_as_failed_counts_as_no_answer():
     assert report.outcome(case) == "no_answer"
 
 
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "content_filter",
+        "error: ContentFilterError: Content filter triggered. Finish reason: 'refusal', body:",
+    ],
+)
+def test_a_reply_the_provider_reports_as_refused_is_its_own_outcome(suites, reason):
+    refused = {"finish_reason": reason, "answer_error": "no answer found"}
+    assert report.outcome(refused) == "refused"
+    # declining in words, with a normal end, is a wrong answer like any other
+    assert report.outcome({"finish_reason": "stop", "answer_error": None}) == "answered"
+
+    cases = [_case(t) for t in ("a-0", "a-1", "b-0", "b-1")]
+    cases[1] = {**cases[1], **refused, "passed": False}
+    e = build_entry([(_meta(), cases)], suites)
+    assert e["complete"], "a refused answer is graded, never left pending"
+    assert e["outcomes"]["refused"] == 1
+    assert e["outcomes"]["no_answer"] == 0
+    assert e["no_answer_tasks"] == []
+    assert e["per_task"]["a-1"] == 0.0
+
+
 def _answer(task, passed, sample=0, **kw):
     return {"task_id": task, "sample": sample, "passed": passed, **kw}
 
@@ -1293,3 +1316,38 @@ def test_a_provisional_ranking_carries_usage_on_its_own_suites(suites, tmp_path,
     assert block["suites"] == ["a"]
     for scored in block["entries"].values():
         assert scored["usage"]["1"]["overall"]["tasks"] == 2, "suite a's tasks only"
+
+
+def test_a_complete_entry_is_scored_per_skill_over_tasks(suites):
+    """The mean pass@1 of the tasks labelled with each skill; an unlabelled task is in none."""
+    by_id = {t.id: t for s in suites for t in s.tasks}
+    by_id["a-0"].skill = by_id["a-1"].skill = by_id["b-0"].skill = "build"
+    by_id["b-1"].skill = "investigate"
+    cases = [_case("a-0"), _case("a-1", passed=False), _case("b-0"), _case("b-1", passed=False)]
+
+    e = build_entry([(_meta(), cases)], suites)
+    assert e["complete"]
+    assert set(e["skills"]) == {"build", "investigate"}
+    assert e["skills"]["build"]["n"] == 3
+    assert e["skills"]["build"]["score"] == pytest.approx(2 / 3, abs=1e-4)
+    assert e["skills"]["investigate"]["score"] == 0.0
+    # Suites weigh equally in the overall score, tasks in a skill's.
+    assert e["overall"]["score"] == pytest.approx(0.5)
+
+    by_id["b-1"].skill = None
+    assert set(build_entry([(_meta(), cases)], suites)["skills"]) == {"build"}
+    assert build_entry([(_meta(), cases[:3])], suites)["skills"] == {}
+
+
+def test_a_complete_entry_reports_its_citations(suites):
+    """How often the cited page was right, over the answers that had to cite one."""
+    wrong_page = [
+        {"name": "answer", "passed": True, "detail": ""},
+        {"name": "source", "passed": False, "detail": "no source"},
+    ]
+    cases = [_case("a-0", checks=wrong_page), _case("a-1"), _case("b-0"), _case("b-1")]
+
+    e = build_entry([(_meta(), cases)], suites)
+    assert e["citations"] == {"right": 0, "n": 1, "rate": 0.0}
+    assert e["security"] == {}, "no task graded by findings, no twins"
+    assert build_entry([(_meta(), cases[:3])], suites)["citations"] == {}, "not complete"

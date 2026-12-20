@@ -33,7 +33,7 @@ from forcebench.answers import Answer
 from forcebench.graders import Check, Grade, GradeEnv, grader
 from forcebench.graders.basic import static_code_checks
 from forcebench.org import OrgError, sf_json
-from forcebench.tasks import Task
+from forcebench.tasks import Task, shown_project
 
 
 API_VERSION = "67.0"
@@ -246,6 +246,9 @@ def interpret_deploy(res: dict[str, Any], min_tests: int) -> Grade:
 async def org_deploy(task: Task, answer: Answer, env: GradeEnv) -> Grade:
     """A check-only deploy of the answer and the hidden files to a grader org, running the tests.
 
+    When the task asks for the files the model changes (``answer.changed``), the files shown to
+    it under ``force-app/`` are deployed too, each replaced by the answer's file of that path.
+
     params:
     profile: org profile (default "base")
     hidden_files: {path: content} added to the deploy, never shown to the model
@@ -274,6 +277,8 @@ async def org_deploy(task: Task, answer: Answer, env: GradeEnv) -> Grade:
             _safe_rel(p)
     except ValueError as e:
         return Grade.fail("paths", str(e))
+    # An answer of changed files (answer.changed) goes over the project the model was shown.
+    shown = shown_project(task.context_files) if task.answer.changed else {}
     # Never deployed, with or without an org: fail deterministically (see the module docstring).
     settings = settings_files(model_files)
     if settings:
@@ -292,7 +297,7 @@ async def org_deploy(task: Task, answer: Answer, env: GradeEnv) -> Grade:
         return Grade.skip(f"no scratch org for profile {profile!r}")
     work = env.work_dir / f"{task.id}-{uuid.uuid4().hex[:8]}"
     try:
-        build_project(work, {**model_files, **hidden})
+        build_project(work, {**shown, **model_files, **hidden})
         args = [
             "project", "deploy", "start", "--dry-run",
             "--source-dir", "force-app",

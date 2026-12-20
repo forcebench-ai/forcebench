@@ -586,7 +586,8 @@ def assemble_answer(
 
     The final message is the answer, as in a single-turn run. For a task that asks for files, an
     expected file the message does not include is taken from the workspace when the agent wrote
-    it there (it differs from the file it was given, or is new). ``base`` is the workspace's files
+    it there (it differs from the file it was given, or is new). A task that names no file
+    (``answer.changed``) takes every such file of the project. ``base`` is the workspace's files
     under the task's own (the org's metadata), which were given too.
     """
     if task.answer.format is not AnswerFormat.FILES:
@@ -596,7 +597,14 @@ def assemble_answer(
     in_text = set(extract(task, text).files) if text else set()
     added: list[str] = []
     blocks: list[str] = []
-    for path in task.answer.files:
+    expected = task.answer.files
+    if task.answer.changed:
+        # No file is named: whatever the agent changed or added in the project is its answer.
+        source = workspace / "force-app"
+        expected = sorted(
+            f.relative_to(workspace).as_posix() for f in source.rglob("*") if f.is_file()
+        )
+    for path in expected:
         if path in in_text:
             continue
         f = workspace / path

@@ -25,6 +25,11 @@ if TYPE_CHECKING:
     from forcebench.pool import Pool, PrivatePool
 
 Difficulty = Literal["easy", "medium", "hard"]
+# What a task asks of the model, never shown to it. recall: a knowledge question, answered from
+# what the model knows. build: an artefact written from a specification the prompt gives in full.
+# investigate: the prompt gives a symptom or a question about the files it shows, and the fact
+# that decides the answer has to be found in them (docs/authoring-tasks.md).
+Skill = Literal["recall", "build", "investigate"]
 Requirement = Literal["org", "jest", "network"]
 # public: in suites/, published with everything about it. private: in the private pool, never
 # published (src/forcebench/pool.py, docs/private-pool.md).
@@ -41,6 +46,9 @@ Tier = Literal["private", "semi-private"]
 Status = Literal["active", "ready", "draft", "example", "study"]
 ACTIVE: frozenset[Status] = frozenset({"active", "ready"})
 STUDY: frozenset[Status] = frozenset({"study"})
+# What a run of the study tasks records as its `subset` (`run --subset study`): no subset file
+# has this name, and such a run is on no leaderboard.
+STUDY_SUBSET = "study"
 EVERY_STATUS: frozenset[Status] = frozenset({"active", "ready", "draft", "example", "study"})
 
 
@@ -60,6 +68,10 @@ class AnswerSpec(BaseModel):
     format: AnswerFormat
     # FILES: the paths the model must return. Shown to the model.
     files: list[str] = Field(default_factory=list)
+    # FILES: no paths are listed; the model returns the files it changes or adds, and those it
+    # leaves out are kept as shown (the task's context_files). For tasks where naming the file
+    # to return would give the answer away.
+    changed: bool = False
     # CHOICE: options rendered into the prompt, keyed by letter.
     choices: dict[str, str] = Field(default_factory=dict)
     # CHOICE: "select all that apply".
@@ -69,11 +81,23 @@ class AnswerSpec(BaseModel):
 
     @model_validator(mode="after")
     def _check(self) -> AnswerSpec:
-        if self.format is AnswerFormat.FILES and not self.files:
-            raise ValueError("answer.files is required when format is 'files'")
+        if self.format is AnswerFormat.FILES and not self.files and not self.changed:
+            raise ValueError("answer.files is required when format is 'files' (or `changed`)")
+        if self.changed and (self.format is not AnswerFormat.FILES or self.files):
+            raise ValueError("answer.changed is for format 'files' and lists no files")
         if self.format is AnswerFormat.CHOICE and len(self.choices) < 2:
             raise ValueError("answer.choices needs at least two options")
         return self
+
+
+# The graders that deploy the files shown under an answer of changed files (answer.changed):
+# org_deploy, and limits_pushback, which deploys through it and also reads the reply's prose.
+CHANGED_FILES_GRADERS = frozenset({"org_deploy", "limits_pushback"})
+
+
+def shown_project(context_files: dict[str, str]) -> dict[str, str]:
+    """The files shown to the model that are project source (deployable), not other evidence."""
+    return {p: c for p, c in context_files.items() if p.startswith("force-app/")}
 
 
 class GraderSpec(BaseModel):
@@ -96,6 +120,8 @@ class Task(BaseModel):
     title: str
     version: int = 1
     difficulty: Difficulty
+    # Every task file in suites/ says it (tests/test_tasks.py); the private pool's do not yet.
+    skill: Skill | None = None
     tags: list[str] = Field(default_factory=list)
     created: dt.date
     authors: list[str]
@@ -127,6 +153,17 @@ class Task(BaseModel):
     notes: str | None = None
 
     path: Path | None = Field(default=None, exclude=True)
+
+    @model_validator(mode="after")
+    def _changed_files(self) -> Task:
+        """An answer of changed files goes over the files shown, which only org_deploy deploys."""
+        if not self.answer.changed:
+            return self
+        if not shown_project(self.context_files):
+            raise ValueError("answer.changed needs the files to change, in context_files")
+        if self.grader.type not in CHANGED_FILES_GRADERS:
+            raise ValueError("answer.changed is graded by org_deploy or limits_pushback only")
+        return self
 
     @model_validator(mode="after")
     def _pool_fields(self) -> Task:
@@ -414,19 +451,27 @@ class TaskFilter:
 # --------------------------------------------------------------------------- subsets
 
 SUBSET_MIX = {"easy": 1, "medium": 2, "hard": 1}
-# The lite subset is fixed within a benchmark version (docs/methodology.md): it is drawn with the
-# difficulty labels tasks had when it was drawn, so relabelling a task does not redraw it. These
-# are the draw-time labels of tasks relabelled since; recalibrating the labels and redrawing
-# lite is planned for v0.2 (docs/roadmap.md).
-LITE_DRAW_DIFFICULTY: dict[str, Difficulty] = {"taf-register-flow-action": "easy"}
+# The lite subset is fixed within a benchmark version (docs/methodology.md). v0.3 drew it again,
+# stratified by the difficulty results showed (forcebench.difficulty) where enough configurations
+# had answered a task, and by the author's label elsewhere. LITE_DIFFICULTY_FILE holds those
+# draw-time labels where they differ from the author's (`forcebench difficulty --write-lite-draw`,
+# once per version), so neither later results nor a relabelled task redraws the subset.
+LITE_DIFFICULTY_FILE = "lite-difficulty.yaml"
+
+
+def lite_draw_difficulty() -> dict[str, Difficulty]:
+    """The draw-time difficulty of each task whose label then differed from its author's."""
+    path = SUITES_DIR / LITE_DIFFICULTY_FILE
+    return dict(yaml.safe_load(path.read_text())["difficulty"]) if path.exists() else {}
 
 
 def lite_selection(suites: list[Suite], salt: str = "forcebench-lite-v1") -> list[str]:
     """A fixed, stratified subset for expensive sweeps: per suite, 1 easy, 2 medium, 1 hard.
 
-    Difficulty is by the labels of ``LITE_DRAW_DIFFICULTY``, else the task's own. Tasks are chosen
-    by a salted hash of the task id (reproducible, and not hand-picked).
+    Difficulty is by the draw-time labels (lite_draw_difficulty), else the task's own. Tasks are
+    chosen by a salted hash of the task id (reproducible, and not hand-picked).
     """
+    drawn_as = lite_draw_difficulty()
     chosen: list[str] = []
     for s in suites:
         ranked = sorted(
@@ -434,9 +479,7 @@ def lite_selection(suites: list[Suite], salt: str = "forcebench-lite-v1") -> lis
         )
         picked: list[str] = []
         for diff, n in SUBSET_MIX.items():
-            picked += [
-                t.id for t in ranked if LITE_DRAW_DIFFICULTY.get(t.id, t.difficulty) == diff
-            ][:n]
+            picked += [t.id for t in ranked if drawn_as.get(t.id, t.difficulty) == diff][:n]
         # top up from any difficulty if a suite lacks a level
         want = sum(SUBSET_MIX.values())
         picked += [t.id for t in ranked if t.id not in picked][: max(0, want - len(picked))]

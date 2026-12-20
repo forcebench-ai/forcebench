@@ -4,7 +4,14 @@ import yaml
 
 from forcebench import CANARY_GUID, SUITES_DIR
 from forcebench.graders import import_errors, registered
-from forcebench.tasks import SUBSET_MIX, all_tasks, lite_selection, load_subset, load_suites
+from forcebench.tasks import (
+    EVERY_STATUS,
+    SUBSET_MIX,
+    all_tasks,
+    lite_selection,
+    load_subset,
+    load_suites,
+)
 
 
 def test_all_tasks_load_and_are_unique():
@@ -17,6 +24,15 @@ def test_all_tasks_load_and_are_unique():
         assert t.negative_outputs, f"{t.id}: needs at least one negative output"
         raw = t.path.read_text()
         assert CANARY_GUID in raw.splitlines()[0], f"{t.id}: first line must carry the canary"
+
+
+def test_every_public_task_says_its_skill():
+    tasks = all_tasks(load_suites(statuses=EVERY_STATUS))
+    for t in tasks:
+        assert t.skill, f"{t.id}: add `skill:` (recall, build or investigate)"
+        # A task that shows no files has nothing to investigate.
+        if t.skill == "investigate":
+            assert t.context_files, f"{t.id}: an investigate task shows the files it asks about"
 
 
 def test_suite_dirs_have_suite_yaml():
@@ -36,9 +52,7 @@ def test_lite_subset_is_stable_and_stratified():
     committed = yaml.safe_load((SUITES_DIR / "lite.yaml").read_text())["tasks"]
     assert ids == committed, "suites/lite.yaml is stale: run `forcebench subset --write`"
     assert load_subset("lite") == set(ids)
-    per_suite = {}
-    for t in all_tasks(suites):
-        if t.id in set(ids):
-            per_suite.setdefault(t.suite, []).append(t.difficulty)
-    for suite, diffs in per_suite.items():
-        assert len(diffs) == sum(SUBSET_MIX.values()), suite
+    for s in suites:
+        # Four of each suite, or all of a suite that is still being filled.
+        drawn = [t for t in s.tasks if t.id in set(ids)]
+        assert len(drawn) == min(sum(SUBSET_MIX.values()), len(s.tasks)), s.id

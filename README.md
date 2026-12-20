@@ -21,7 +21,7 @@ contamination by public ones.
 
 ## Suites
 
-Fifteen suites (`uv run forcebench tasks` lists every task):
+Seventeen suites (`uv run forcebench tasks` lists every task):
 
 | id | suite | graded by |
 |---|---|---|
@@ -40,6 +40,8 @@ Fifteen suites (`uv run forcebench tasks` lists every task):
 | `permissions` | Permissions & access | deploy permission sets/groups + hidden tests asserting effective access as test users |
 | `packaging` | Packaging | `sfdx-project.json` rules, `sf package` commands against the manifest, 1GP/2GP/unlocked judgement |
 | `ci` | CI/CD | GitHub Actions workflows: structure, secrets hygiene, every `sf` command validated against the manifest |
+| `diagnose` | Diagnosis | a symptom and the files an engineer would look at (code, logs, data, release notes); the fix is returned as the files changed, none named, deployed check-only with hidden Apex tests; the patch that only silences the symptom fails (new in 0.3) |
+| `security` | Security review | findings on a package of files (every planted flaw named, no safe look-alike); an Apex test that proves a flaw; a fix deployed with hidden exploit tests run as a low-privilege user; triage of a scanner's report (new in 0.3) |
 
 See [docs/methodology.md](docs/methodology.md) for how scores, confidence intervals, effort
 levels and quantisation are handled, and [docs/roadmap.md](docs/roadmap.md) for what is next.
@@ -72,7 +74,7 @@ A run has two phases: **generate** (model calls only, directly to the inference 
 streamed, no hidden retries) and **grade** (in the sandbox; repeatable without calling the
 model). Interrupted? Add `--resume results/runs/<run_id>`: the run continues with the model,
 effort, subset and samples it was started with (you can leave them out; different ones are
-refused). `--subset lite` runs the fixed 60-task subset used for effort sweeps; headline
+refused). `--subset lite` runs the fixed 68-task subset used for effort sweeps; headline
 results use the full set.
 
 ### Grader orgs and the sandbox
