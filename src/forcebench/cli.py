@@ -100,6 +100,7 @@ from forcebench.task_folder import WORK_DIR, TaskFolderError, pack_into_pool, un
 from forcebench.tasks import (
     ACTIVE,
     EVERY_STATUS,
+    LITE_DIFFICULTY_FILE,
     STUDY,
     SUBSET_MIX,
     Difficulty,
@@ -743,13 +744,42 @@ def study_stated(
 @app.command()
 def difficulty(
     as_json: Annotated[bool, typer.Option("--json", help="Every task's proposal as JSON.")] = False,
+    write_lite_draw: Annotated[
+        bool,
+        typer.Option(
+            "--write-lite-draw",
+            help="Write the proposals that differ from the author's label to "
+            "suites/lite-difficulty.yaml, the labels the lite subset is drawn by. Once per "
+            "benchmark version, before `forcebench subset --write`: it redraws the subset.",
+        ),
+    ] = False,
 ) -> None:
     """Propose difficulty labels from the published results' pass rates.
 
-    See src/forcebench/difficulty.py. Writes nothing: relabelling a task stays a deliberate edit.
+    See src/forcebench/difficulty.py. No task is relabelled: a task keeps its author's label, and
+    --write-lite-draw records the labels the lite subset is drawn by.
     """
     leaderboard = json.loads((RESULTS_DIR / "leaderboard.json").read_text())
     proposals = propose(leaderboard, all_tasks(load_suites()))
+    if write_lite_draw:
+        moved = {
+            task_id: p["proposed"]
+            for task_id, p in sorted(proposals.items())
+            if p["proposed"] not in (None, p["author"])
+        }
+        body = {
+            "description": (
+                "The difficulty the lite subset was drawn by, where results showed another than "
+                f"the author's label (the leaderboard of {leaderboard['generated_at'][:10]}). "
+                "Fixed within a benchmark version."
+            ),
+            "difficulty": moved,
+        }
+        (SUITES_DIR / LITE_DIFFICULTY_FILE).write_text(
+            yaml.safe_dump(body, sort_keys=False, width=100)
+        )
+        console.print(f"wrote suites/{LITE_DIFFICULTY_FILE} ({len(moved)} tasks)")
+        return
     if as_json:
         typer.echo(json.dumps(proposals, indent=1))
         return
