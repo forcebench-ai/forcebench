@@ -1,6 +1,6 @@
 # Forcebench v0.3.0 results
 
-Generated 2026-12-20T10:22:38+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@3** is the overall score within three attempts, each retry shown what the environment reported about the last (deploy and test errors), with the failed answers it fixed; — until the attempts are done.
+Generated 2026-12-20T11:46:57+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@3** is the overall score within three attempts, each retry shown what the environment reported about the last (deploy and test errors), with the failed answers it fixed; — until the attempts are done.
 
 ## Provisional ranking, full set: 8 of 17 suites (142 tasks)
 
@@ -9,12 +9,12 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | # | model | quant | engine | effort | score (95% CI) |
 |---|---|---|---|---|---|
 | 1 | Claude Fable 5.2 | Unknown | Unknown | high | 99 (98 to 100) |
-| 2 | Claude Opus 5.5 | Unknown | Unknown | medium | 94 (90 to 98) |
-| 3 | Gemini 4 Argon | Unknown | Unknown | medium | 94 (90 to 97) |
-| 4 | Claude Fable 5.2 | Unknown | Unknown | low | 94 (89 to 97) |
-| 5 | Claude Sonnet 5.5 | Unknown | Unknown | high | 90 (85 to 94) |
-| 6 | Claude Opus 5.5 | Unknown | Unknown | high | 90 (85 to 95) |
-| 7 | Claude Opus 5.5 | Unknown | Unknown | low | 90 (85 to 94) |
+| 2 | Claude Fable 5.2 | Unknown | Unknown | low | 94 (90 to 98) |
+| 3 | Claude Opus 5.5 | Unknown | Unknown | medium | 94 (90 to 98) |
+| 4 | Gemini 4 Argon | Unknown | Unknown | medium | 94 (90 to 97) |
+| 5 | Claude Opus 5.5 | Unknown | Unknown | low | 93 (88 to 96) |
+| 6 | Claude Opus 5.5 | Unknown | Unknown | high | 92 (88 to 96) |
+| 7 | Claude Sonnet 5.5 | Unknown | Unknown | high | 90 (85 to 94) |
 | 8 | Gemini 4 Argon | Unknown | Unknown | low | 89 (84 to 94) |
 | 9 | Gemini 4 Argon | Unknown | Unknown | high | 89 (84 to 94) |
 | 10 | Muse Wonder | Unknown | Unknown | medium | 88 (83 to 93) |
@@ -25,10 +25,10 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | 15 | Grok 4.7 | Unknown | Unknown | high | 82 (76 to 88) |
 | 16 | GPT-6 Astra | Unknown | Unknown | high | 81 (75 to 86) |
 | 17 | Muse Wonder | Unknown | Unknown | max | 81 (74 to 86) |
-| 18 | Gemini 3.8 Flash | Unknown | Unknown | medium | 80 (73 to 86) |
-| 19 | GPT-5.6 Sol | Unknown | Unknown | medium | 79 (73 to 86) |
-| 20 | GPT-6.1 Sol | Unknown | Unknown | high | 77 (71 to 83) |
-| 21 | Claude Opus 4.8 | Unknown | Unknown | medium | 76 (69 to 82) |
+| 18 | Claude Opus 4.8 | Unknown | Unknown | medium | 80 (74 to 86) |
+| 19 | Gemini 3.8 Flash | Unknown | Unknown | medium | 80 (73 to 86) |
+| 20 | GPT-5.6 Sol | Unknown | Unknown | medium | 79 (73 to 86) |
+| 21 | GPT-6.1 Sol | Unknown | Unknown | high | 77 (71 to 83) |
 | 22 | Claude Opus 4.8 | Unknown | Unknown | high | 76 (69 to 82) |
 | 23 | Muse Wonder | Unknown | Unknown | low | 76 (69 to 82) |
 | 24 | Muse Wonder | Unknown | Unknown | high | 75 (68 to 82) |
@@ -39,17 +39,17 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | 29 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | high | 67 (60 to 73) |
 | 30 | Claude Opus 4.8 | Unknown | Unknown | off | 66 (59 to 73) |
 | 31 | Claude Haiku 5.5 | Unknown | Unknown | medium | 66 (59 to 74) |
-| 32 | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | high | 66 (59 to 73) |
-| 33 | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | high | 65 (57 to 72) |
-| 34 | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | 64 (57 to 72) |
-| 35 | Claude Sonnet 5 | Unknown | Unknown | high | 63 (56 to 70) |
-| 36 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | low | 61 (54 to 69) |
-| 37 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | 60 (53 to 67) |
-| 38 | MiMo V2.6 Pro | FP8 | Unknown | on | 60 (52 to 67) |
-| 39 | Claude Haiku 5.5 | Unknown | Unknown | high | 59 (52 to 66) |
-| 40 | DeepSeek V4 Pro | FP8 | Unknown | high | 59 (51 to 66) |
-| 41 | Claude Sonnet 5 | Unknown | Unknown | medium | 57 (49 to 64) |
-| 42 | Claude Haiku 5.5 | Unknown | Unknown | low | 56 (49 to 63) |
+| 32 | Claude Haiku 5.5 | Unknown | Unknown | high | 66 (59 to 73) |
+| 33 | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | high | 66 (59 to 73) |
+| 34 | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | high | 65 (57 to 72) |
+| 35 | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | 64 (57 to 72) |
+| 36 | Claude Sonnet 5 | Unknown | Unknown | high | 63 (56 to 70) |
+| 37 | Claude Haiku 5.5 | Unknown | Unknown | low | 62 (54 to 69) |
+| 38 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | low | 61 (54 to 69) |
+| 39 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | 60 (53 to 67) |
+| 40 | MiMo V2.6 Pro | FP8 | Unknown | on | 60 (52 to 67) |
+| 41 | DeepSeek V4 Pro | FP8 | Unknown | high | 59 (51 to 66) |
+| 42 | Claude Sonnet 5 | Unknown | Unknown | medium | 57 (49 to 64) |
 | 43 | Claude Sonnet 5 | Unknown | Unknown | off | 55 (47 to 62) |
 | 44 | Claude Sonnet 5 | Unknown | Unknown | low | 53 (45 to 60) |
 | 45 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | off | 50 (43 to 58) |
@@ -102,23 +102,23 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | # | model | quant | engine | effort | set | overall (95% CI) | c@3 | status | apex | api | ci | cli | diagnose | docs | fflib | flow | limits | lwc | npsp | packaging | permissions | scratch-def | security | soql | taf | no answer | out tok | s/task |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Claude Fable 5.2 | Unknown | Unknown | high | full | 94 (92 to 97) | 96 (9/25 fixed) | complete | 94 | 94 | 82 | 100 | 94 | 100 | 100 | 89 | 92 | 100 | 100 | 100 | 94 | 83 | 82 | 100 | 100 | 0 | 5574 | 53 |
-| 2 | Claude Opus 5.5 | Unknown | Unknown | medium | full | 91 (88 to 93) | 94 (16/39 fixed) | complete | 88 | 94 | 88 | 100 | 94 | 94 | 94 | 89 | 100 | 100 | 81 | 94 | 82 | 72 | 73 | 100 | 94 | 0 | 2422 | 22 |
-| 3 | Claude Sonnet 5.5 | Unknown | Unknown | high | full | 83 (79 to 86) | 91 (33/70 fixed) | complete | 71 | 88 | 100 | 100 | 94 | 94 | 78 | 67 | 72 | 100 | 81 | 83 | 76 | 44 | 69 | 92 | 94 | 0 | 2597 | 18 |
-| 4 | Claude Sonnet 5.5 | Unknown | Unknown | low | full | 79 (75 to 83) | 90 (36/75 fixed) | complete | 65 | 88 | 88 | 100 | 94 | 88 | 61 | 50 | 88 | 100 | 75 | 67 | 82 | 33 | 84 | 92 | 94 | 0 | 1285 | 9 |
-| 5 | Claude Sonnet 5.5 | Unknown | Unknown | medium | full | 78 (74 to 82) | 89 (39/83 fixed) | complete | 65 | 88 | 88 | 95 | 91 | 88 | 56 | 44 | 80 | 100 | 81 | 78 | 82 | 22 | 78 | 92 | 94 | 0 | 1525 | 11 |
-| 6 | Claude Haiku 5.5 | Unknown | Unknown | medium | full | 65 (61 to 70) | 76 (41/129 fixed) | complete | 56 | 88 | 94 | 75 | 89 | 71 | 50 | 39 | 80 | 89 | 69 | 50 | 65 | 17 | 64 | 72 | 39 | 0 | 4428 | 19 |
+| 2 | Claude Fable 5.2 | Unknown | Unknown | low | full | 93 (90 to 95) | 96 (11/28 fixed) | complete | 91 | 88 | 100 | 100 | 98 | 88 | 94 | 83 | 92 | 100 | 94 | 94 | 94 | 83 | 84 | 100 | 94 | 0 | 2151 | 20 |
+| 3 | Claude Opus 5.5 | Unknown | Unknown | low | full | 92 (89 to 94) | 95 (13/31 fixed) | complete | 91 | 76 | 94 | 100 | 98 | 100 | 94 | 89 | 100 | 100 | 81 | 94 | 88 | 72 | 84 | 100 | 94 | 0 | 1566 | 14 |
+| 4 | Claude Opus 5.5 | Unknown | Unknown | high | full | 92 (89 to 94) | 94 (11/32 fixed) | complete | 94 | 82 | 82 | 100 | 94 | 100 | 89 | 83 | 100 | 100 | 81 | 94 | 94 | 89 | 84 | 100 | 89 | 0 | 3276 | 30 |
+| 5 | Claude Opus 5.5 | Unknown | Unknown | medium | full | 91 (88 to 93) | 94 (16/39 fixed) | complete | 88 | 94 | 88 | 100 | 94 | 94 | 94 | 89 | 100 | 100 | 81 | 94 | 82 | 72 | 73 | 100 | 94 | 0 | 2422 | 22 |
+| 6 | Claude Sonnet 5.5 | Unknown | Unknown | high | full | 83 (79 to 86) | 91 (33/70 fixed) | complete | 71 | 88 | 100 | 100 | 94 | 94 | 78 | 67 | 72 | 100 | 81 | 83 | 76 | 44 | 69 | 92 | 94 | 0 | 2597 | 18 |
+| 7 | Claude Sonnet 5.5 | Unknown | Unknown | low | full | 79 (75 to 83) | 90 (36/75 fixed) | complete | 65 | 88 | 88 | 100 | 94 | 88 | 61 | 50 | 88 | 100 | 75 | 67 | 82 | 33 | 84 | 92 | 94 | 0 | 1285 | 9 |
+| 8 | Claude Sonnet 5.5 | Unknown | Unknown | medium | full | 78 (74 to 82) | 89 (39/83 fixed) | complete | 65 | 88 | 88 | 95 | 91 | 88 | 56 | 44 | 80 | 100 | 81 | 78 | 82 | 22 | 78 | 92 | 94 | 0 | 1525 | 11 |
+| 9 | Claude Opus 4.8 | Unknown | Unknown | medium | full | 74 (70 to 79) | 87 (45/100 fixed) | complete | 68 | 94 | 94 | 100 | 89 | 88 | 72 | 67 | 64 | 89 | 81 | 78 | 71 | 22 | 58 | 92 | 39 | 0 | 2934 | 36 |
+| 10 | Claude Haiku 5.5 | Unknown | Unknown | medium | full | 65 (61 to 70) | 76 (41/129 fixed) | complete | 56 | 88 | 94 | 75 | 89 | 71 | 50 | 39 | 80 | 89 | 69 | 50 | 65 | 17 | 64 | 72 | 39 | 0 | 4428 | 19 |
+| 11 | Claude Haiku 5.5 | Unknown | Unknown | high | full | 63 (58 to 67) | 76 (58/146 fixed) | complete | 59 | 88 | 88 | 75 | 77 | 76 | 44 | 50 | 72 | 94 | 62 | 50 | 59 | 22 | 40 | 72 | 39 | 3 | 7769 | 33 |
+| 12 | Claude Haiku 5.5 | Unknown | Unknown | low | full | 61 (56 to 65) | 74 (47/143 fixed) | complete | 53 | 76 | 76 | 80 | 89 | 71 | 39 | 33 | 72 | 94 | 56 | 50 | 59 | 11 | 62 | 80 | 28 | 0 | 3148 | 13 |
 | — | Claude Fable 5.1 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 90\* | 35 | 50\* | 65 | - | 59 | 78 | 94\* | 95\* | 100 | 75 | 78 | 87\* | 50\* | - | 89\* | 89 | 0 | 2118 | 25 |
-| — | Claude Fable 5.2 | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 90\* | 88 | 100\* | 95 | - | 88 | 94 | 94\* | 100\* | 100 | 94 | 94 | 100\* | 81\* | - | 100\* | 94 | 0 | 1570 | 14 |
 | — | Claude Haiku 4.5 | Unknown | Unknown | off | full | — | — | partial (8/17 suites complete) | 40\* | 41 | 44\* | 30 | - | 12 | 28 | 6\* | 37\* | 50 | 31 | 17 | 20\* | 6\* | - | 68\* | 22 | 0 | 1167 | 9 |
 | — | Claude Haiku 4.5 | Unknown | Unknown | on | full | — | — | partial (8/17 suites complete) | 50\* | 41 | 44\* | 25 | - | 0 | 39 | 6\* | 53\* | 72 | 38 | 22 | 47\* | 6\* | - | 58\* | 28 | 0 | 5167 | 37 |
-| — | Claude Haiku 5.5 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 65\* | 88 | 88\* | 75 | - | 18 | 44 | 56\* | 84\* | 94 | 62 | 50 | 60\* | 25\* | - | 84\* | 39 | 0 | 4603 | 19 |
-| — | Claude Haiku 5.5 | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 65\* | 76 | 75\* | 80 | - | 24 | 39 | 38\* | 84\* | 94 | 56 | 50 | 60\* | 12\* | - | 95\* | 28 | 0 | 2215 | 9 |
 | — | Claude Opus 4.8 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 75\* | 82 | 88\* | 100 | - | 59 | 72 | 100\* | 79\* | 100 | 81 | 78 | 80\* | 31\* | - | 95\* | 33 | 0 | 2036 | 24 |
 | — | Claude Opus 4.8 | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 80\* | 94 | 100\* | 100 | - | 47 | 61 | 56\* | 79\* | 94 | 75 | 56 | 60\* | 25\* | - | 84\* | 33 | 0 | 950 | 11 |
-| — | Claude Opus 4.8 | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 90\* | 94 | 94\* | 100 | - | 53 | 72 | 75\* | 74\* | 89 | 81 | 78 | 73\* | 25\* | - | 89\* | 39 | 0 | 1600 | 19 |
 | — | Claude Opus 4.8 | Unknown | Unknown | off | full | — | — | partial (8/17 suites complete) | 85\* | 88 | 100\* | 95 | - | 47 | 61 | 44\* | 74\* | 89 | 56 | 61 | 60\* | 31\* | - | 95\* | 33 | 0 | 898 | 10 |
-| — | Claude Opus 5.5 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 95\* | 82 | 62\* | 95 | - | 88 | 89 | 94\* | 100\* | 100 | 81 | 94 | 100\* | 88\* | - | 100\* | 89 | 0 | 2409 | 23 |
-| — | Claude Opus 5.5 | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 90\* | 76 | 69\* | 95 | - | 82 | 94 | 100\* | 100\* | 100 | 81 | 94 | 93\* | 75\* | - | 100\* | 94 | 0 | 1266 | 12 |
 | — | Claude Sonnet 5 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 75\* | 88 | 56\* | 75 | - | 24 | 50 | 88\* | 68\* | 100 | 62 | 67 | 60\* | 25\* | - | 89\* | 39 | 0 | 2450 | 24 |
 | — | Claude Sonnet 5 | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 80\* | 71 | 50\* | 65 | - | 24 | 50 | 38\* | 68\* | 89 | 56 | 39 | 67\* | 12\* | - | 79\* | 28 | 0 | 747 | 7 |
 | — | Claude Sonnet 5 | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 70\* | 82 | 50\* | 75 | - | 18 | 50 | 69\* | 68\* | 94 | 50 | 50 | 67\* | 31\* | - | 79\* | 33 | 0 | 1218 | 13 |
