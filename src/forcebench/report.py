@@ -42,6 +42,7 @@ from forcebench import (
     run_protocol,
 )
 from forcebench.agent.harness import label as agent_label
+from forcebench.breakdown import citations, security
 from forcebench.difficulty import propose
 from forcebench.fsutil import atomic_write_text, check_results_dir
 from forcebench.models import THINKING_SWITCH, ModelConfig, Registry, load_registry
@@ -616,6 +617,10 @@ def build_entry(
         # The score on the tasks of each skill (recall, build, investigate: tasks.Skill), over
         # tasks rather than suites; empty until the entry is complete.
         "skills": {k: _suite_score(by_skill[k]) for k in sorted(by_skill)} if complete else {},
+        # How often the docs suite's cited page was right, and the security suite's recall,
+        # false-positive rate and pairs (forcebench.breakdown); empty until the entry is complete.
+        "citations": citations(valid) if complete else {},
+        "security": security(valid, current, per_task) if complete else {},
         "per_task": {k: _r(v, 3) for k, v in sorted(per_task.items())},
         # Over the answers whose usage the server reported; None when it reported none.
         "tokens": {

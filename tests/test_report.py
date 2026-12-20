@@ -1337,3 +1337,17 @@ def test_a_complete_entry_is_scored_per_skill_over_tasks(suites):
     by_id["b-1"].skill = None
     assert set(build_entry([(_meta(), cases)], suites)["skills"]) == {"build"}
     assert build_entry([(_meta(), cases[:3])], suites)["skills"] == {}
+
+
+def test_a_complete_entry_reports_its_citations(suites):
+    """How often the cited page was right, over the answers that had to cite one."""
+    wrong_page = [
+        {"name": "answer", "passed": True, "detail": ""},
+        {"name": "source", "passed": False, "detail": "no source"},
+    ]
+    cases = [_case("a-0", checks=wrong_page), _case("a-1"), _case("b-0"), _case("b-1")]
+
+    e = build_entry([(_meta(), cases)], suites)
+    assert e["citations"] == {"right": 0, "n": 1, "rate": 0.0}
+    assert e["security"] == {}, "no task graded by findings, no twins"
+    assert build_entry([(_meta(), cases[:3])], suites)["citations"] == {}, "not complete"
