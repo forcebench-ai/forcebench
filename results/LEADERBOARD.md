@@ -1,214 +1,214 @@
 # Forcebench v0.3.0 results
 
-Generated 2026-12-20T19:45:10+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@3** is the overall score within three attempts, each retry shown what the environment reported about the last (deploy and test errors), with the failed answers it fixed; — until the attempts are done.
+Generated 2026-12-20T20:06:27+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@3** is the overall score within three attempts, each retry shown what the environment reported about the last (deploy and test errors), with the failed answers it fixed; — until the attempts are done.
 
-## Provisional ranking, full set: 8 of 17 suites (142 tasks)
+## Provisional ranking, full set: 8 of 17 suites (110 tasks)
 
 Every entry scored on the same suites, the ones all of them have complete: Salesforce APIs, Salesforce CLI, Salesforce docs, fflib Enterprise Patterns, Lightning Web Components, Nonprofit Success Pack, Packaging, Trigger Actions Framework.
 
 | # | model | quant | engine | effort | score (95% CI) |
 |---|---|---|---|---|---|
-| 1 | Claude Fable 5.2 | Unknown | Unknown | high | 99 (98 to 100) |
-| 2 | Claude Fable 5.2 | Unknown | Unknown | low | 94 (90 to 98) |
-| 3 | Claude Opus 5.5 | Unknown | Unknown | medium | 94 (90 to 98) |
-| 4 | Gemini 4 Argon | Unknown | Unknown | medium | 94 (90 to 97) |
-| 5 | Claude Opus 5.5 | Unknown | Unknown | low | 93 (88 to 96) |
-| 6 | Claude Opus 5.5 | Unknown | Unknown | high | 92 (88 to 96) |
-| 7 | Claude Sonnet 5.5 | Unknown | Unknown | high | 90 (85 to 94) |
-| 8 | Gemini 4 Argon | Unknown | Unknown | low | 89 (84 to 94) |
-| 9 | Gemini 4 Argon | Unknown | Unknown | high | 89 (84 to 94) |
-| 10 | Muse Wonder | Unknown | Unknown | medium | 88 (83 to 93) |
-| 11 | Grok 4.6 | Unknown | Unknown | high | 87 (82 to 92) |
-| 12 | Claude Sonnet 5.5 | Unknown | Unknown | medium | 85 (79 to 90) |
-| 13 | Claude Sonnet 5.5 | Unknown | Unknown | low | 84 (78 to 90) |
-| 14 | GPT-6 Astra | Unknown | Unknown | medium | 83 (77 to 88) |
-| 15 | Grok 4.7 | Unknown | Unknown | high | 82 (76 to 88) |
-| 16 | GPT-6 Astra | Unknown | Unknown | high | 81 (75 to 86) |
-| 17 | Muse Wonder | Unknown | Unknown | max | 81 (74 to 86) |
-| 18 | Claude Opus 4.8 | Unknown | Unknown | medium | 80 (74 to 86) |
-| 19 | Gemini 3.8 Flash | Unknown | Unknown | medium | 80 (73 to 86) |
-| 20 | GPT-5.6 Sol | Unknown | Unknown | medium | 79 (73 to 86) |
-| 21 | Claude Opus 4.8 | Unknown | Unknown | high | 79 (73 to 85) |
-| 22 | GPT-6.1 Sol | Unknown | Unknown | high | 77 (71 to 83) |
-| 23 | Claude Fable 5.1 | Unknown | Unknown | high | 77 (70 to 83) |
-| 24 | Muse Wonder | Unknown | Unknown | low | 76 (69 to 82) |
-| 25 | Claude Opus 4.8 | Unknown | Unknown | low | 75 (69 to 82) |
-| 26 | Muse Wonder | Unknown | Unknown | high | 75 (68 to 82) |
-| 27 | Claude Opus 4.8 | Unknown | Unknown | off | 72 (65 to 78) |
-| 28 | DeepSeek V4.1 Flash | FP8 | Unknown | high | 71 (64 to 78) |
-| 29 | GPT-6 Luna | Unknown | Unknown | medium | 70 (63 to 77) |
-| 30 | Claude Sonnet 5 | Unknown | Unknown | high | 68 (61 to 75) |
-| 31 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | high | 67 (60 to 73) |
-| 32 | Claude Haiku 5.5 | Unknown | Unknown | medium | 66 (59 to 74) |
-| 33 | Claude Haiku 5.5 | Unknown | Unknown | high | 66 (59 to 73) |
-| 34 | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | high | 66 (59 to 73) |
-| 35 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | 65 (58 to 73) |
-| 36 | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | high | 65 (57 to 72) |
-| 37 | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | 64 (57 to 72) |
-| 38 | Claude Sonnet 5 | Unknown | Unknown | medium | 64 (57 to 71) |
-| 39 | Claude Haiku 5.5 | Unknown | Unknown | low | 62 (54 to 69) |
-| 40 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | low | 61 (54 to 69) |
-| 41 | Claude Sonnet 5 | Unknown | Unknown | off | 61 (54 to 69) |
-| 42 | MiMo V2.6 Pro | FP8 | Unknown | on | 60 (52 to 67) |
-| 43 | DeepSeek V4 Pro | FP8 | Unknown | high | 59 (51 to 66) |
-| 44 | Claude Sonnet 5 | Unknown | Unknown | low | 58 (50 to 65) |
-| 45 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | off | 50 (43 to 58) |
-| 46 | Inkling Small | FP8 | Unknown | high | 48 (41 to 55) |
-| 47 | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | high | 46 (38 to 54) |
-| 48 | GLM-5.3 Flash | FP8 | Unknown | high | 46 (38 to 54) |
-| 49 | Mistral 5 Nano | MXFP4 experts, MXFP8 (as released) | vLLM (Mistral fork) | high | 44 (36 to 51) |
-| 50 | GLM-5.3 | FP8 | Unknown | low | 43 (35 to 51) |
-| 51 | Qwen3.8 Flash-Next | MLX 4-bit | MTPLX | medium | 40 (32 to 48) |
-| 52 | Claude Haiku 4.5 | Unknown | Unknown | on | 39 (31 to 47) |
-| 53 | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | high | 39 (32 to 46) |
-| 54 | Nemotron 3 Ultra | Unknown | Unknown | on | 39 (31 to 47) |
-| 55 | Mistral Large 4 | Unknown | Unknown | high | 39 (31 to 47) |
-| 56 | Qwen3.8 Flash-Next | NVFP4 | vLLM | medium | 37 (30 to 45) |
-| 57 | MiMo V2.6 Flash | FP8 + MXFP4 experts | SGLang | on | 36 (28 to 44) |
-| 58 | Gemma 4 31B | QAT W4A16 | vLLM | on | 34 (27 to 41) |
-| 59 | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | off | 34 (27 to 42) |
-| 60 | MiMo V2.6 Flash | FP8 | Unknown | on | 34 (26 to 41) |
-| 61 | Nemotron 3.5 Super VL | NVFP4 mixed precision (NVIDIA ModelOpt) | TensorFold (Zig) | on | 34 (26 to 41) |
-| 62 | DeepSeek V4 Flash Vision (exp) | FP8 + FP4 experts | vLLM | high | 33 (26 to 40) |
-| 63 | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | low | 33 (26 to 40) |
-| 64 | Claude Haiku 4.5 | Unknown | Unknown | off | 33 (25 to 40) |
-| 65 | Qwen3.8 Flash-Next | MLX 4-bit | TensorFold | medium | 32 (25 to 40) |
-| 66 | Qwen3.8 Flash-Next | INT4-AutoRound, 5 of 10 experts | TensorFold (Zig) | medium | 30 (23 to 38) |
-| 67 | Gemma 4 26B-A4B | NVFP4 | vLLM | on | 30 (23 to 37) |
-| 68 | Muse Glimmer 30B | NVFP4 + FP8 mixed (NVIDIA ModelOpt) | vLLM | high | 30 (23 to 37) |
-| 69 | Muse Glimmer 1.5 30B | NVFP4 (as released) | vLLM | xhigh | 30 (23 to 37) |
-| 70 | Qwen4 35B-A3B | FP8, MXFP4 experts | vLLM | high | 29 (22 to 37) |
-| 71 | Qwen3.8 Flash-Next | INT4-AutoRound, 5 of 10 experts | TensorFold (Zig) | medium | 28 (21 to 35) |
-| 72 | MiniMax M3.1 Flash | NVFP4 experts, MXFP8 (QAT) | vLLM | high | 26 (20 to 33) |
-| 73 | Qwen3.8 27B | MLX 8-bit | MTPLX | low | 26 (19 to 33) |
-| 74 | Qwen3.8 Flash-Next | Unknown | Unknown | on | 25 (19 to 33) |
-| 75 | Nemotron 3 Super | Unknown | Unknown | on | 23 (17 to 30) |
-| 76 | Laguna S 2.1 | FP4 | Unknown | on | 23 (16 to 30) |
-| 77 | Qwen3.8 27B | MLX 4-bit | MTPLX | low | 23 (16 to 30) |
-| 78 | Qwen3.8 27B | AWQ-INT4 | vLLM | medium | 22 (16 to 28) |
-| 79 | Qwen3.8 27B | Splash 4-bit | Splash | low | 21 (15 to 28) |
-| 80 | Qwen3.6 35B-A3B | NVFP4 | vLLM | on | 19 (13 to 26) |
-| 81 | Qwen3.8 27B | AWQ-INT4 | vLLM | low | 19 (13 to 25) |
-| 82 | Ornith 1.5 122B | NVFP4 experts, FP8 attention (NVIDIA ModelOpt) | vLLM | on | 19 (13 to 25) |
-| 83 | Qwen3.8 27B | AWQ-INT4 | vLLM | xhigh | 19 (13 to 25) |
-| 84 | Ling 3.0 Flash | BF16 | Unknown | on | 19 (13 to 25) |
-| 85 | Nemotron 3.5 Bolt | IQ2_XXS + NVFP4 + Q8_0 mixed (NVIDIA ModelOpt) | TensorFold (Zig) | on | 15 (10 to 21) |
-| 86 | MiniCPM-V 4.7 35B-A3B | BF16 | vLLM | on | 15 (10 to 21) |
-| 87 | Nemotron 3.5 Lightning | NVFP4 | Unknown | on | 14 (9 to 20) |
-| 88 | MiniCPM-V 4.7 35B-A3B | INT4 W4A16 experts, BF16 dense | vLLM | on | 14 (9 to 20) |
-| 89 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | 9 (4 to 14) |
+| 1 | Claude Fable 5.2 | Unknown | Unknown | high | 99 (97 to 100) |
+| 2 | Claude Fable 5.2 | Unknown | Unknown | low | 92 (87 to 97) |
+| 2 | Claude Opus 5.5 | Unknown | Unknown | medium | 92 (87 to 97) |
+| 4 | Gemini 4 Argon | Unknown | Unknown | medium | 92 (87 to 97) |
+| 5 | Claude Opus 5.5 | Unknown | Unknown | low | 91 (86 to 96) |
+| 6 | Claude Opus 5.5 | Unknown | Unknown | high | 90 (84 to 95) |
+| 7 | Claude Sonnet 5.5 | Unknown | Unknown | high | 89 (82 to 94) |
+| 8 | Gemini 4 Argon | Unknown | Unknown | low | 87 (80 to 92) |
+| 9 | Gemini 4 Argon | Unknown | Unknown | high | 86 (80 to 92) |
+| 10 | Muse Wonder | Unknown | Unknown | medium | 85 (78 to 91) |
+| 11 | Grok 4.6 | Unknown | Unknown | high | 83 (77 to 90) |
+| 12 | Claude Sonnet 5.5 | Unknown | Unknown | medium | 82 (75 to 88) |
+| 13 | Claude Sonnet 5.5 | Unknown | Unknown | low | 81 (74 to 87) |
+| 14 | GPT-6 Astra | Unknown | Unknown | medium | 80 (73 to 86) |
+| 15 | Grok 4.7 | Unknown | Unknown | high | 79 (72 to 85) |
+| 16 | GPT-6 Astra | Unknown | Unknown | high | 78 (71 to 84) |
+| 17 | Claude Fable 5.1 | Unknown | Unknown | high | 76 (68 to 83) |
+| 18 | Muse Wonder | Unknown | Unknown | max | 76 (68 to 83) |
+| 19 | GPT-5.6 Sol | Unknown | Unknown | medium | 76 (68 to 83) |
+| 20 | Claude Opus 4.8 | Unknown | Unknown | medium | 75 (68 to 82) |
+| 21 | Gemini 3.8 Flash | Unknown | Unknown | medium | 75 (67 to 82) |
+| 22 | Claude Opus 4.8 | Unknown | Unknown | high | 74 (66 to 80) |
+| 23 | GPT-6.1 Sol | Unknown | Unknown | high | 73 (66 to 80) |
+| 24 | Muse Wonder | Unknown | Unknown | low | 70 (62 to 78) |
+| 25 | Claude Opus 4.8 | Unknown | Unknown | low | 70 (62 to 77) |
+| 26 | Muse Wonder | Unknown | Unknown | high | 69 (60 to 77) |
+| 27 | Claude Opus 4.8 | Unknown | Unknown | off | 66 (58 to 73) |
+| 28 | DeepSeek V4.1 Flash | FP8 | Unknown | high | 65 (56 to 73) |
+| 29 | GPT-6 Luna | Unknown | Unknown | medium | 63 (55 to 71) |
+| 30 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | high | 62 (53 to 70) |
+| 31 | Claude Sonnet 5 | Unknown | Unknown | high | 61 (53 to 69) |
+| 32 | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | high | 60 (52 to 68) |
+| 33 | Claude Haiku 5.5 | Unknown | Unknown | high | 58 (50 to 67) |
+| 34 | Claude Haiku 5.5 | Unknown | Unknown | medium | 58 (49 to 66) |
+| 35 | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | high | 58 (49 to 67) |
+| 36 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | 57 (49 to 66) |
+| 37 | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | 57 (48 to 65) |
+| 38 | Claude Sonnet 5 | Unknown | Unknown | medium | 56 (48 to 65) |
+| 39 | Claude Haiku 5.5 | Unknown | Unknown | low | 55 (46 to 63) |
+| 40 | Claude Sonnet 5 | Unknown | Unknown | off | 54 (45 to 62) |
+| 41 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | low | 52 (44 to 61) |
+| 42 | Claude Sonnet 5 | Unknown | Unknown | low | 51 (42 to 59) |
+| 43 | MiMo V2.6 Pro | FP8 | Unknown | on | 50 (41 to 58) |
+| 44 | DeepSeek V4 Pro | FP8 | Unknown | high | 48 (40 to 57) |
+| 45 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | off | 40 (31 to 48) |
+| 46 | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | high | 37 (28 to 46) |
+| 47 | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | high | 35 (27 to 43) |
+| 48 | Inkling Small | FP8 | Unknown | high | 35 (27 to 43) |
+| 49 | GLM-5.3 Flash | FP8 | Unknown | high | 34 (26 to 43) |
+| 50 | GLM-5.3 | FP8 | Unknown | low | 33 (25 to 42) |
+| 51 | Mistral 5 Nano | MXFP4 experts, MXFP8 (as released) | vLLM (Mistral fork) | high | 31 (24 to 39) |
+| 52 | Mistral Large 4 | Unknown | Unknown | high | 29 (21 to 37) |
+| 53 | Claude Haiku 4.5 | Unknown | Unknown | on | 26 (19 to 34) |
+| 54 | Nemotron 3 Ultra | Unknown | Unknown | on | 26 (18 to 34) |
+| 55 | Qwen3.8 Flash-Next | MLX 4-bit | MTPLX | medium | 26 (18 to 34) |
+| 56 | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | off | 24 (16 to 32) |
+| 57 | MiMo V2.6 Flash | FP8 + MXFP4 experts | SGLang | on | 24 (17 to 32) |
+| 58 | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | low | 22 (15 to 30) |
+| 59 | Qwen3.8 Flash-Next | NVFP4 | vLLM | medium | 22 (16 to 30) |
+| 60 | Gemma 4 31B | QAT W4A16 | vLLM | on | 22 (14 to 29) |
+| 61 | Qwen3.8 Flash-Next | MLX 4-bit | TensorFold | medium | 20 (13 to 27) |
+| 62 | DeepSeek V4 Flash Vision (exp) | FP8 + FP4 experts | vLLM | high | 19 (13 to 27) |
+| 63 | Nemotron 3.5 Super VL | NVFP4 mixed precision (NVIDIA ModelOpt) | TensorFold (Zig) | on | 19 (12 to 26) |
+| 64 | Claude Haiku 4.5 | Unknown | Unknown | off | 19 (12 to 26) |
+| 65 | Gemma 4 26B-A4B | NVFP4 | vLLM | on | 18 (12 to 25) |
+| 66 | MiMo V2.6 Flash | FP8 | Unknown | on | 18 (11 to 25) |
+| 67 | Muse Glimmer 1.5 30B | NVFP4 (as released) | vLLM | xhigh | 18 (11 to 25) |
+| 68 | Qwen3.8 Flash-Next | INT4-AutoRound, 5 of 10 experts | TensorFold (Zig) | medium | 17 (10 to 24) |
+| 69 | Qwen4 35B-A3B | FP8, MXFP4 experts | vLLM | high | 16 (9 to 23) |
+| 70 | Qwen3.8 Flash-Next | INT4-AutoRound, 5 of 10 experts | TensorFold (Zig) | medium | 13 (8 to 20) |
+| 71 | MiniMax M3.1 Flash | NVFP4 experts, MXFP8 (QAT) | vLLM | high | 12 (7 to 19) |
+| 72 | Laguna S 2.1 | FP4 | Unknown | on | 12 (6 to 18) |
+| 73 | Muse Glimmer 30B | NVFP4 + FP8 mixed (NVIDIA ModelOpt) | vLLM | high | 12 (6 to 18) |
+| 74 | Qwen3.8 27B | MLX 8-bit | MTPLX | low | 11 (6 to 16) |
+| 75 | Qwen3.8 Flash-Next | Unknown | Unknown | on | 10 (5 to 16) |
+| 76 | Qwen3.8 27B | MLX 4-bit | MTPLX | low | 10 (5 to 16) |
+| 77 | Nemotron 3 Super | Unknown | Unknown | on | 10 (5 to 16) |
+| 78 | Ling 3.0 Flash | BF16 | Unknown | on | 8 (3 to 13) |
+| 79 | Qwen3.8 27B | Splash 4-bit | Splash | low | 8 (3 to 13) |
+| 80 | Qwen3.8 27B | AWQ-INT4 | vLLM | medium | 8 (4 to 12) |
+| 81 | Qwen3.8 27B | AWQ-INT4 | vLLM | xhigh | 6 (2 to 11) |
+| 82 | Qwen3.8 27B | AWQ-INT4 | vLLM | low | 6 (2 to 11) |
+| 83 | Nemotron 3.5 Bolt | IQ2_XXS + NVFP4 + Q8_0 mixed (NVIDIA ModelOpt) | TensorFold (Zig) | on | 6 (2 to 11) |
+| 84 | Ornith 1.5 122B | NVFP4 experts, FP8 attention (NVIDIA ModelOpt) | vLLM | on | 5 (1 to 9) |
+| 85 | Nemotron 3.5 Lightning | NVFP4 | Unknown | on | 4 (1 to 9) |
+| 86 | MiniCPM-V 4.7 35B-A3B | BF16 | vLLM | on | 4 (1 to 8) |
+| 87 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | 4 (1 to 8) |
+| 88 | MiniCPM-V 4.7 35B-A3B | INT4 W4A16 experts, BF16 dense | vLLM | on | 4 (1 to 8) |
+| 89 | Qwen3.6 35B-A3B | NVFP4 | vLLM | on | 3 (0 to 6) |
 
 ## All entries
 
 | # | model | quant | engine | effort | set | overall (95% CI) | c@3 | status | apex | api | ci | cli | diagnose | docs | fflib | flow | limits | lwc | npsp | packaging | permissions | scratch-def | security | soql | taf | no answer | out tok | s/task |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Claude Fable 5.2 | Unknown | Unknown | high | full | 94 (92 to 97) | 96 (9/25 fixed) | complete | 94 | 94 | 82 | 100 | 94 | 100 | 100 | 89 | 92 | 100 | 100 | 100 | 94 | 83 | 82 | 100 | 100 | 0 | 5574 | 53 |
-| 2 | Claude Fable 5.2 | Unknown | Unknown | low | full | 93 (90 to 95) | 96 (11/28 fixed) | complete | 91 | 88 | 100 | 100 | 98 | 88 | 94 | 83 | 92 | 100 | 94 | 94 | 94 | 83 | 84 | 100 | 94 | 0 | 2151 | 20 |
-| 3 | Claude Opus 5.5 | Unknown | Unknown | low | full | 92 (89 to 94) | 95 (13/31 fixed) | complete | 91 | 76 | 94 | 100 | 98 | 100 | 94 | 89 | 100 | 100 | 81 | 94 | 88 | 72 | 84 | 100 | 94 | 0 | 1566 | 14 |
-| 4 | Claude Opus 5.5 | Unknown | Unknown | high | full | 92 (89 to 94) | 94 (11/32 fixed) | complete | 94 | 82 | 82 | 100 | 94 | 100 | 89 | 83 | 100 | 100 | 81 | 94 | 94 | 89 | 84 | 100 | 89 | 0 | 3276 | 30 |
-| 5 | Claude Opus 5.5 | Unknown | Unknown | medium | full | 91 (88 to 93) | 94 (16/39 fixed) | complete | 88 | 94 | 88 | 100 | 94 | 94 | 94 | 89 | 100 | 100 | 81 | 94 | 82 | 72 | 73 | 100 | 94 | 0 | 2422 | 22 |
-| 6 | Claude Sonnet 5.5 | Unknown | Unknown | high | full | 83 (79 to 86) | 91 (33/70 fixed) | complete | 71 | 88 | 100 | 100 | 94 | 94 | 78 | 67 | 72 | 100 | 81 | 83 | 76 | 44 | 69 | 92 | 94 | 0 | 2597 | 18 |
-| 7 | Claude Sonnet 5.5 | Unknown | Unknown | low | full | 79 (75 to 83) | 90 (36/75 fixed) | complete | 65 | 88 | 88 | 100 | 94 | 88 | 61 | 50 | 88 | 100 | 75 | 67 | 82 | 33 | 84 | 92 | 94 | 0 | 1285 | 9 |
-| 8 | Claude Fable 5.1 | Unknown | Unknown | high | full | 78 (74 to 82) | 88 (37/79 fixed) | complete | 82 | 35 | 82 | 65 | 89 | 94 | 78 | 83 | 88 | 100 | 75 | 78 | 82 | 44 | 76 | 92 | 89 | 0 | 3108 | 37 |
-| 9 | Claude Sonnet 5.5 | Unknown | Unknown | medium | full | 78 (74 to 82) | 89 (39/83 fixed) | complete | 65 | 88 | 88 | 95 | 91 | 88 | 56 | 44 | 80 | 100 | 81 | 78 | 82 | 22 | 78 | 92 | 94 | 0 | 1525 | 11 |
-| 10 | Claude Opus 4.8 | Unknown | Unknown | high | full | 76 (72 to 80) | 85 (36/94 fixed) | complete | 56 | 82 | 88 | 100 | 96 | 82 | 72 | 89 | 72 | 100 | 81 | 78 | 76 | 28 | 60 | 96 | 33 | 1 | 3883 | 48 |
-| 11 | Claude Opus 4.8 | Unknown | Unknown | medium | full | 74 (70 to 79) | 87 (45/100 fixed) | complete | 68 | 94 | 94 | 100 | 89 | 88 | 72 | 67 | 64 | 89 | 81 | 78 | 71 | 22 | 58 | 92 | 39 | 0 | 2934 | 36 |
-| 12 | Claude Opus 4.8 | Unknown | Unknown | low | full | 70 (66 to 75) | 84 (50/112 fixed) | complete | 62 | 94 | 100 | 100 | 94 | 88 | 61 | 50 | 68 | 94 | 75 | 56 | 59 | 22 | 58 | 84 | 33 | 0 | 1801 | 22 |
-| 13 | Claude Opus 4.8 | Unknown | Unknown | off | full | 68 (64 to 72) | 81 (49/121 fixed) | complete | 59 | 88 | 100 | 95 | 89 | 88 | 61 | 39 | 68 | 89 | 56 | 61 | 59 | 28 | 56 | 88 | 33 | 0 | 1625 | 19 |
-| 14 | Claude Sonnet 5 | Unknown | Unknown | high | full | 66 (61 to 70) | 77 (41/128 fixed) | complete | 53 | 88 | 59 | 75 | 89 | 65 | 50 | 78 | 64 | 100 | 62 | 67 | 59 | 22 | 60 | 88 | 39 | 0 | 5425 | 55 |
-| 15 | Claude Haiku 5.5 | Unknown | Unknown | medium | full | 65 (61 to 70) | 76 (41/129 fixed) | complete | 56 | 88 | 94 | 75 | 89 | 71 | 50 | 39 | 80 | 89 | 69 | 50 | 65 | 17 | 64 | 72 | 39 | 0 | 4428 | 19 |
-| 16 | Claude Haiku 5.5 | Unknown | Unknown | high | full | 63 (58 to 67) | 76 (58/146 fixed) | complete | 59 | 88 | 88 | 75 | 77 | 76 | 44 | 50 | 72 | 94 | 62 | 50 | 59 | 22 | 40 | 72 | 39 | 3 | 7769 | 33 |
-| 17 | Claude Sonnet 5 | Unknown | Unknown | medium | full | 62 (57 to 66) | 76 (53/144 fixed) | complete | 50 | 82 | 53 | 75 | 87 | 76 | 50 | 61 | 68 | 94 | 50 | 50 | 65 | 28 | 56 | 68 | 33 | 0 | 2821 | 29 |
-| 18 | Claude Haiku 5.5 | Unknown | Unknown | low | full | 61 (56 to 65) | 74 (47/143 fixed) | complete | 53 | 76 | 76 | 80 | 89 | 71 | 39 | 33 | 72 | 94 | 56 | 50 | 59 | 11 | 62 | 80 | 28 | 0 | 3148 | 13 |
-| 19 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | full | 59 (54 to 63) | 79 (69/149 fixed) | complete | 71 | 76 | 53 | 65 | 85 | 71 | 33 | 17 | 56 | 100 | 56 | 39 | 53 | 11 | 58 | 76 | 83 | 0 | 8257 | 572 |
-| 20 | Claude Sonnet 5 | Unknown | Unknown | off | full | 58 (53 to 62) | 72 (57/160 fixed) | complete | 59 | 76 | 47 | 70 | 72 | 76 | 50 | 44 | 60 | 94 | 56 | 39 | 65 | 17 | 51 | 76 | 28 | 0 | 1659 | 16 |
-| 21 | Claude Sonnet 5 | Unknown | Unknown | low | full | 56 (51 to 60) | 68 (49/164 fixed) | complete | 50 | 71 | 53 | 65 | 85 | 65 | 50 | 33 | 64 | 89 | 56 | 39 | 65 | 11 | 53 | 68 | 28 | 0 | 1517 | 15 |
-| 22 | Claude Haiku 4.5 | Unknown | Unknown | on | full | 37 (33 to 42) | 50 (53/237 fixed) | complete | 38 | 41 | 41 | 30 | 60 | 41 | 39 | 6 | 48 | 72 | 38 | 22 | 47 | 6 | 33 | 44 | 28 | 0 | 6554 | 53 |
-| 23 | Claude Haiku 4.5 | Unknown | Unknown | off | full | 29 (25 to 34) | 44 (65/276 fixed) | complete | 26 | 41 | 47 | 30 | 38 | 41 | 28 | 6 | 28 | 50 | 31 | 17 | 24 | 6 | 11 | 52 | 22 | 0 | 1346 | 11 |
-| 24 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | full | 10 (7 to 14) | 15 (25/347 fixed) | complete | 6 | 24 | 18 | 0 | 13 | 6 | 0 | 0 | 12 | 6 | 19 | 11 | 24 | 0 | 11 | 24 | 6 | 26 | 19808 | 141 |
-| — | DeepSeek V4 Flash Vision (exp) | FP8 + FP4 experts | vLLM | high | full | — | — | partial (8/17 suites complete) | 25\* | 47 | 50\* | 50 | - | 29 | 11 | 6\* | 74\* | 50 | 19 | 28 | 33\* | 19\* | - | 74\* | 28 | 19 | 15886 | 927 |
-| — | DeepSeek V4 Pro | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 45\* | 65 | 62\* | 80 | - | 53 | 39 | 6\* | 74\* | 83 | 56 | 28 | 67\* | 25\* | - | 89\* | 67 | 6 | 11324 | 161 |
-| — | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | full | — | — | partial (8/17 suites complete) | 60\* | 71 | 81\* | 85 | - | 59 | 39 | 25\* | 68\* | 89 | 50 | 44 | 60\* | 19\* | - | 84\* | 78 | 3 | 9068 | 626 |
-| — | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 55\* | 94 | 81\* | 85 | - | 71 | 22 | 38\* | 63\* | 89 | 50 | 50 | 53\* | 12\* | - | 89\* | 72 | 2 | 7794 | 91 |
-| — | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | low | full | — | — | partial (8/17 suites complete) | 60\* | 82 | 62\* | 75 | - | 59 | 28 | 25\* | 63\* | 83 | 69 | 39 | 47\* | 12\* | - | 95\* | 56 | 2 | 5291 | 101 |
-| — | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | off | full | — | — | partial (8/17 suites complete) | 55\* | 65 | 56\* | 50 | - | 76 | 33 | 12\* | 53\* | 83 | 31 | 28 | 47\* | 19\* | - | 74\* | 33 | 0 | 741 | 11 |
-| — | DeepSeek V4.1 Flash | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 55\* | 82 | 88\* | 85 | - | 71 | 33 | 19\* | 74\* | 94 | 56 | 61 | 53\* | 6\* | - | 84\* | 83 | 0 | 9729 | 193 |
-| — | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | high | full | — | — | partial (8/17 suites complete) | 55\* | 76 | 75\* | 85 | - | 59 | 44 | 19\* | 74\* | 83 | 69 | 22 | 67\* | 19\* | - | 84\* | 78 | 6 | 7526 | 322 |
-| — | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | high | full | — | — | partial (8/17 suites complete) | 55\* | 88 | 81\* | 80 | - | 71 | 33 | 6\* | 68\* | 89 | 62 | 39 | 53\* | 19\* | - | 84\* | 67 | 8 | 9766 | 394 |
-| — | Gemini 3.8 Flash | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 85\* | 88 | 88\* | 85 | - | 82 | 56 | 81\* | 95\* | 100 | 75 | 67 | 73\* | 19\* | - | 95\* | 83 | 0 | 7486 | 68 |
-| — | Gemini 4 Argon | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 95\* | 94 | 88\* | 95 | - | 88 | 78 | 94\* | 100\* | 100 | 75 | 89 | 87\* | 75\* | - | 100\* | 94 | 1 | 5430 | 63 |
-| — | Gemini 4 Argon | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 95\* | 88 | 100\* | 95 | - | 88 | 78 | 100\* | 100\* | 100 | 88 | 78 | 87\* | 62\* | - | 100\* | 100 | 0 | 608 | 13 |
-| — | Gemini 4 Argon | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 85\* | 94 | 94\* | 95 | - | 88 | 83 | 94\* | 100\* | 94 | 100 | 94 | 87\* | 56\* | - | 95\* | 100 | 0 | 719 | 13 |
-| — | Gemma 4 26B-A4B | NVFP4 | vLLM | on | full | — | — | partial (8/17 suites complete) | 50\* | 35 | 31\* | 15 | - | 47 | 0 | 6\* | 68\* | 67 | 38 | 11 | 27\* | 12\* | - | 68\* | 28 | 0 | 5922 | 47 |
-| — | Gemma 4 31B | QAT W4A16 | vLLM | on | full | — | — | partial (8/17 suites complete) | 35\* | 47 | 56\* | 15 | - | 53 | 6 | 0\* | 74\* | 72 | 44 | 17 | 27\* | 6\* | - | 63\* | 22 | 0 | 2838 | 43 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | high | full | — | — | partial (8/17 suites complete) | 40\* | 29 | 56\* | 45 | - | 65 | 0 | 6\* | 53\* | 67 | 44 | 39 | 33\* | 6\* | - | 74\* | 22 | 2 | 4113 | 180 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | high | full | — | — | partial (8/17 suites complete) | 40\* | 47 | 56\* | 50 | - | 65 | 17 | 12\* | 58\* | 61 | 62 | 39 | 33\* | 25\* | - | 89\* | 28 | 2 | 3489 | 216 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | low | full | — | — | partial (8/17 suites complete) | 25\* | 41 | 50\* | 25 | - | 65 | 6 | 19\* | 58\* | 44 | 25 | 44 | 40\* | 6\* | - | 74\* | 11 | 0 | 738 | 43 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | off | full | — | — | partial (8/17 suites complete) | 30\* | 53 | 56\* | 35 | - | 47 | 11 | 12\* | 47\* | 44 | 31 | 33 | 27\* | 0\* | - | 79\* | 17 | 0 | 2415 | 148 |
-| — | GLM-5.3 Flash | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 60\* | 71 | 62\* | 55 | - | 53 | 17 | 6\* | 58\* | 67 | 38 | 33 | 47\* | 19\* | - | 84\* | 33 | 1 | 3524 | 73 |
-| — | GLM-5.3 | FP8 | Unknown | low | full | — | — | partial (8/17 suites complete) | 50\* | 53 | 69\* | 35 | - | 65 | 17 | 6\* | 37\* | 50 | 38 | 33 | 53\* | 6\* | - | 79\* | 56 | 0 | 766 | 17 |
-| — | GPT-5.6 Sol | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 65\* | 76 | 88\* | 95 | - | 88 | 39 | 88\* | 89\* | 89 | 81 | 89 | 80\* | 50\* | - | 100\* | 78 | 0 | 1447 | 16 |
-| — | GPT-6 Astra | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 85\* | 100 | 94\* | 100 | - | 88 | 56 | 88\* | 100\* | 94 | 81 | 94 | 93\* | 25\* | - | 100\* | 33 | 0 | 1834 | 24 |
-| — | GPT-6 Astra | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 90\* | 88 | 100\* | 100 | - | 94 | 61 | 88\* | 100\* | 94 | 81 | 100 | 100\* | 31\* | - | 100\* | 44 | 0 | 860 | 12 |
-| — | GPT-6 Luna | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 65\* | 71 | 75\* | 90 | - | 88 | 44 | 38\* | 79\* | 83 | 75 | 61 | 60\* | 25\* | - | 89\* | 44 | 0 | 1542 | 20 |
-| — | GPT-6.1 Sol | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 85\* | 88 | 94\* | 100 | - | 88 | 50 | 81\* | 100\* | 94 | 69 | 94 | 100\* | 38\* | - | 100\* | 33 | 0 | 1478 | 30 |
-| — | Grok 4.6 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 80\* | 76 | 94\* | 100 | - | 76 | 83 | 100\* | 89\* | 100 | 94 | 78 | 87\* | 50\* | - | 95\* | 89 | 0 | 6293 | 101 |
-| — | Grok 4.7 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 70\* | 88 | 81\* | 100 | - | 88 | 50 | 75\* | 95\* | 100 | 88 | 67 | 80\* | 56\* | - | 95\* | 78 | 0 | 13485 | 190 |
-| — | Inkling Small | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 40\* | 53 | 56\* | 40 | - | 53 | 6 | 19\* | 63\* | 94 | 38 | 44 | 27\* | 25\* | - | 84\* | 56 | 0 | 5487 | 54 |
-| — | Laguna S 2.1 | FP4 | Unknown | on | full | — | — | partial (8/17 suites complete) | 20\* | 29 | 38\* | 10 | - | 41 | 11 | 6\* | 32\* | 44 | 19 | 17 | 20\* | 0\* | - | 63\* | 11 | 3 | 3510 | 68 |
-| — | Ling 3.0 Flash | BF16 | Unknown | on | full | — | — | partial (8/17 suites complete) | 25\* | 29 | 31\* | 0 | - | 18 | 0 | 0\* | 37\* | 39 | 25 | 17 | 20\* | 6\* | - | 58\* | 22 | 2 | 4982 | 93 |
-| — | MiMo V2.6 Flash | FP8 + MXFP4 experts | SGLang | on | full | — | — | partial (8/17 suites complete) | 55\* | 29 | 31\* | 40 | - | 35 | 22 | 6\* | 47\* | 50 | 38 | 33 | 33\* | 6\* | - | 68\* | 39 | 26 | 14098 | 1757 |
-| — | MiMo V2.6 Flash | FP8 | Unknown | on | full | — | — | partial (8/17 suites complete) | 50\* | 41 | 38\* | 40 | - | 35 | 17 | 6\* | 37\* | 56 | 19 | 28 | 20\* | 6\* | - | 79\* | 33 | 23 | 13127 | 293 |
-| — | MiMo V2.6 Pro | FP8 | Unknown | on | full | — | — | partial (8/17 suites complete) | 55\* | 71 | 50\* | 75 | - | 53 | 28 | 6\* | 79\* | 78 | 50 | 33 | 53\* | 19\* | - | 89\* | 89 | 21 | 14140 | 405 |
-| — | MiniCPM-V 4.7 35B-A3B | BF16 | vLLM | on | full | — | — | partial (8/17 suites complete) | 15\* | 29 | 31\* | 0 | - | 29 | 0 | 0\* | 26\* | 17 | 25 | 6 | 20\* | 12\* | - | 58\* | 17 | 1 | 1934 | 148 |
-| — | MiniCPM-V 4.7 35B-A3B | INT4 W4A16 experts, BF16 dense | vLLM | on | full | — | — | partial (8/17 suites complete) | 10\* | 18 | 31\* | 5 | - | 29 | 0 | 0\* | 37\* | 6 | 25 | 17 | 13\* | 6\* | - | 37\* | 11 | 2 | 2476 | 16 |
-| — | MiniMax M3.1 Flash | NVFP4 experts, MXFP8 (QAT) | vLLM | high | full | — | — | partial (8/17 suites complete) | 15\* | 29 | 25\* | 15 | - | 47 | 0 | 6\* | 37\* | 56 | 19 | 22 | 20\* | 6\* | - | 47\* | 22 | 0 | 9727 | 812 |
-| — | Mistral 5 Nano | MXFP4 experts, MXFP8 (as released) | vLLM (Mistral fork) | high | full | — | — | partial (8/17 suites complete) | 35\* | 53 | 31\* | 35 | - | 35 | 17 | 12\* | 74\* | 83 | 38 | 17 | 60\* | 0\* | - | 74\* | 72 | 3 | 7570 | 603 |
-| — | Mistral Large 4 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 35\* | 35 | 56\* | 40 | - | 65 | 22 | 0\* | 53\* | 61 | 25 | 28 | 47\* | 25\* | - | 74\* | 33 | 28 | 15629 | 233 |
-| — | Muse Glimmer 1.5 30B | NVFP4 (as released) | vLLM | xhigh | full | — | — | partial (8/17 suites complete) | 30\* | 41 | 38\* | 25 | - | 24 | 6 | 6\* | 74\* | 61 | 38 | 22 | 40\* | 12\* | - | 63\* | 22 | 2 | 7987 | 64 |
-| — | Muse Glimmer 30B | NVFP4 + FP8 mixed (NVIDIA ModelOpt) | vLLM | high | full | — | — | partial (8/17 suites complete) | 60\* | 35 | 38\* | 30 | - | 41 | 6 | 12\* | 58\* | 61 | 38 | 11 | 27\* | 6\* | - | 47\* | 17 | 0 | 4060 | 78 |
-| — | Muse Wonder | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 70\* | 76 | 81\* | 90 | - | 71 | 50 | 56\* | 74\* | 94 | 69 | 61 | 67\* | 31\* | - | 89\* | 89 | 0 | 4433 | 42 |
-| — | Muse Wonder | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 85\* | 82 | 81\* | 95 | - | 76 | 39 | 31\* | 95\* | 94 | 62 | 72 | 73\* | 25\* | - | 89\* | 83 | 0 | 2009 | 18 |
-| — | Muse Wonder | Unknown | Unknown | max | full | — | — | partial (8/17 suites complete) | 80\* | 82 | 81\* | 100 | - | 76 | 50 | 25\* | 89\* | 94 | 75 | 67 | 87\* | 31\* | - | 89\* | 100 | 1 | 8308 | 81 |
-| — | Muse Wonder | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 75\* | 94 | 75\* | 100 | - | 82 | 67 | 44\* | 89\* | 94 | 88 | 83 | 67\* | 44\* | - | 89\* | 94 | 0 | 3159 | 30 |
-| — | Nemotron 3 Super | Unknown | Unknown | on | full | — | — | partial (8/17 suites complete) | 15\* | 35 | 25\* | 10 | - | 41 | 0 | 6\* | 37\* | 33 | 31 | 11 | 40\* | 0\* | - | 68\* | 22 | 0 | 2696 | 25 |
-| — | Nemotron 3 Ultra | Unknown | Unknown | on | full | — | — | partial (8/17 suites complete) | 30\* | 35 | 50\* | 40 | - | 47 | 17 | 12\* | 42\* | 56 | 44 | 17 | 33\* | 12\* | - | 79\* | 56 | 0 | 1851 | 55 |
-| — | Nemotron 3.5 Bolt | IQ2_XXS + NVFP4 + Q8_0 mixed (NVIDIA ModelOpt) | TensorFold (Zig) | on | full | — | — | partial (8/17 suites complete) | 10\* | 18 | 25\* | 0 | - | 41 | 0 | 0\* | 21\* | 0 | 31 | 17 | 13\* | 0\* | - | 58\* | 17 | 17 | 15222 | 1274 |
-| — | Nemotron 3.5 Lightning | NVFP4 | Unknown | on | full | — | — | partial (8/17 suites complete) | 10\* | 29 | 12\* | 0 | - | 18 | 6 | 0\* | 21\* | 6 | 25 | 11 | 7\* | 0\* | - | 37\* | 17 | 0 | 6639 | 211 |
-| — | Nemotron 3.5 Super VL | NVFP4 mixed precision (NVIDIA ModelOpt) | TensorFold (Zig) | on | full | — | — | partial (8/17 suites complete) | 20\* | 47 | 38\* | 30 | - | 65 | 6 | 12\* | 42\* | 50 | 38 | 22 | 47\* | 12\* | - | 63\* | 11 | 5 | 10631 | 923 |
-| — | Ornith 1.5 122B | NVFP4 experts, FP8 attention (NVIDIA ModelOpt) | vLLM | on | full | — | — | partial (8/17 suites complete) | 15\* | 24 | 31\* | 15 | - | 24 | 6 | 0\* | 32\* | 39 | 12 | 22 | 27\* | 6\* | - | 47\* | 11 | 21 | 13356 | 1333 |
-| — | Qwen3.6 35B-A3B | NVFP4 | vLLM | on | full | — | — | partial (8/17 suites complete) | 15\* | 35 | 25\* | 10 | - | 18 | 11 | 0\* | 32\* | 22 | 19 | 17 | 13\* | 6\* | - | 53\* | 22 | 2 | 6235 | 39 |
-| — | Qwen3.8 27B | AWQ-INT4 | vLLM | low | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 20\* | 35 | 31\* | 20 | - | 24 | 0 | 0\* | 50\* | 28 | 12 | 17 | 33\* | 6\* | - | 53\* | 17 | 1 | 3378 | 23 |
-| — | Qwen3.8 27B | AWQ-INT4 | vLLM | medium | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 10\* | 35 | 31\* | 15 | - | 26 | 0 | 9\* | 45\* | 22 | 28 | 19 | 27\* | 6\* | - | 47\* | 28 | 2 | 4738 | 34 |
-| — | Qwen3.8 27B | AWQ-INT4 | vLLM | xhigh | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 5\* | 29 | 38\* | 20 | - | 24 | 0 | 0\* | 47\* | 6 | 12 | 33 | 13\* | 6\* | - | 53\* | 28 | 26 | 18736 | 149 |
-| — | Qwen3.8 27B | MLX 4-bit | MTPLX | low | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 20\* | 29 | 38\* | 15 | - | 29 | 0 | 6\* | 53\* | 33 | 25 | 17 | 27\* | 12\* | - | 53\* | 33 | 0 | 3466 | 76 |
-| — | Qwen3.8 27B | MLX 8-bit | MTPLX | low | full | — | — | partial (8/17 suites complete) | 35\* | 41 | 25\* | 30 | - | 24 | 0 | 6\* | 47\* | 22 | 25 | 22 | 40\* | 6\* | - | 53\* | 44 | 0 | 3121 | 86 |
-| — | Qwen3.8 27B | Splash 4-bit | Splash | low | full | — | — | partial (8/17 suites complete) | 10\* | 41 | 31\* | 25 | - | 24 | 0 | 0\* | 37\* | 22 | 25 | 11 | 27\* | 6\* | - | 42\* | 22 | 0 | 3500 | 82 |
-| — | Qwen3.8 Flash-Next | Unknown | Unknown | on | full | — | — | partial (8/17 suites complete) | 0\* | 24 | 38\* | 20 | - | 35 | 6 | 0\* | 37\* | 39 | 19 | 17 | 33\* | 12\* | - | 68\* | 44 | 35 | 20930 | 384 |
-| — | Qwen3.8 Flash-Next | INT4-AutoRound, 5 of 10 experts | TensorFold (Zig) | medium | full | — | — | partial (8/17 suites complete) | 10\* | 35 | 38\* | 25 | - | 41 | 6 | 6\* | 37\* | 39 | 25 | 22 | 27\* | 6\* | - | 63\* | 50 | 25 | 13771 | 639 |
-| — | Qwen3.8 Flash-Next | INT4-AutoRound, 5 of 10 experts | TensorFold (Zig) | medium | full | — | — | partial (8/17 suites complete) | 10\* | 53 | 31\* | 30 | - | 18 | 6 | 6\* | 42\* | 39 | 25 | 17 | 33\* | 12\* | - | 53\* | 39 | 27 | 13503 | 393 |
-| — | Qwen3.8 Flash-Next | MLX 4-bit | TensorFold | medium | full | — | — | partial (8/17 suites complete) | 15\* | 35 | 38\* | 25 | - | 24 | 22 | 6\* | 47\* | 67 | 19 | 28 | 47\* | 6\* | - | 74\* | 39 | 15 | 11713 | 509 |
-| — | Qwen3.8 Flash-Next | MLX 4-bit | MTPLX | medium | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 25\* | 41 | 38\* | 50 | - | 35 | 17 | 12\* | 39\* | 61 | 38 | 28 | 33\* | 6\* | - | 74\* | 50 | 12 | 9962 | 142 |
-| — | Qwen3.8 Flash-Next | NVFP4 | vLLM | medium | full | — | — | partial (8/17 suites complete) | 50\* | 41 | 56\* | 40 | - | 35 | 6 | 12\* | 58\* | 67 | 31 | 17 | 33\* | 6\* | - | 74\* | 61 | 2 | 5160 | 145 |
-| — | Qwen4 35B-A3B | FP8, MXFP4 experts | vLLM | high | full | — | — | partial (8/17 suites complete) | 15\* | 35 | 56\* | 25 | - | 35 | 17 | 19\* | 42\* | 33 | 31 | 17 | 20\* | 6\* | - | 47\* | 39 | 14 | 14843 | 77 |
-| — | Claude Haiku 5.5 | Unknown | Unknown | max | lite | — | — | partial (2/17 suites complete) | 0\* | 0\* | 50 | 100\* | - | 67\* | 0\* | 0\* | 0\* | 0 | 0\* | 0\* | 67\* | 33\* | - | 100\* | 0\* | 64 | 27091 | 111 |
-| — | Claude Sonnet 5.5 | Unknown | Unknown | low | lite | — | — | partial (2/17 suites complete) | 67\* | 100\* | 100 | 100\* | - | 100\* | 0\* | 100\* | 100\* | 100 | 67\* | 100\* | 67\* | 33\* | - | 50\* | 67\* | 0 | 1017 | 7 |
-| — | Claude Sonnet 5.5 | Unknown | Unknown | max | lite | — | — | partial (2/17 suites complete) | 0\* | 100\* | 50 | 100\* | - | 100\* | 0\* | 0\* | 67\* | 25 | 33\* | 50\* | 67\* | 0\* | - | 100\* | 33\* | 51 | 22939 | 160 |
-| — | Claude Sonnet 5.5 | Unknown | Unknown | medium | lite | — | — | partial (2/17 suites complete) | 67\* | 100\* | 100 | 100\* | - | 100\* | 0\* | 100\* | 100\* | 100 | 100\* | 100\* | 67\* | 0\* | - | 50\* | 67\* | 0 | 1078 | 8 |
-| — | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | max | lite | — | — | partial (2/17 suites complete) | 33\* | 100\* | 75 | 100\* | - | 33\* | 0\* | 0\* | 100\* | 25 | 33\* | 0\* | 67\* | 33\* | - | 100\* | 67\* | 33 | 19665 | 1538 |
-| — | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | max | lite | — | — | partial (2/17 suites complete) | 67\* | 100\* | 25 | 100\* | - | 67\* | 0\* | 0\* | 100\* | 75 | 67\* | 0\* | 67\* | 33\* | - | 50\* | 67\* | 23 | 16594 | 686 |
-| — | Gemma 4 26B-A4B | NVFP4 | vLLM | off | lite | — | — | partial (2/17 suites complete) | 100\* | 0\* | 25 | 0\* | - | 33\* | 0\* | 0\* | 33\* | 50 | 0\* | 0\* | 33\* | 0\* | - | 0\* | 0\* | 0 | 1050 | 8 |
-| — | Gemma 4 31B | QAT W4A16 | vLLM | off | lite | — | — | partial (2/17 suites complete) | 100\* | 0\* | 50 | 0\* | - | 0\* | 0\* | 0\* | 67\* | 25 | 0\* | 0\* | 33\* | 0\* | - | 100\* | 0\* | 0 | 551 | 9 |
-| — | GLM-5.3 | EXL3 2.75bpw experts, 4-bit dense | TensorFold | high | lite | — | — | partial (2/17 suites complete) | 100\* | 0\* | 50 | 50\* | - | 33\* | 0\* | 50\* | 67\* | 50 | 33\* | 50\* | 67\* | 0\* | - | 100\* | 33\* | 8 | 7326 | 282 |
-| — | GLM-5.3 | EXL3 2.75bpw experts, 4-bit dense | TensorFold | low | lite | — | — | partial (2/17 suites complete) | 67\* | 0\* | 50 | 50\* | - | 33\* | 0\* | 0\* | 67\* | 25 | 0\* | 0\* | 67\* | 0\* | - | 50\* | 67\* | 0 | 1409 | 54 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | low | lite | — | — | partial (2/17 suites complete) | 67\* | 0\* | 25 | 50\* | - | 33\* | 0\* | 0\* | 0\* | 50 | 0\* | 0\* | 67\* | 0\* | - | 0\* | 33\* | 3 | 1561 | 50 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | max | lite | — | — | partial (2/17 suites complete) | 67\* | 0\* | 75 | 100\* | - | 33\* | 0\* | 0\* | 33\* | 25 | 33\* | 0\* | 0\* | 0\* | - | 50\* | 0\* | 31 | 16974 | 731 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | off | lite | — | — | partial (2/17 suites complete) | 67\* | 0\* | 75 | 0\* | - | 33\* | 0\* | 0\* | 33\* | 25 | 0\* | 0\* | 67\* | 0\* | - | 0\* | 0\* | 0 | 2928 | 126 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | low | lite | — | — | partial (2/17 suites complete) | 33\* | 0\* | 50 | 0\* | - | 33\* | 0\* | 0\* | 33\* | 25 | 0\* | 0\* | 67\* | 0\* | - | 100\* | 0\* | 0 | 675 | 39 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | max | lite | — | — | partial (2/17 suites complete) | 67\* | 0\* | 75 | 100\* | - | 33\* | 0\* | 0\* | 67\* | 50 | 33\* | 0\* | 0\* | 0\* | - | 50\* | 0\* | 28 | 16481 | 988 |
-| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | off | lite | — | — | partial (2/17 suites complete) | 67\* | 0\* | 50 | 50\* | - | 33\* | 0\* | 0\* | 67\* | 50 | 67\* | 0\* | 67\* | 0\* | - | 0\* | 33\* | 0 | 2200 | 122 |
-| — | MiMo V2.6 Flash | FP8 + MXFP4 experts | SGLang | off | lite | — | — | partial (2/17 suites complete) | 67\* | 0\* | 50 | 50\* | - | 33\* | 0\* | 0\* | 33\* | 0 | 0\* | 0\* | 33\* | 0\* | - | 50\* | 0\* | 0 | 3418 | 332 |
-| — | Mistral 5 Nano | MXFP4 experts, MXFP8 (as released) | vLLM (Mistral fork) | high | lite | — | — | partial (2/17 suites complete) | 100\* | 0\* | 50 | 50\* | - | 67\* | 0\* | 0\* | 100\* | 100 | 0\* | 0\* | 33\* | 0\* | - | 0\* | 67\* | 3 | 8429 | 516 |
-| — | Qwen3.6 35B-A3B | NVFP4 | vLLM | off | lite | — | — | partial (2/17 suites complete) | 33\* | 0\* | 25 | 0\* | - | 0\* | 0\* | 0\* | 0\* | 0 | 0\* | 0\* | 67\* | 0\* | - | 0\* | 0\* | 0 | 1985 | 12 |
+| 1 | Claude Fable 5.2 | Unknown | Unknown | high | full | 94 (91 to 96) | 95 (9/25 fixed) | complete | 94 | 92 | 75 | 100 | 94 | 100 | 100 | 88 | 89 | 100 | 100 | 100 | 93 | 83 | 82 | 100 | 100 | 0 | 6293 | 60 |
+| 2 | Claude Fable 5.2 | Unknown | Unknown | low | full | 92 (89 to 95) | 95 (11/28 fixed) | complete | 91 | 83 | 100 | 100 | 98 | 83 | 94 | 82 | 89 | 100 | 92 | 93 | 93 | 83 | 84 | 100 | 93 | 0 | 2379 | 22 |
+| 3 | Claude Opus 5.5 | Unknown | Unknown | low | full | 91 (87 to 94) | 95 (13/30 fixed) | complete | 91 | 75 | 92 | 100 | 98 | 100 | 94 | 88 | 100 | 100 | 75 | 93 | 86 | 72 | 84 | 100 | 93 | 0 | 1716 | 16 |
+| 4 | Claude Opus 5.5 | Unknown | Unknown | high | full | 90 (86 to 93) | 93 (11/32 fixed) | complete | 94 | 75 | 75 | 100 | 94 | 100 | 88 | 82 | 100 | 100 | 75 | 93 | 93 | 89 | 84 | 100 | 87 | 0 | 3648 | 33 |
+| 5 | Claude Opus 5.5 | Unknown | Unknown | medium | full | 90 (86 to 93) | 93 (14/37 fixed) | complete | 91 | 92 | 83 | 100 | 94 | 92 | 94 | 88 | 100 | 100 | 75 | 93 | 86 | 72 | 73 | 100 | 93 | 0 | 2675 | 24 |
+| 6 | Claude Sonnet 5.5 | Unknown | Unknown | high | full | 81 (76 to 85) | 89 (31/68 fixed) | complete | 72 | 83 | 100 | 100 | 94 | 92 | 76 | 65 | 61 | 100 | 83 | 80 | 71 | 44 | 69 | 88 | 93 | 0 | 2913 | 21 |
+| 7 | Claude Fable 5.1 | Unknown | Unknown | high | full | 77 (72 to 82) | 88 (35/72 fixed) | complete | 81 | 50 | 75 | 62 | 89 | 92 | 76 | 82 | 89 | 100 | 67 | 73 | 79 | 44 | 76 | 88 | 87 | 0 | 3517 | 41 |
+| 8 | Claude Sonnet 5.5 | Unknown | Unknown | low | full | 77 (72 to 81) | 88 (35/74 fixed) | complete | 66 | 83 | 83 | 100 | 94 | 83 | 59 | 47 | 83 | 100 | 67 | 60 | 79 | 33 | 84 | 88 | 93 | 0 | 1415 | 10 |
+| 9 | Claude Sonnet 5.5 | Unknown | Unknown | medium | full | 75 (70 to 79) | 87 (38/82 fixed) | complete | 66 | 83 | 83 | 94 | 91 | 83 | 53 | 41 | 72 | 100 | 75 | 73 | 79 | 22 | 78 | 88 | 93 | 0 | 1696 | 12 |
+| 10 | Claude Opus 4.8 | Unknown | Unknown | high | full | 72 (67 to 76) | 83 (36/94 fixed) | complete | 53 | 75 | 83 | 100 | 96 | 75 | 71 | 88 | 61 | 100 | 75 | 73 | 71 | 28 | 60 | 94 | 20 | 1 | 4462 | 54 |
+| 11 | Claude Opus 4.8 | Unknown | Unknown | medium | full | 70 (65 to 75) | 84 (45/100 fixed) | complete | 66 | 92 | 92 | 100 | 89 | 83 | 71 | 65 | 50 | 82 | 75 | 73 | 64 | 22 | 58 | 88 | 27 | 0 | 3366 | 41 |
+| 12 | Claude Opus 4.8 | Unknown | Unknown | low | full | 66 (61 to 70) | 82 (50/112 fixed) | complete | 59 | 92 | 100 | 100 | 94 | 83 | 59 | 47 | 56 | 91 | 67 | 47 | 50 | 22 | 58 | 75 | 20 | 0 | 2061 | 25 |
+| 13 | Claude Opus 4.8 | Unknown | Unknown | off | full | 63 (59 to 68) | 78 (48/120 fixed) | complete | 56 | 83 | 100 | 94 | 89 | 83 | 59 | 35 | 56 | 91 | 42 | 53 | 50 | 28 | 56 | 81 | 20 | 0 | 1843 | 22 |
+| 14 | Claude Sonnet 5 | Unknown | Unknown | high | full | 60 (55 to 65) | 73 (40/126 fixed) | complete | 50 | 83 | 42 | 69 | 89 | 50 | 47 | 76 | 61 | 100 | 50 | 60 | 50 | 22 | 60 | 81 | 27 | 1 | 6271 | 64 |
+| 15 | Claude Haiku 5.5 | Unknown | Unknown | medium | full | 59 (53 to 64) | 71 (41/129 fixed) | complete | 53 | 83 | 92 | 69 | 89 | 58 | 47 | 35 | 72 | 82 | 58 | 40 | 57 | 17 | 64 | 56 | 27 | 1 | 4984 | 21 |
+| 16 | Claude Haiku 5.5 | Unknown | Unknown | high | full | 56 (51 to 62) | 72 (58/146 fixed) | complete | 56 | 83 | 83 | 69 | 77 | 67 | 41 | 47 | 61 | 91 | 50 | 40 | 50 | 22 | 40 | 56 | 27 | 4 | 8816 | 37 |
+| 17 | Claude Sonnet 5 | Unknown | Unknown | medium | full | 55 (50 to 60) | 72 (52/141 fixed) | complete | 47 | 75 | 33 | 69 | 87 | 67 | 47 | 59 | 56 | 91 | 42 | 40 | 64 | 28 | 56 | 56 | 20 | 1 | 3253 | 33 |
+| 18 | Claude Haiku 5.5 | Unknown | Unknown | low | full | 55 (49 to 60) | 69 (45/140 fixed) | complete | 53 | 67 | 67 | 75 | 89 | 67 | 35 | 29 | 61 | 91 | 42 | 40 | 50 | 11 | 62 | 69 | 20 | 0 | 3521 | 15 |
+| 19 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | full | 52 (46 to 57) | 75 (69/148 fixed) | complete | 69 | 67 | 33 | 56 | 85 | 58 | 29 | 12 | 44 | 100 | 42 | 27 | 43 | 11 | 58 | 62 | 80 | 0 | 9404 | 652 |
+| 20 | Claude Sonnet 5 | Unknown | Unknown | off | full | 50 (45 to 56) | 68 (57/158 fixed) | complete | 56 | 67 | 25 | 62 | 72 | 67 | 47 | 41 | 44 | 91 | 50 | 33 | 57 | 17 | 51 | 62 | 13 | 0 | 1883 | 18 |
+| 21 | Claude Sonnet 5 | Unknown | Unknown | low | full | 50 (44 to 55) | 65 (48/157 fixed) | complete | 47 | 67 | 42 | 56 | 85 | 50 | 47 | 29 | 50 | 82 | 50 | 40 | 64 | 11 | 53 | 56 | 13 | 0 | 1737 | 17 |
+| 22 | Claude Haiku 4.5 | Unknown | Unknown | on | full | 26 (22 to 31) | 39 (47/231 fixed) | complete | 34 | 17 | 17 | 25 | 60 | 17 | 35 | 0 | 28 | 73 | 25 | 7 | 36 | 6 | 33 | 19 | 13 | 0 | 7223 | 58 |
+| 23 | Claude Haiku 4.5 | Unknown | Unknown | off | full | 18 (14 to 22) | 34 (61/267 fixed) | complete | 22 | 17 | 33 | 19 | 38 | 17 | 24 | 0 | 6 | 55 | 8 | 7 | 14 | 6 | 11 | 25 | 7 | 0 | 1491 | 12 |
+| 24 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | full | 6 (3 to 8) | 9 (20/307 fixed) | complete | 3 | 8 | 0 | 0 | 13 | 8 | 0 | 0 | 0 | 0 | 8 | 7 | 14 | 0 | 11 | 25 | 0 | 30 | 21481 | 153 |
+| — | DeepSeek V4 Flash Vision (exp) | FP8 + FP4 experts | vLLM | high | full | — | — | partial (8/17 suites complete) | 17\* | 25 | 27\* | 38 | - | 8 | 6 | 0\* | 58\* | 45 | 0 | 20 | 25\* | 19\* | - | 50\* | 13 | 22 | 18183 | 1057 |
+| — | DeepSeek V4 Pro | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 39\* | 50 | 45\* | 81 | - | 33 | 35 | 0\* | 58\* | 73 | 42 | 13 | 58\* | 25\* | - | 80\* | 60 | 8 | 13290 | 189 |
+| — | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | full | — | — | partial (8/17 suites complete) | 56\* | 67 | 73\* | 81 | - | 42 | 35 | 20\* | 50\* | 91 | 33 | 33 | 50\* | 19\* | - | 70\* | 73 | 4 | 10691 | 735 |
+| — | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 50\* | 92 | 73\* | 81 | - | 58 | 18 | 33\* | 42\* | 82 | 42 | 47 | 42\* | 12\* | - | 80\* | 73 | 3 | 9212 | 106 |
+| — | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | low | full | — | — | partial (8/17 suites complete) | 56\* | 75 | 45\* | 69 | - | 42 | 24 | 20\* | 50\* | 73 | 58 | 27 | 33\* | 12\* | - | 90\* | 53 | 2 | 6382 | 123 |
+| — | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | off | full | — | — | partial (8/17 suites complete) | 50\* | 50 | 36\* | 38 | - | 67 | 29 | 7\* | 33\* | 73 | 17 | 20 | 33\* | 19\* | - | 60\* | 27 | 0 | 857 | 13 |
+| — | DeepSeek V4.1 Flash | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 50\* | 75 | 82\* | 81 | - | 58 | 29 | 13\* | 58\* | 91 | 42 | 60 | 42\* | 6\* | - | 70\* | 80 | 0 | 11368 | 218 |
+| — | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | high | full | — | — | partial (8/17 suites complete) | 56\* | 67 | 64\* | 81 | - | 50 | 41 | 13\* | 58\* | 73 | 58 | 20 | 58\* | 19\* | - | 70\* | 73 | 7 | 9096 | 390 |
+| — | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | high | full | — | — | partial (8/17 suites complete) | 50\* | 83 | 73\* | 75 | - | 58 | 29 | 0\* | 50\* | 91 | 50 | 33 | 42\* | 19\* | - | 70\* | 60 | 9 | 11480 | 463 |
+| — | Gemini 3.8 Flash | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 83\* | 83 | 82\* | 81 | - | 75 | 53 | 80\* | 92\* | 100 | 67 | 60 | 67\* | 19\* | - | 90\* | 80 | 0 | 8757 | 76 |
+| — | Gemini 4 Argon | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 94\* | 92 | 82\* | 94 | - | 83 | 76 | 93\* | 100\* | 100 | 67 | 87 | 83\* | 75\* | - | 100\* | 93 | 2 | 6326 | 73 |
+| — | Gemini 4 Argon | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 94\* | 83 | 100\* | 94 | - | 83 | 76 | 100\* | 100\* | 100 | 83 | 73 | 83\* | 62\* | - | 100\* | 100 | 0 | 685 | 13 |
+| — | Gemini 4 Argon | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 83\* | 92 | 91\* | 94 | - | 83 | 82 | 93\* | 100\* | 91 | 100 | 93 | 83\* | 56\* | - | 90\* | 100 | 0 | 806 | 13 |
+| — | Gemma 4 26B-A4B | NVFP4 | vLLM | on | full | — | — | partial (8/17 suites complete) | 44\* | 8 | 0\* | 12 | - | 33 | 0 | 0\* | 50\* | 64 | 17 | 0 | 17\* | 12\* | - | 40\* | 13 | 0 | 6606 | 52 |
+| — | Gemma 4 31B | QAT W4A16 | vLLM | on | full | — | — | partial (8/17 suites complete) | 28\* | 25 | 36\* | 6 | - | 33 | 0 | 0\* | 67\* | 64 | 25 | 7 | 8\* | 6\* | - | 30\* | 13 | 0 | 3162 | 48 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | high | full | — | — | partial (8/17 suites complete) | 39\* | 25 | 36\* | 44 | - | 58 | 0 | 0\* | 42\* | 73 | 42 | 27 | 17\* | 6\* | - | 60\* | 13 | 3 | 5063 | 221 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | high | full | — | — | partial (8/17 suites complete) | 39\* | 42 | 36\* | 38 | - | 50 | 18 | 7\* | 33\* | 55 | 50 | 27 | 25\* | 25\* | - | 80\* | 20 | 2 | 4295 | 267 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | low | full | — | — | partial (8/17 suites complete) | 17\* | 17 | 27\* | 19 | - | 50 | 0 | 13\* | 42\* | 45 | 8 | 33 | 25\* | 6\* | - | 50\* | 7 | 0 | 873 | 51 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | off | full | — | — | partial (8/17 suites complete) | 28\* | 33 | 36\* | 31 | - | 42 | 6 | 7\* | 25\* | 45 | 8 | 20 | 8\* | 0\* | - | 60\* | 7 | 0 | 2917 | 178 |
+| — | GLM-5.3 Flash | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 61\* | 58 | 45\* | 44 | - | 42 | 12 | 0\* | 33\* | 64 | 17 | 20 | 33\* | 19\* | - | 70\* | 20 | 2 | 4327 | 89 |
+| — | GLM-5.3 | FP8 | Unknown | low | full | — | — | partial (8/17 suites complete) | 50\* | 33 | 55\* | 25 | - | 50 | 12 | 0\* | 8\* | 55 | 17 | 27 | 50\* | 6\* | - | 60\* | 47 | 0 | 901 | 19 |
+| — | GPT-5.6 Sol | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 61\* | 67 | 82\* | 94 | - | 83 | 35 | 87\* | 83\* | 91 | 75 | 87 | 75\* | 50\* | - | 100\* | 73 | 0 | 1710 | 18 |
+| — | GPT-6 Astra | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 83\* | 100 | 91\* | 100 | - | 83 | 53 | 87\* | 100\* | 91 | 75 | 93 | 92\* | 25\* | - | 100\* | 27 | 0 | 2173 | 28 |
+| — | GPT-6 Astra | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 89\* | 83 | 100\* | 100 | - | 92 | 59 | 87\* | 100\* | 91 | 75 | 100 | 100\* | 31\* | - | 100\* | 40 | 0 | 1012 | 13 |
+| — | GPT-6 Luna | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 61\* | 58 | 64\* | 88 | - | 83 | 41 | 33\* | 75\* | 82 | 67 | 53 | 58\* | 25\* | - | 80\* | 33 | 0 | 1817 | 23 |
+| — | GPT-6.1 Sol | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 83\* | 83 | 91\* | 100 | - | 83 | 47 | 80\* | 100\* | 91 | 58 | 93 | 100\* | 38\* | - | 100\* | 27 | 0 | 1743 | 34 |
+| — | Grok 4.6 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 78\* | 67 | 91\* | 100 | - | 67 | 82 | 100\* | 83\* | 100 | 92 | 73 | 83\* | 50\* | - | 90\* | 87 | 0 | 7351 | 118 |
+| — | Grok 4.7 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 67\* | 83 | 73\* | 100 | - | 83 | 47 | 73\* | 100\* | 100 | 83 | 60 | 75\* | 56\* | - | 90\* | 73 | 0 | 16081 | 226 |
+| — | Inkling Small | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 33\* | 33 | 36\* | 25 | - | 33 | 0 | 13\* | 42\* | 91 | 17 | 33 | 25\* | 25\* | - | 70\* | 47 | 0 | 6514 | 64 |
+| — | Laguna S 2.1 | FP4 | Unknown | on | full | — | — | partial (8/17 suites complete) | 17\* | 8 | 9\* | 6 | - | 33 | 6 | 0\* | 8\* | 36 | 0 | 7 | 8\* | 0\* | - | 40\* | 0 | 4 | 4258 | 82 |
+| — | Ling 3.0 Flash | BF16 | Unknown | on | full | — | — | partial (8/17 suites complete) | 28\* | 8 | 0\* | 0 | - | 8 | 0 | 0\* | 8\* | 18 | 8 | 7 | 8\* | 6\* | - | 20\* | 13 | 2 | 6036 | 113 |
+| — | MiMo V2.6 Flash | FP8 + MXFP4 experts | SGLang | on | full | — | — | partial (8/17 suites complete) | 50\* | 8 | 0\* | 25 | - | 17 | 18 | 0\* | 17\* | 55 | 17 | 27 | 17\* | 6\* | - | 70\* | 27 | 33 | 17510 | 2146 |
+| — | MiMo V2.6 Flash | FP8 | Unknown | on | full | — | — | partial (8/17 suites complete) | 50\* | 17 | 9\* | 25 | - | 8 | 18 | 0\* | 0\* | 36 | 8 | 13 | 0\* | 6\* | - | 60\* | 20 | 29 | 16149 | 359 |
+| — | MiMo V2.6 Pro | FP8 | Unknown | on | full | — | — | partial (8/17 suites complete) | 50\* | 58 | 27\* | 69 | - | 33 | 24 | 0\* | 67\* | 73 | 33 | 20 | 42\* | 19\* | - | 80\* | 87 | 27 | 17315 | 495 |
+| — | MiniCPM-V 4.7 35B-A3B | BF16 | vLLM | on | full | — | — | partial (8/17 suites complete) | 11\* | 0 | 0\* | 0 | - | 8 | 0 | 0\* | 8\* | 9 | 8 | 0 | 8\* | 12\* | - | 20\* | 7 | 0 | 2145 | 164 |
+| — | MiniCPM-V 4.7 35B-A3B | INT4 W4A16 experts, BF16 dense | vLLM | on | full | — | — | partial (8/17 suites complete) | 11\* | 0 | 0\* | 0 | - | 8 | 0 | 0\* | 17\* | 0 | 8 | 7 | 0\* | 6\* | - | 0\* | 7 | 3 | 2840 | 19 |
+| — | MiniMax M3.1 Flash | NVFP4 experts, MXFP8 (QAT) | vLLM | high | full | — | — | partial (8/17 suites complete) | 11\* | 8 | 0\* | 0 | - | 33 | 0 | 0\* | 33\* | 36 | 8 | 7 | 8\* | 6\* | - | 10\* | 7 | 0 | 11619 | 969 |
+| — | Mistral 5 Nano | MXFP4 experts, MXFP8 (as released) | vLLM (Mistral fork) | high | full | — | — | partial (8/17 suites complete) | 28\* | 33 | 9\* | 25 | - | 8 | 12 | 7\* | 67\* | 73 | 25 | 7 | 50\* | 0\* | - | 50\* | 67 | 3 | 9008 | 716 |
+| — | Mistral Large 4 | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 33\* | 8 | 36\* | 31 | - | 58 | 24 | 0\* | 33\* | 64 | 8 | 13 | 33\* | 25\* | - | 60\* | 27 | 35 | 18304 | 271 |
+| — | Muse Glimmer 1.5 30B | NVFP4 (as released) | vLLM | xhigh | full | — | — | partial (8/17 suites complete) | 22\* | 17 | 9\* | 12 | - | 8 | 0 | 0\* | 67\* | 55 | 25 | 13 | 25\* | 12\* | - | 30\* | 13 | 2 | 9338 | 75 |
+| — | Muse Glimmer 30B | NVFP4 + FP8 mixed (NVIDIA ModelOpt) | vLLM | high | full | — | — | partial (8/17 suites complete) | 56\* | 8 | 18\* | 19 | - | 17 | 0 | 7\* | 42\* | 36 | 17 | 0 | 8\* | 6\* | - | 30\* | 0 | 0 | 4574 | 88 |
+| — | Muse Wonder | Unknown | Unknown | high | full | — | — | partial (8/17 suites complete) | 72\* | 67 | 73\* | 88 | - | 58 | 47 | 53\* | 67\* | 91 | 58 | 53 | 58\* | 31\* | - | 80\* | 87 | 0 | 5072 | 48 |
+| — | Muse Wonder | Unknown | Unknown | low | full | — | — | partial (8/17 suites complete) | 89\* | 75 | 73\* | 94 | - | 67 | 35 | 27\* | 92\* | 91 | 50 | 67 | 67\* | 25\* | - | 80\* | 80 | 0 | 2268 | 20 |
+| — | Muse Wonder | Unknown | Unknown | max | full | — | — | partial (8/17 suites complete) | 78\* | 75 | 73\* | 100 | - | 67 | 47 | 20\* | 83\* | 91 | 67 | 60 | 83\* | 31\* | - | 80\* | 100 | 2 | 9728 | 95 |
+| — | Muse Wonder | Unknown | Unknown | medium | full | — | — | partial (8/17 suites complete) | 72\* | 92 | 64\* | 100 | - | 75 | 65 | 40\* | 92\* | 91 | 83 | 80 | 58\* | 44\* | - | 80\* | 93 | 0 | 3604 | 34 |
+| — | Nemotron 3 Super | Unknown | Unknown | on | full | — | — | partial (8/17 suites complete) | 6\* | 17 | 0\* | 6 | - | 17 | 0 | 0\* | 17\* | 18 | 17 | 0 | 33\* | 0\* | - | 40\* | 7 | 0 | 3038 | 28 |
+| — | Nemotron 3 Ultra | Unknown | Unknown | on | full | — | — | partial (8/17 suites complete) | 22\* | 25 | 27\* | 25 | - | 25 | 12 | 7\* | 17\* | 45 | 25 | 7 | 17\* | 12\* | - | 60\* | 47 | 0 | 2097 | 61 |
+| — | Nemotron 3.5 Bolt | IQ2_XXS + NVFP4 + Q8_0 mixed (NVIDIA ModelOpt) | TensorFold (Zig) | on | full | — | — | partial (8/17 suites complete) | 11\* | 0 | 0\* | 0 | - | 25 | 0 | 0\* | 8\* | 0 | 8 | 7 | 0\* | 0\* | - | 40\* | 7 | 20 | 17151 | 1414 |
+| — | Nemotron 3.5 Lightning | NVFP4 | Unknown | on | full | — | — | partial (8/17 suites complete) | 6\* | 0 | 0\* | 0 | - | 8 | 6 | 0\* | 8\* | 0 | 8 | 7 | 0\* | 0\* | - | 0\* | 7 | 0 | 7403 | 233 |
+| — | Nemotron 3.5 Super VL | NVFP4 mixed precision (NVIDIA ModelOpt) | TensorFold (Zig) | on | full | — | — | partial (8/17 suites complete) | 11\* | 25 | 9\* | 19 | - | 50 | 0 | 7\* | 25\* | 36 | 17 | 7 | 33\* | 12\* | - | 40\* | 0 | 6 | 12589 | 1092 |
+| — | Ornith 1.5 122B | NVFP4 experts, FP8 attention (NVIDIA ModelOpt) | vLLM | on | full | — | — | partial (8/17 suites complete) | 17\* | 0 | 0\* | 6 | - | 0 | 0 | 0\* | 17\* | 18 | 0 | 13 | 8\* | 6\* | - | 0\* | 0 | 26 | 15810 | 1574 |
+| — | Qwen3.6 35B-A3B | NVFP4 | vLLM | on | full | — | — | partial (8/17 suites complete) | 6\* | 8 | 0\* | 0 | - | 0 | 6 | 0\* | 8\* | 0 | 0 | 0 | 0\* | 6\* | - | 20\* | 7 | 3 | 7002 | 44 |
+| — | Qwen3.8 27B | AWQ-INT4 | vLLM | low | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 17\* | 8 | 0\* | 6 | - | 8 | 0 | 0\* | 29\* | 18 | 8 | 0 | 17\* | 6\* | - | 20\* | 0 | 1 | 3989 | 28 |
+| — | Qwen3.8 27B | AWQ-INT4 | vLLM | medium | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 6\* | 12 | 0\* | 3 | - | 4 | 0 | 3\* | 23\* | 5 | 17 | 7 | 8\* | 6\* | - | 20\* | 13 | 3 | 5646 | 40 |
+| — | Qwen3.8 27B | AWQ-INT4 | vLLM | xhigh | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 0\* | 8 | 9\* | 0 | - | 0 | 0 | 0\* | 33\* | 9 | 0 | 20 | 0\* | 6\* | - | 20\* | 13 | 32 | 21507 | 170 |
+| — | Qwen3.8 27B | MLX 4-bit | MTPLX | low | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 11\* | 0 | 9\* | 12 | - | 8 | 0 | 0\* | 33\* | 18 | 17 | 7 | 8\* | 12\* | - | 20\* | 20 | 0 | 4054 | 89 |
+| — | Qwen3.8 27B | MLX 8-bit | MTPLX | low | full | — | — | partial (8/17 suites complete) | 28\* | 17 | 0\* | 12 | - | 8 | 0 | 0\* | 17\* | 0 | 8 | 7 | 25\* | 6\* | - | 10\* | 33 | 0 | 3643 | 101 |
+| — | Qwen3.8 27B | Splash 4-bit | Splash | low | full | — | — | partial (8/17 suites complete) | 6\* | 17 | 0\* | 6 | - | 17 | 0 | 0\* | 17\* | 0 | 8 | 0 | 8\* | 6\* | - | 10\* | 13 | 0 | 4102 | 96 |
+| — | Qwen3.8 Flash-Next | Unknown | Unknown | on | full | — | — | partial (8/17 suites complete) | 0\* | 8 | 9\* | 6 | - | 17 | 0 | 0\* | 33\* | 18 | 0 | 0 | 17\* | 12\* | - | 40\* | 33 | 44 | 23533 | 431 |
+| — | Qwen3.8 Flash-Next | INT4-AutoRound, 5 of 10 experts | TensorFold (Zig) | medium | full | — | — | partial (8/17 suites complete) | 6\* | 17 | 9\* | 12 | - | 17 | 0 | 0\* | 0\* | 27 | 8 | 13 | 8\* | 6\* | - | 30\* | 40 | 30 | 16418 | 762 |
+| — | Qwen3.8 Flash-Next | INT4-AutoRound, 5 of 10 experts | TensorFold (Zig) | medium | full | — | — | partial (8/17 suites complete) | 11\* | 42 | 0\* | 12 | - | 0 | 0 | 0\* | 8\* | 18 | 8 | 0 | 17\* | 12\* | - | 20\* | 27 | 33 | 16214 | 474 |
+| — | Qwen3.8 Flash-Next | MLX 4-bit | TensorFold | medium | full | — | — | partial (8/17 suites complete) | 11\* | 17 | 9\* | 12 | - | 8 | 18 | 0\* | 17\* | 55 | 8 | 13 | 33\* | 6\* | - | 70\* | 27 | 19 | 13998 | 608 |
+| — | Qwen3.8 Flash-Next | MLX 4-bit | MTPLX | medium | full | — | — | partial (8/17 suites complete, 1 legacy answers) | 22\* | 25 | 9\* | 38 | - | 8 | 12 | 7\* | 12\* | 55 | 17 | 13 | 17\* | 6\* | - | 60\* | 40 | 15 | 11332 | 161 |
+| — | Qwen3.8 Flash-Next | NVFP4 | vLLM | medium | full | — | — | partial (8/17 suites complete) | 44\* | 17 | 36\* | 25 | - | 8 | 6 | 7\* | 33\* | 55 | 8 | 7 | 25\* | 6\* | - | 50\* | 53 | 2 | 6063 | 170 |
+| — | Qwen4 35B-A3B | FP8, MXFP4 experts | vLLM | high | full | — | — | partial (8/17 suites complete) | 6\* | 8 | 36\* | 6 | - | 8 | 12 | 13\* | 33\* | 27 | 25 | 7 | 8\* | 6\* | - | 20\* | 33 | 18 | 17666 | 91 |
+| — | Claude Haiku 5.5 | Unknown | Unknown | max | lite | — | — | partial (1/17 suites complete) | 0\* | 0\* | 33\* | 100\* | - | 33\* | 0\* | 0\* | 0\* | 0 | 0\* | 33\* | 67\* | 33\* | - | 100\* | 0\* | 64 | 27518 | 112 |
+| — | Claude Sonnet 5.5 | Unknown | Unknown | low | lite | — | — | partial (1/17 suites complete) | 50\* | 100\* | 100\* | 100\* | - | 100\* | 0\* | 67\* | 100\* | 100 | 67\* | 100\* | 67\* | 33\* | - | 50\* | 67\* | 0 | 1077 | 7 |
+| — | Claude Sonnet 5.5 | Unknown | Unknown | max | lite | — | — | partial (1/17 suites complete) | 0\* | 100\* | 33\* | 100\* | - | 100\* | 0\* | 0\* | 100\* | 25 | 33\* | 67\* | 67\* | 0\* | - | 100\* | 33\* | 51 | 22535 | 155 |
+| — | Claude Sonnet 5.5 | Unknown | Unknown | medium | lite | — | — | partial (1/17 suites complete) | 50\* | 100\* | 100\* | 100\* | - | 100\* | 0\* | 67\* | 100\* | 100 | 100\* | 100\* | 67\* | 0\* | - | 50\* | 67\* | 0 | 1186 | 9 |
+| — | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | max | lite | — | — | partial (1/17 suites complete) | 50\* | 100\* | 67\* | 100\* | - | 0\* | 0\* | 0\* | 100\* | 25 | 33\* | 33\* | 67\* | 33\* | - | 100\* | 67\* | 36 | 20212 | 1548 |
+| — | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | max | lite | — | — | partial (1/17 suites complete) | 50\* | 100\* | 0\* | 100\* | - | 67\* | 0\* | 0\* | 100\* | 75 | 67\* | 33\* | 67\* | 33\* | - | 50\* | 67\* | 28 | 17291 | 714 |
+| — | Gemma 4 26B-A4B | NVFP4 | vLLM | off | lite | — | — | partial (1/17 suites complete) | 100\* | 0\* | 0\* | 0\* | - | 0\* | 0\* | 0\* | 0\* | 50 | 0\* | 0\* | 0\* | 0\* | - | 0\* | 0\* | 0 | 1316 | 10 |
+| — | Gemma 4 31B | QAT W4A16 | vLLM | off | lite | — | — | partial (1/17 suites complete) | 100\* | 0\* | 33\* | 0\* | - | 0\* | 0\* | 0\* | 50\* | 25 | 0\* | 0\* | 0\* | 0\* | - | 100\* | 0\* | 0 | 648 | 10 |
+| — | GLM-5.3 | EXL3 2.75bpw experts, 4-bit dense | TensorFold | high | lite | — | — | partial (1/17 suites complete) | 100\* | 0\* | 33\* | 50\* | - | 33\* | 0\* | 33\* | 50\* | 50 | 33\* | 67\* | 33\* | 0\* | - | 100\* | 33\* | 10 | 8924 | 344 |
+| — | GLM-5.3 | EXL3 2.75bpw experts, 4-bit dense | TensorFold | low | lite | — | — | partial (1/17 suites complete) | 50\* | 0\* | 33\* | 50\* | - | 33\* | 0\* | 0\* | 50\* | 25 | 0\* | 33\* | 33\* | 0\* | - | 50\* | 67\* | 0 | 1558 | 59 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | low | lite | — | — | partial (1/17 suites complete) | 50\* | 0\* | 0\* | 50\* | - | 33\* | 0\* | 0\* | 0\* | 50 | 0\* | 33\* | 33\* | 0\* | - | 0\* | 33\* | 3 | 1869 | 64 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | max | lite | — | — | partial (1/17 suites complete) | 100\* | 0\* | 67\* | 100\* | - | 33\* | 0\* | 0\* | 0\* | 25 | 33\* | 33\* | 33\* | 0\* | - | 50\* | 0\* | 36 | 17928 | 776 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, 4-bit dense | TensorFold | off | lite | — | — | partial (1/17 suites complete) | 50\* | 0\* | 67\* | 0\* | - | 33\* | 0\* | 0\* | 0\* | 25 | 0\* | 0\* | 33\* | 0\* | - | 0\* | 0\* | 0 | 3590 | 154 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | low | lite | — | — | partial (1/17 suites complete) | 0\* | 0\* | 33\* | 0\* | - | 0\* | 0\* | 0\* | 0\* | 25 | 0\* | 33\* | 67\* | 0\* | - | 100\* | 0\* | 0 | 763 | 45 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | max | lite | — | — | partial (1/17 suites complete) | 50\* | 0\* | 67\* | 100\* | - | 33\* | 0\* | 0\* | 50\* | 50 | 33\* | 33\* | 33\* | 0\* | - | 50\* | 0\* | 33 | 17443 | 1045 |
+| — | GLM-5.3 Flash | EXL3 4.0bpw experts, FP8 dense | vLLM + ExLlamaV3 | off | lite | — | — | partial (1/17 suites complete) | 100\* | 0\* | 33\* | 50\* | - | 33\* | 0\* | 0\* | 50\* | 50 | 67\* | 0\* | 33\* | 0\* | - | 0\* | 33\* | 0 | 3128 | 174 |
+| — | MiMo V2.6 Flash | FP8 + MXFP4 experts | SGLang | off | lite | — | — | partial (1/17 suites complete) | 50\* | 0\* | 33\* | 50\* | - | 0\* | 0\* | 0\* | 0\* | 0 | 0\* | 0\* | 33\* | 0\* | - | 50\* | 0\* | 0 | 5168 | 485 |
+| — | Mistral 5 Nano | MXFP4 experts, MXFP8 (as released) | vLLM (Mistral fork) | high | lite | — | — | partial (1/17 suites complete) | 100\* | 0\* | 33\* | 50\* | - | 33\* | 0\* | 0\* | 100\* | 100 | 0\* | 0\* | 33\* | 0\* | - | 0\* | 67\* | 3 | 9871 | 606 |
+| — | Qwen3.6 35B-A3B | NVFP4 | vLLM | off | lite | — | — | partial (1/17 suites complete) | 50\* | 0\* | 0\* | 0\* | - | 0\* | 0\* | 0\* | 0\* | 0 | 0\* | 0\* | 33\* | 0\* | - | 0\* | 0\* | 0 | 2450 | 15 |
 
-Suites: `apex` Apex (34), `api` Salesforce APIs (17), `ci` CI/CD (17), `cli` Salesforce CLI (20), `diagnose` Diagnosis (47), `docs` Salesforce docs (17), `fflib` fflib Enterprise Patterns (18), `flow` Flow (18), `limits` Governor limits & pushback (25), `lwc` Lightning Web Components (18), `npsp` Nonprofit Success Pack (16), `packaging` Packaging (18), `permissions` Permissions & access (17), `scratch-def` Scratch org definitions (18), `security` Security review (45), `soql` SOQL (25), `taf` Trigger Actions Framework (18)
+Suites: `apex` Apex (32), `api` Salesforce APIs (12), `ci` CI/CD (12), `cli` Salesforce CLI (16), `diagnose` Diagnosis (47), `docs` Salesforce docs (12), `fflib` fflib Enterprise Patterns (17), `flow` Flow (17), `limits` Governor limits & pushback (18), `lwc` Lightning Web Components (11), `npsp` Nonprofit Success Pack (12), `packaging` Packaging (15), `permissions` Permissions & access (14), `scratch-def` Scratch org definitions (18), `security` Security review (45), `soql` SOQL (16), `taf` Trigger Actions Framework (15)

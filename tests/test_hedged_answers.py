@@ -2,6 +2,7 @@
 
 import asyncio
 import time
+from pathlib import Path
 
 import pytest
 
@@ -9,10 +10,15 @@ from forcebench.answers import extract
 from forcebench.graders import GradeEnv, grade
 from forcebench.graders._hedge import committed, hedge_reason
 from forcebench.graders.basic import short_answer_check
-from forcebench.tasks import all_tasks, load_suites
+from forcebench.tasks import all_tasks, load_suites, load_task
 
 
-TASKS = {t.id: t for t in all_tasks(load_suites())}
+# Tasks retired from the ranked set that these grader tests were written against: kept here as
+# fixtures, so the cases still exercise the graders on real task files.
+RETIRED = Path(__file__).parent / "fixtures" / "retired_tasks"
+TASKS = {t.id: t for t in all_tasks(load_suites())} | {
+    p.stem: load_task(p) for p in sorted(RETIRED.glob("*.yaml"))
+}
 
 
 @pytest.mark.parametrize(

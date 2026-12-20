@@ -585,7 +585,7 @@ def test_cli_suite_oracles():
     results = asyncio.run(validate_tasks(suite.tasks, GradeEnv()))
     problems = {r.task.id: r.problems for r in results if r.problems or r.skipped}
     assert not problems
-    assert len(suite.tasks) >= 18
+    assert len(suite.tasks) >= 16
 
 
 def test_boolean_then_value_on_varargs_command(m):
