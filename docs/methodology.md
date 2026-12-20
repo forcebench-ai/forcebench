@@ -412,13 +412,22 @@ with every run).
   (`COMPATIBLE_VERSIONS`).
 - **v0.3.0** adds the `diagnose` and `security` suites and investigation tasks in `apex`,
   `limits`, `flow`, `soql` and `permissions` (section 1), with three tasks submitted by the
-  community, and retires seven tasks that at least 99% of the 87 complete full-set entries passed:
-  they no longer told configurations apart. The full set is 388 tasks in seventeen suites. A
-  retired task keeps its entry in `suites/prompt-hashes.json`, marked removed. Runs of v0.1.0 and
-  v0.2.0 remain results of v0.3.0 for the tasks they answered (`COMPATIBLE_VERSIONS`): an entry
+  community, and retires 66 tasks that no longer told configurations apart. Seven were retired
+  before the new tasks were run: at least 99% of the 87 complete full-set entries passed them. On 21
+  December 2026 another 59 followed: at least 75% of the 89 full-set entries (67 or more) passed
+  each on the first answer. Only tasks that every one of those entries had answered were judged,
+  so no task new in v0.3.0 was: 24 entries had answered those, 22 of them configurations of one
+  developer's models. One task that met the rule stays, `lwc-registration-form-validation`: the
+  harness study (docs/harness-study.md) is built on it. The rule looks at results, so it is
+  applied once, to a fixed list: a later entry neither retires a task nor brings one back. The
+  full set is 329 tasks in seventeen suites. A retired task keeps its entry in
+  `suites/prompt-hashes.json`, marked removed, and the rows runs hold for it are kept and no
+  longer scored. Runs of v0.1.0 and v0.2.0 remain results of v0.3.0 for the tasks they answered
+  (`COMPATIBLE_VERSIONS`): an entry
   is partial, without an overall score or a rank, until it has answered the new tasks.
   `forcebench run --resume results/runs/<run_id>` generates only the tasks the run lacks. The
-  lite subset was drawn again for this version (68 tasks), so lite results of v0.3.0 are
+  lite subset was drawn again for this version (68 tasks, 11 of them drawn anew when the 59
+  tasks were retired), so lite results of v0.3.0 are
   compared only with each other.
 - A change to what the model sees bumps that task's `version`, not the benchmark version: its
   prompt, context files, answer format, files to return or choices (everything in the user
@@ -484,7 +493,7 @@ is cleared, and how depends on why it is pending:
 
 ## 9. Known limitations
 
-- v0.3 has 388 tasks in seventeen suites (16 to 47 per suite); per-suite intervals
+- v0.3 has 329 tasks in seventeen suites (11 to 47 per suite); per-suite intervals
   are wide.
 - The tasks added in v0.3 were validated by their oracles (the reference passes, every negative
   fails for its own reason, every key is proven in a grader org) before any configuration

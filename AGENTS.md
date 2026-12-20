@@ -133,7 +133,7 @@ make grade ARGS="results/runs/<run_id>"
 
 | Option | Use |
 |---|---|
-| (default) full set | 388 tasks in 17 suites: the headline, ranked results |
+| (default) full set | 329 tasks in 17 suites: the headline, ranked results |
 | `--subset lite` | A fixed 68-task subset (4 per suite) for effort sweeps and quick looks; shown in the studies, not ranked |
 | `-t <task id>` / `-s <suite>` | One task or one suite: a quick feel for a model's speed and behaviour |
 | `-c <n>` | Concurrent requests (default 4) |

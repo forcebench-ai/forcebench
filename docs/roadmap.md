@@ -29,8 +29,9 @@ What the first results showed about the task set:
   answering. The suite will be reviewed with that in mind.
 - **Difficulty labels are miscalibrated.** Some tasks labelled easy pass for no configuration,
   and the lite subset, which is stratified by these labels, inherits the error.
-- **Some tasks give little signal.** About 27 tasks pass at 90% or more, mostly choice
-  questions with a single answer.
+- **Some tasks give little signal.** v0.3.0 retired the 66 that most configurations passed
+  (docs/methodology.md, section 8). The tasks new in v0.3.0 are to be judged by the same rule
+  once the wider board has answered them.
 - **A third of tasks pass for no configuration so far.** Some are hard; some may still be
   unfair or broken (the TAF and NPSP tasks were fixed for unstated API names after the first
   runs). Frontier anchor models are needed to tell hard tasks from broken ones.
