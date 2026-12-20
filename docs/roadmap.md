@@ -52,17 +52,37 @@ The last three are what the task calibration in v0.2 (below) addresses.
   Salesforce documentation and must navigate to the answer and cite it.
 - Community task submissions with a review checklist and maintainer validation in grader orgs.
 
-## v0.3 — agents on real projects
+## v0.3 — working things out, and security review
 
-- **Forcebench-Agent**: the model works inside an SFDX project with a scratch org and tools
-  (`sf`, file edits, test runs), on issues drawn from open-source Salesforce projects
-  (SWE-bench style: the fix must make hidden tests pass without breaking existing ones).
-- Cost and latency frontier: score versus tokens and wall-clock per configuration.
+The first results of v0.2 left little room at the top: the best configuration scored 96%, because
+nearly every prompt stated every fact the answer needed.
+
+- **Investigation tasks**: a symptom, a question or a proposed change, with the deciding fact in
+  the files and never in the prompt. Five families: root cause and fix, an unfamiliar framework,
+  wrong premise (the `diagnose` suite), predict the outcome and impact analysis (in `apex`,
+  `limits`, `flow`, `soql` and `permissions`).
+- **Security review** (the `security` suite): find the flaws in a package, prove one with a
+  test, fix one against hidden exploit tests, triage a scanner's report, and spot configuration
+  wider than an access model. Packages come with patched versions, so reporting everything fails.
+- **A skill label on every task** (recall, build, investigate), a score per skill, and a
+  "stated or found" study: the same task with the deciding fact stated.
+- **Seven saturated tasks retired**, and the lite subset drawn again by the difficulty results
+  showed.
+- Three community tasks.
+
+## v0.4 and after
+
+- **Declarative work**: objects, fields, validation rules, formulas, sharing and Flow designed
+  and deployed, exercised by hidden tests; and CRM administration tasks.
+- **Builds**: larger pieces of work across several metadata types, graded end to end.
+- **Investigation with tools**: the same investigation tasks answered by an agent that can run
+  Apex and queries in a scratch org while it looks.
+- **Forcebench-Agent on real projects**: the model works inside an SFDX project with a scratch
+  org and tools (`sf`, file edits, test runs), on issues drawn from open-source Salesforce
+  projects (SWE-bench style: the fix must make hidden tests pass without breaking existing ones).
 
 ## Suite ideas beyond v0.1
 
-- **Security review**: find CRUD/FLS gaps, SOQL injection, `without sharing` misuse, insecure
-  callouts — and fix them, graded by hidden tests and static analysis.
 - **Apex test writing**: graded by mutation testing (the model's tests must catch injected
   bugs); a first version ships in the Apex suite.
 - **Metadata & configuration**: objects, fields, validation rules, formula fields, permission
@@ -72,7 +92,6 @@ The last three are what the task calibration in v0.2 (below) addresses.
 - **Agentforce**: agent topics/actions, prompt templates, grounding.
 - **OmniStudio and Industries clouds**, **Data Cloud**, **Experience Cloud**.
 - **Migrations**: Workflow Rules/Process Builder to Flow, Aura/Visualforce to LWC.
-- **Debugging**: read a debug log or a failing test and pinpoint the cause.
 - **Admin judgement**: choosing between declarative and code solutions, per Salesforce's
   architect decision guides.
 
