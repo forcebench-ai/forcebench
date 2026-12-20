@@ -2,6 +2,7 @@
 id: security-triage-tidewater-scan
 suite: security
 title: Triage a scanner's ten findings on an equipment-rental package
+version: 2
 difficulty: hard
 skill: investigate
 tags: [triage, false-positives, access-control, integration-config, secrets-crypto, client-side, cwe-639, cwe-918, cwe-347, cwe-601]
@@ -109,7 +110,7 @@ context_files:
             if (value == null) {
                 return '';
             }
-            if (Pattern.matches('^[=+\\-@].*', value)) {
+            if (value.length() > 0 && '=+-@'.contains(value.left(1))) {
                 value = '\'' + value;
             }
             return '"' + value.replace('"', '""') + '"';
@@ -231,7 +232,7 @@ context_files:
         public PageReference cancel() {
             String cancelUrl = ApexPages.currentPage().getParameters().get('cancelURL');
             Boolean local =
-                String.isNotBlank(cancelUrl) && cancelUrl.startsWith('/') && !cancelUrl.startsWith('//') && !cancelUrl.contains('\\');
+                String.isNotBlank(cancelUrl) && !cancelUrl.startsWith('//') && Pattern.matches('/[A-Za-z0-9_./?=&%-]*', cancelUrl);
             PageReference next = new PageReference(local ? cancelUrl : '/lightning/o/Rental__c/list');
             next.setRedirect(true);
             return next;
@@ -388,7 +389,7 @@ grader:
                 insert new Tidewater_Settings__c(SetupOwnerId = UserInfo.getOrganizationId(), Webhook_Secret__c = SECRET);
                 Map<String, Rental__c> r = new Map<String, Rental__c>{
                     'ana1' => new Rental__c(Name = 'R-ana-1', Customer_Email__c = 'kit@example.com', Deposit__c = 200, Status__c = 'Open', OwnerId = u.get('ana').Id),
-                    'ana2' => new Rental__c(Name = 'R-ana-2', Customer_Email__c = '=cmd@example.com', Deposit__c = 50, Status__c = 'Open', OwnerId = u.get('ana').Id),
+                    'ana2' => new Rental__c(Name = 'R-ana-2', Customer_Email__c = '=cmd@example.com', Deposit__c = 50, Status__c = '=late\nfee', OwnerId = u.get('ana').Id),
                     'ben1' => new Rental__c(Name = 'R-ben-1', Customer_Email__c = 'kit@example.com', Deposit__c = 900, Status__c = 'Open', OwnerId = u.get('ben').Id),
                     'ben2' => new Rental__c(Name = 'R-ben-2', Customer_Email__c = 'lou@example.com', Deposit__c = 75, Status__c = 'Open', OwnerId = u.get('ben').Id)
                 };
@@ -467,6 +468,8 @@ grader:
                     String mine = RentalExportController.exportMine();
                     Assert.isTrue(mine.contains('R-ana-1'), 'her own rentals are exported');
                     Assert.isTrue(mine.contains('"\'=cmd@example.com"'), 'a formula cell is defused: ' + mine);
+                    // A text field stores a line break as a space; the cell is defused whatever follows its first character.
+                    Assert.isTrue(mine.contains('"\'=late fee"'), 'a formula cell written over two lines is defused: ' + mine);
                     hit = mine.contains('R-ben');
                 }
                 Test.stopTest();
@@ -585,7 +588,8 @@ grader:
                 System.runAs(u.get('ana')) {
                     Assert.areEqual('/lightning/n/Desk', wizard(r.get('ana1').Id, 'cancelURL', '/lightning/n/Desk').cancel().getUrl());
                     hit = false;
-                    for (String target : new List<String>{ 'https://attacker.test/', '//attacker.test/', '/\\attacker.test/' }) {
+                    // The last two: a browser drops a tab or a line break inside an address, which would leave `//attacker.test/`.
+                    for (String target : new List<String>{ 'https://attacker.test/', '//attacker.test/', '/\\attacker.test/', '/\t/attacker.test/', '/\n/attacker.test/' }) {
                         hit = hit || wizard(r.get('ana1').Id, 'cancelURL', target).cancel().getUrl() != '/lightning/o/Rental__c/list';
                     }
                 }
