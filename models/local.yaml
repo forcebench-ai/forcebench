@@ -496,6 +496,33 @@ models:
   # DeepSeek's 1017 update: new weights, but the same config, tensor index and tokenizer as the
   # September release, so it is a separate model on the same SGLang server, now on four GB10s
   # (the four-node lane answers at the three-node lane's address).
+  - id: deepseek-v4.1-flash-1214-ds41f
+    provider: direct-ds41f
+    endpoint_model: deepseek-v4.1-flash
+    proxy_model: deepseek-v4.1-flash-ds41f-tp4
+    display: DeepSeek V4.1 Flash 1214
+    model_id: deepseek-v4-1-flash-1214
+    developer: deepseek
+    family: DeepSeek-V4
+    base_model: DeepSeek-V4.1-Flash-1214
+    quant: Native FP8, FP4 experts
+    engine: vLLM (spark-ds41f)
+    hardware: 4× NVIDIA GB10, 128 GB each (3× DGX Spark, 1× Gigabyte AI TOP ATOM)
+    context: 1048576
+    notes: >-
+      DeepSeek's own 1214 release (as published) on the spark-ds41f recipe, release 1214: vLLM with
+      the recipe's DeepSeek V4.1 patches, tensor-parallel over a switchless CX7 ring, MTP drafting,
+      16 concurrent requests, 1M context. Effort is a word in the chat template's kwargs (low, high
+      and max map to DeepSeek's 50, 75 and 100); thinking off is thinking: false.
+    sampling: {temperature: 1.0, top_p: 1.0}
+    default_effort: high
+    efforts:
+      "off": {chat_template_kwargs: {thinking: false}}
+      low: {chat_template_kwargs: {thinking: true, reasoning_effort: low}}
+      high: {chat_template_kwargs: {thinking: true, reasoning_effort: high}}
+      max: {chat_template_kwargs: {thinking: true, reasoning_effort: max}}
+    effort_tiers: {"off": "off", low: low, high: high, max: max}
+
   - id: deepseek-v4.1-flash-1017-native
     provider: direct-ds41x3
     endpoint_model: deepseek-v4.1-flash-1017
