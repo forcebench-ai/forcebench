@@ -1224,7 +1224,7 @@ def test_the_list_price_comes_from_the_price_list_for_the_route_the_runs_took():
             "reasoning": "output",
             "currency": "USD",
             "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-            "as_of": "2026-12-18",
+            "as_of": "2026-12-24",
         }
     }
     routed = list_price(_runs_of("gpt-6-astra"), prices)["price"]
