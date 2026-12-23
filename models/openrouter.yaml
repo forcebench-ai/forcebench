@@ -494,6 +494,28 @@ models:
   # serves the precision it declares. Sampling as the vendor recommends (as in models/local.yaml),
   # so these runs compare with the local quantisations of the same base model.
 
+  # Reasoning cannot be turned off; the API default effort is max.
+  - id: glm-5.4-zai-fp8
+    provider: openrouter
+    endpoint_model: z-ai/glm-5.4
+    display: GLM-5.4
+    model_id: glm-5-4
+    developer: zai
+    family: GLM-5
+    base_model: GLM-5.4
+    quant: FP8
+    engine: Unknown
+    local: false
+    context: 1048576
+    sampling: {temperature: 1.0, top_p: 0.95, provider: {only: [z-ai/fp8], allow_fallbacks: false}}
+    default_effort: max
+    efforts:
+      low: {reasoning: {effort: low}}
+      high: {reasoning: {effort: high}}
+      max: {reasoning: {effort: max}}
+    effort_tiers: {low: low, high: high, max: max}
+    notes: "Through OpenRouter, served by Z.ai at FP8 (as it declares)."
+
   # Z.AI's endpoint requires reasoning (a request that turns it off is refused).
   - id: glm-5.3-zai-fp8
     provider: openrouter
@@ -577,6 +599,29 @@ models:
     efforts:
       max: {}
     effort_tiers: {max: max}
+    notes: "Through OpenRouter, served by Moonshot AI at MXFP4 (as it declares)."
+
+  # Moonshot's own endpoint. The API default effort is max; none turns reasoning off.
+  - id: kimi-k3.1-pro-moonshot
+    provider: openrouter
+    endpoint_model: moonshotai/kimi-k3.1-pro
+    display: Kimi K3.1 Pro
+    model_id: kimi-k3-1-pro
+    developer: moonshotai
+    family: Kimi-K3
+    base_model: Kimi-K3.1-Pro
+    quant: MXFP4
+    engine: Unknown
+    local: false
+    context: 1048576
+    sampling: {provider: {only: [moonshotai/mxfp4], allow_fallbacks: false}}
+    default_effort: max
+    efforts:
+      "off": {reasoning: {effort: none}}
+      low: {reasoning: {effort: low}}
+      high: {reasoning: {effort: high}}
+      max: {reasoning: {effort: max}}
+    effort_tiers: {"off": "off", low: low, high: high, max: max}
     notes: "Through OpenRouter, served by Moonshot AI at MXFP4 (as it declares)."
 
   # DeepSeek's own endpoint trains on prompts, so DeepInfra's FP8 endpoint serves it.
