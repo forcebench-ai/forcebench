@@ -150,15 +150,16 @@ make grade ARGS="results/runs/<run_id>"
   throwaway experiment, use a separate worktree, whose `results/` is its own.
 - **Interrupting:** Ctrl-C keeps every finished answer, and `--resume` continues from there.
 
-### Attempts 2 and 3 (c@k)
+### A second attempt (c@2)
 
 ```bash
 make feedback RUN=results/runs/<run_id>      # ARGS="-c 2" for the run's own concurrency
 ```
 
 Each task the run failed, when the environment said why (deploy, test or query errors, an
-unreadable reply), gets another attempt shown that output, up to attempt 3; a task that passed is
-never attempted again. Attempts go in `results/runs/<run_id>/attempts/<n>/`, graded like a run.
+unreadable reply), gets a second attempt shown that output; a task that passed is never
+attempted again. It goes in `results/runs/<run_id>/attempts/2/`, graded like a run. The leaderboard
+counts two attempts; the third attempts made before 24 December 2026 stay on disk, not counted.
 
 ### 4. Report and publish
 

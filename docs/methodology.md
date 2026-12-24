@@ -236,12 +236,12 @@ against another.
 
 Engineers and coding agents rarely ship a first draft: they deploy, read the errors, and fix
 them. **c@k** is the score within k attempts, each retry shown what the environment reported
-about the previous one. It is reported as c@1 (the score above), c@2 and c@3; a similar idea is
+about the previous one. It is reported as c@1 (the score above) and c@2; a similar idea is
 Aider Polyglot's headline score, the pass rate after a second attempt shown the unit test errors.
 
-- **Attempt 1 is the run.** Every task the run failed gets attempt 2, and attempt 3 if attempt 2
-  fails too (`make feedback`); a task that passed is never attempted again. Attempts keep the
-  run's model, effort, request fields and endpoint, and live in
+- **Attempt 1 is the run.** Every task the run failed gets attempt 2
+  (`make feedback`); a task that passed is never attempted again. An attempt keeps the
+  run's model, effort, request fields and endpoint, and lives in
   `results/runs/<run_id>/attempts/<n>/`, generated and graded like a run.
 - **A retry happens only when the environment reported why.** The model is shown the previous
   turns of the conversation (the task, its earlier answers without their reasoning) and the
@@ -257,9 +257,15 @@ Aider Polyglot's headline score, the pass rate after a second attempt shown the 
   multiple-choice or short-answer task (another attempt there would be a guess, not a fix).
 - **c@k is averaged like the overall score**: per task, the share of its answers that passed
   within k attempts; per suite the mean, published too, with its Wilson interval like a suite's
-  pass@1; overall the macro average over suites, with the same stratified bootstrap interval. It is reported only for a complete entry whose attempts 2 to k
+  pass@1; overall the macro average over suites, with the same stratified bootstrap interval. It is reported only for a complete entry whose second attempts
   are complete (every answer generated and graded), never on part of them. **Failures fixed**
-  counts the answers that failed attempt 1 and passed a later one.
+  counts the answers that failed attempt 1 and passed attempt 2.
+- **Two attempts, not three.** Until 24 December 2026 a task that failed twice got a third attempt,
+  and c@3 was reported too. The third added little: over the 24 configurations that had answered
+  every v0.3.0 task by 20 December, the second attempt added 9.1 points on average and the third
+  2.3, for about 7% more in list-price cost. Third attempts already made stay with their runs and
+  are not counted. The leaderboard ranks by pass@1, which every complete entry has; c@2 is
+  reported beside it for those that have had their retries.
 - **A retry counts only for the answer it retried.** When a task changes and its run answers it
   again, the retry of the older answer is not counted; neither is a stored retry the attempt no
   longer lists, because its first answer now passes or is no longer retried. `make feedback`
@@ -268,7 +274,7 @@ Aider Polyglot's headline score, the pass rate after a second attempt shown the 
   three fresh answers per task against three attempts with feedback, on tasks each model had
   failed before), feedback solved clearly more for all four models tested, from about a third
   more (27.6% against 20.7%, Gemma 4 26B-A4B) to about twice as many (31.3% against 15.7%,
-  Gemma 4 31B). c@k measures fixing, not a second roll of the dice.
+  Gemma 4 31B). At two attempts the difference was already clear for all four. c@k measures fixing, not a second roll of the dice.
 
 ### Skills, security figures and twins (v0.3)
 

@@ -281,12 +281,12 @@ def usage(
     within: list[int],
     price: Prices,
     splits: Splits,
-    suites_for: frozenset[int] = frozenset({1, 3}),
+    suites_for: frozenset[int] = frozenset({1, 2}),
 ) -> dict[str, Any]:
     """An entry's `usage`, per number of attempts counted: 1, and each k with c@k.
 
     Overall, and per suite for k in ``suites_for`` (the scores the site shows per suite: pass@1
-    and c@3).
+    and c@2).
     """
     out: dict[str, Any] = {}
     for k in within:
