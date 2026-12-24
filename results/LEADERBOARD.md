@@ -1,6 +1,6 @@
 # Forcebench v0.3.0 results
 
-Generated 2026-12-24T08:55:07+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@2** is the overall score within two attempts, the second shown what the environment reported about the first (deploy and test errors), with the failed answers it fixed; — until the second attempts are done.
+Generated 2026-12-24T09:47:50+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@2** is the overall score within two attempts, the second shown what the environment reported about the first (deploy and test errors), with the failed answers it fixed; — until the second attempts are done.
 
 ## Provisional ranking, full set: 8 of 17 suites (110 tasks)
 
@@ -50,10 +50,10 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | 40 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | high | 62 (53 to 70) |
 | 41 | Claude Sonnet 5 | Unknown | Unknown | high | 61 (53 to 69) |
 | 42 | DeepSeek V4.1 Flash | Native FP8, FP4 experts | SGLang | high | 60 (52 to 68) |
-| 43 | Claude Haiku 5.5 | Unknown | Unknown | high | 58 (50 to 67) |
-| 44 | Claude Haiku 5.5 | Unknown | Unknown | medium | 58 (49 to 66) |
-| 45 | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | high | 58 (49 to 67) |
-| 46 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | 57 (49 to 66) |
+| 43 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | 59 (52 to 66) |
+| 44 | Claude Haiku 5.5 | Unknown | Unknown | high | 58 (50 to 67) |
+| 45 | Claude Haiku 5.5 | Unknown | Unknown | medium | 58 (49 to 66) |
+| 46 | DeepSeek V4.1 Flash | EXL3 2.9bpw | vLLM + ExLlamaV3 | high | 58 (49 to 67) |
 | 47 | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | 57 (48 to 65) |
 | 48 | Mistral 5 Flash | Unknown | Unknown | high | 56 (48 to 65) |
 | 49 | Claude Sonnet 5 | Unknown | Unknown | medium | 56 (48 to 65) |
@@ -143,12 +143,12 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | 24 | Claude Sonnet 5 | Unknown | Unknown | high | full | 60 (55 to 65) | 70 (30/126 fixed) | complete | 50 | 83 | 42 | 69 | 89 | 50 | 47 | 76 | 61 | 100 | 50 | 60 | 50 | 22 | 60 | 81 | 27 | 1 | 6271 | 64 |
 | 25 | Claude Haiku 5.5 | Unknown | Unknown | medium | full | 59 (53 to 64) | 69 (33/129 fixed) | complete | 53 | 83 | 92 | 69 | 89 | 58 | 47 | 35 | 72 | 82 | 58 | 40 | 57 | 17 | 64 | 56 | 27 | 1 | 4984 | 21 |
 | 26 | Claude Haiku 5.5 | Unknown | Unknown | high | full | 56 (51 to 62) | 69 (44/146 fixed) | complete | 56 | 83 | 83 | 69 | 77 | 67 | 41 | 47 | 61 | 91 | 50 | 40 | 50 | 22 | 40 | 56 | 27 | 4 | 8816 | 37 |
-| 27 | Claude Sonnet 5 | Unknown | Unknown | medium | full | 55 (50 to 60) | 68 (40/141 fixed) | complete | 47 | 75 | 33 | 69 | 87 | 67 | 47 | 59 | 56 | 91 | 42 | 40 | 64 | 28 | 56 | 56 | 20 | 1 | 3253 | 33 |
-| 28 | Claude Haiku 5.5 | Unknown | Unknown | low | full | 55 (49 to 60) | 66 (36/140 fixed) | complete | 53 | 67 | 67 | 75 | 89 | 67 | 35 | 29 | 61 | 91 | 42 | 40 | 50 | 11 | 62 | 69 | 20 | 0 | 3521 | 15 |
-| 29 | Mistral 5 Flash | Unknown | Unknown | high | full | 54 (49 to 60) | 71 (49/142 fixed) | complete | 62 | 67 | 50 | 56 | 87 | 58 | 47 | 24 | 67 | 73 | 50 | 27 | 50 | 17 | 49 | 69 | 73 | 1 | 9306 | 56 |
-| 30 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | high | full | 54 (49 to 59) | 66 (47/154 fixed) | complete | 50 | 92 | 75 | 81 | 77 | 58 | 18 | 29 | 39 | 82 | 42 | 47 | 43 | 11 | 40 | 62 | 73 | 8 | 13048 | 126 |
-| 31 | DeepSeek V4.1 Flash | FP8 | Unknown | high | full | 54 (48 to 59) | 68 (53/162 fixed) | complete | 47 | 75 | 83 | 81 | 64 | 58 | 29 | 12 | 50 | 91 | 42 | 60 | 43 | 6 | 33 | 56 | 80 | 11 | 14931 | 169 |
-| 32 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | full | 52 (46 to 57) | 70 (54/148 fixed) | complete | 69 | 67 | 33 | 56 | 85 | 58 | 29 | 12 | 44 | 100 | 42 | 27 | 43 | 11 | 58 | 62 | 80 | 0 | 9404 | 652 |
+| 27 | Mistral 5 Flash | MXFP4 experts, BF16 (as released) | vLLM (Mistral fork) | high | full | 55 (51 to 60) | — | complete | 72 | 62 | 50 | 59 | 86 | 62 | 35 | 15 | 56 | 95 | 50 | 27 | 50 | 22 | 52 | 66 | 80 | 1 | 9320 | 600 |
+| 28 | Claude Sonnet 5 | Unknown | Unknown | medium | full | 55 (50 to 60) | 68 (40/141 fixed) | complete | 47 | 75 | 33 | 69 | 87 | 67 | 47 | 59 | 56 | 91 | 42 | 40 | 64 | 28 | 56 | 56 | 20 | 1 | 3253 | 33 |
+| 29 | Claude Haiku 5.5 | Unknown | Unknown | low | full | 55 (49 to 60) | 66 (36/140 fixed) | complete | 53 | 67 | 67 | 75 | 89 | 67 | 35 | 29 | 61 | 91 | 42 | 40 | 50 | 11 | 62 | 69 | 20 | 0 | 3521 | 15 |
+| 30 | Mistral 5 Flash | Unknown | Unknown | high | full | 54 (49 to 60) | 71 (49/142 fixed) | complete | 62 | 67 | 50 | 56 | 87 | 58 | 47 | 24 | 67 | 73 | 50 | 27 | 50 | 17 | 49 | 69 | 73 | 1 | 9306 | 56 |
+| 31 | DeepSeek V4.1 Flash 1214 | FP8 | Unknown | high | full | 54 (49 to 59) | 66 (47/154 fixed) | complete | 50 | 92 | 75 | 81 | 77 | 58 | 18 | 29 | 39 | 82 | 42 | 47 | 43 | 11 | 40 | 62 | 73 | 8 | 13048 | 126 |
+| 32 | DeepSeek V4.1 Flash | FP8 | Unknown | high | full | 54 (48 to 59) | 68 (53/162 fixed) | complete | 47 | 75 | 83 | 81 | 64 | 58 | 29 | 12 | 50 | 91 | 42 | 60 | 43 | 6 | 33 | 56 | 80 | 11 | 14931 | 169 |
 | 33 | Claude Sonnet 5 | Unknown | Unknown | off | full | 50 (45 to 56) | 64 (44/158 fixed) | complete | 56 | 67 | 25 | 62 | 72 | 67 | 47 | 41 | 44 | 91 | 50 | 33 | 57 | 17 | 51 | 62 | 13 | 0 | 1883 | 18 |
 | 34 | DeepSeek V4.1 Flash 1017 | FP8 | Unknown | high | full | 50 (44 to 55) | — | complete | 53 | 58 | 67 | 75 | 79 | 50 | 29 | 24 | 39 | 82 | 17 | 53 | 50 | 17 | 31 | 50 | 73 | 11 | 14751 | 146 |
 | 35 | Claude Sonnet 5 | Unknown | Unknown | low | full | 50 (44 to 55) | 62 (38/157 fixed) | complete | 47 | 67 | 42 | 56 | 85 | 50 | 47 | 29 | 50 | 82 | 50 | 40 | 64 | 11 | 53 | 56 | 13 | 0 | 1737 | 17 |
