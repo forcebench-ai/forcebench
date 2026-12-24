@@ -47,7 +47,8 @@ def _chains(within: int = 3):
 def test_cost_per_task_includes_every_attempt_the_score_counts():
     chains = _chains()
     one, three = block(chains, 1, PRICE, True), block(chains, 3, PRICE, True)
-    # pass@1 counts the first answers only; c@3 also b's two retries (failed and passed alike).
+    # pass@1 counts the first answers only; three attempts also count b's two retries (failed and
+    # passed alike).
     assert (one["answers"], three["answers"]) == (3, 5)
     first = 1000 * 2 + 500 * 10  # one answer at list price, in millionths of a dollar
     assert one["cost"]["total"] == pytest.approx(3 * first / 1e6)
@@ -129,9 +130,9 @@ def test_cached_input_is_billed_at_the_full_input_price():
 def test_usage_by_attempts_counted_and_suite():
     out = usage(_chains(), {"a": "s1", "b": "s1", "c": "s2"}, [1, 2, 3], PRICE, True)
     assert sorted(out) == ["1", "2", "3"]
-    assert sorted(out["1"]["suites"]) == sorted(out["3"]["suites"]) == ["s1", "s2"]
-    assert "suites" not in out["2"], "c@2 is shown overall only"
-    assert out["3"]["suites"]["s1"]["answers"] == 4
+    assert sorted(out["1"]["suites"]) == sorted(out["2"]["suites"]) == ["s1", "s2"]
+    assert "suites" not in out["3"], "per suite for pass@1 and c@2, the scores the site shows"
+    assert out["2"]["suites"]["s1"]["answers"] == 3
     assert out["3"]["overall"]["recorded"] == {"cached_input": 0, "served_by": 0}
 
 

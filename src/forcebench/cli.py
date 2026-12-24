@@ -1924,7 +1924,8 @@ def feedback_attempt(
     """Another attempt at each task a run failed, shown what the environment reported (c@k).
 
     Attempts 1 to N-1 must be graded. Attempt N goes in <run dir>/attempts/<N>; grade it as any
-    run (make grade ARGS=<run dir>/attempts/<N>). make feedback runs and grades attempts 2 and 3.
+    run (make grade ARGS=<run dir>/attempts/<N>). make feedback runs and grades
+    attempt 2, the last one the leaderboard counts (report.MAX_ATTEMPTS).
     """
     models.load_dotenv()  # through the module, so tests can keep a real .env out
     _check_run_dir(run_dir)
