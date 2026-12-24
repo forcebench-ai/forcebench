@@ -1036,17 +1036,22 @@ def test_c_at_k_follows_failed_answers_into_later_attempts():
     attempts = {
         "r": {
             2: (done, [_answer("b", False)]),  # c failed without the environment saying why
-            3: (done, [_answer("b", True)]),
+            3: (done, [_answer("b", True)]),  # made before two attempts became the limit
         }
     }
     out = _c_at(answers, suite_of, attempts)
     assert out["2"]["score"] == 0.25  # s1: a passed, b not yet; s2: c never retried
-    assert out["3"]["score"] == 0.5
-    assert out["fixed"] == {"fixed": 1, "failed": 2, "within": 3}
+    assert "3" not in out, "a third attempt is not counted"
+    assert out["fixed"] == {"fixed": 0, "failed": 2, "within": 2}
+    attempts["r"][2] = (done, [_answer("b", True)])
+    out = _c_at(answers, suite_of, attempts)
+    assert out["2"]["score"] == 0.5
+    assert out["fixed"] == {"fixed": 1, "failed": 2, "within": 2}
 
 
 def test_c_at_k_per_suite(suites):
-    # a: a-0 passes, a-1 is fixed at attempt 3. b: b-0 fails without feedback, b-1 fixed at 2.
+    # a: a-0 passes, a-1 is fixed only at attempt 3, which is not counted. b: b-0 fails without
+    # feedback, b-1 fixed at 2.
     cases = [_case("a-0"), _case("a-1", False), _case("b-0", False), _case("b-1", False)]
     meta = _meta()
     done = {"generation_pending": 0}
@@ -1057,8 +1062,9 @@ def test_c_at_k_per_suite(suites):
         }
     }
     e = build_entry([(meta, cases)], suites, attempts)
-    by_suite = {"2": {"a": [1.0, 0.0], "b": [0.0, 1.0]}, "3": {"a": [1.0, 1.0], "b": [0.0, 1.0]}}
-    for k in ("2", "3"):
+    by_suite = {"2": {"a": [1.0, 0.0], "b": [0.0, 1.0]}}
+    assert sorted(e["c_at"]) == ["2", "fixed"]
+    for k in ("2",):
         c = e["c_at"][k]
         # The overall score and interval are exactly as before per-suite scores were published.
         overall = report._overall(by_suite[k])
@@ -1073,8 +1079,6 @@ def test_c_at_k_per_suite(suites):
             assert sc["n"] == 2
         # The overall c@k is the macro average of the per-suite c@k.
         assert math.isclose(mean([sc["score"] for sc in per.values()]), c["score"], abs_tol=1e-4)
-    assert e["c_at"]["3"]["suites"]["a"]["score"] == 1.0
-    assert e["c_at"]["3"]["suites"]["a"]["ci_high"] == 1.0
     assert e["c_at"]["2"]["suites"]["a"]["score"] == 0.5
 
 
@@ -1296,9 +1300,9 @@ def test_a_complete_entry_has_usage_by_attempts_counted_and_its_concurrency(suit
         }
     }
     e = build_entry([(meta, cases)], suites, attempts)
-    assert sorted(e["usage"]) == ["1", "2", "3"]
-    assert (e["usage"]["1"]["overall"]["answers"], e["usage"]["3"]["overall"]["answers"]) == (4, 6)
-    assert e["usage"]["3"]["overall"]["solved"] == 4
+    assert sorted(e["usage"]) == ["1", "2"], "the third attempt is not counted"
+    assert (e["usage"]["1"]["overall"]["answers"], e["usage"]["2"]["overall"]["answers"]) == (4, 5)
+    assert e["usage"]["2"]["overall"]["solved"] == 3
     assert e["usage"]["1"]["overall"]["no_cost"] == "no_price"
     assert e["concurrency"] == [2, 4]
     partial = build_entry([(_meta(), cases[:3])], suites)

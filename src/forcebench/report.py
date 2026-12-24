@@ -382,8 +382,9 @@ Run = tuple[dict[str, Any], list[dict[str, Any]]]  # run.json, cases.jsonl
 # Attempts at a run's failed tasks, by number (2, 3, ...): each attempt's run.json and cases.jsonl.
 Attempts = dict[int, Run]
 
-# c@k is reported up to this many attempts (attempt 1 is the run itself).
-MAX_ATTEMPTS = 3
+# c@k is reported up to this many attempts (attempt 1 is the run itself). Until 24 December 2026 it
+# was 3; the third attempts made before then stay with their runs, and are not counted.
+MAX_ATTEMPTS = 2
 
 
 def load_attempts(run_dir: Path) -> Attempts:
@@ -614,8 +615,8 @@ def build_entry(
         "local": m["local"],
         **(served or {}),
         "overall": _overall(by_suite) if complete else dict(NO_SCORE),
-        # c@2, c@3 (attempts with the environment's feedback, forcebench.feedback) and the answers
-        # they fixed; empty until a complete entry's attempts are complete.
+        # c@2 (a second attempt with the environment's feedback, forcebench.feedback) and the
+        # answers it fixed; empty until a complete entry's second attempts are complete.
         "c_at": c_at(ready, chains, suite_of) if complete else {},
         # Tokens, time and list-price cost per task, by the attempts counted (forcebench.usage);
         # empty until the entry is complete.
@@ -929,10 +930,10 @@ def _overall_cell(e: dict[str, Any]) -> str:
 
 
 def _c_at_cell(e: dict[str, Any]) -> str:
-    c3, fixed = e.get("c_at", {}).get(str(MAX_ATTEMPTS)), e.get("c_at", {}).get("fixed")
-    if not c3 or not fixed:
+    c2, fixed = e.get("c_at", {}).get(str(MAX_ATTEMPTS)), e.get("c_at", {}).get("fixed")
+    if not c2 or not fixed:
         return "—"
-    return f"{_pct(c3['score'])} ({fixed['fixed']}/{fixed['failed']} fixed)"
+    return f"{_pct(c2['score'])} ({fixed['fixed']}/{fixed['failed']} fixed)"
 
 
 def _provisional_lines(data: dict[str, Any]) -> list[str]:
@@ -972,7 +973,7 @@ def _provisional_lines(data: dict[str, Any]) -> list[str]:
 def render_markdown(data: dict[str, Any]) -> str:
     """A human-readable leaderboard for browsing results on GitHub."""
     suites = [s["id"] for s in data["suites"]]
-    header = ["#", "model", "quant", "engine", "effort", "set", "overall (95% CI)", "c@3", "status"]
+    header = ["#", "model", "quant", "engine", "effort", "set", "overall (95% CI)", "c@2", "status"]
     header += [*suites, "no answer", "out tok", "s/task"]
     private = data.get("visibility") == "private"
     lines = [
@@ -996,9 +997,9 @@ def render_markdown(data: dict[str, Any]) -> str:
             " The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare"
             " lite rows only with lite rows. **No answer** is the share of answers where the model"
             " used its whole token budget before answering (or returned nothing); they count as"
-            " failed. **c@3** is the overall score within three attempts, each retry shown what the"
-            " environment reported about the last (deploy and test errors), with the failed"
-            " answers it fixed; — until the attempts are done."
+            " failed. **c@2** is the overall score within two attempts, the second shown what the"
+            " environment reported about the first (deploy and test errors), with the failed"
+            " answers it fixed; — until the second attempts are done."
         ),
         "",
         *_provisional_lines(data),

@@ -1,7 +1,8 @@
 # Feedback study
 
-From v0.2 the leaderboard ranks by c@3: the score within three attempts, each retry shown what the
-environment reported about the one before ([c@k](methodology.md#ck-attempts-with-the-environments-feedback-v02)).
+From v0.2 the leaderboard reports c@k: the score within k attempts, each retry shown what the
+environment reported about the one before. It counted up to three attempts (c@3) when this study
+ran, and has counted two (c@2) since 24 December 2026 ([c@k](methodology.md#ck-attempts-with-the-environments-feedback-v02)).
 A third attempt is also a third chance, so a better score within three attempts could come from
 trying again rather than from the feedback. This study separates the two: on tasks each model had
 already failed, three attempts with feedback against three independent answers without it.
@@ -83,5 +84,5 @@ element only to hit the next. fflib and NPSP move little, except GLM-5.3 Flash o
   was retried, shown "does not meet all of the task's requirements" (13, 19, 36 and 5 of the
   failures fed back, in the order of the tables). c@k never retries those: it would be a guess, not
   a fix.
-- **These are not leaderboard numbers.** c@3 on the leaderboard retries the published run's failed
+- **These are not leaderboard numbers.** c@k on the leaderboard retries the published run's failed
   answers, one answer per task, on every suite whose grader reports tool output.
