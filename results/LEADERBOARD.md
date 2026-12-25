@@ -1,6 +1,6 @@
 # Forcebench v0.3.0 results
 
-Generated 2026-12-24T22:12:12+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@2** is the overall score within two attempts, the second shown what the environment reported about the first (deploy and test errors), with the failed answers it fixed; — until the second attempts are done.
+Generated 2026-12-25T00:00:58+00:00. Scores are pass@1 in percent. The overall score is the average over suites, with a 95% bootstrap confidence interval; complete entries are ranked by it (#), the full and the lite set separately. **Partial** entries have not finished every suite (a suite is finished when every task has a graded answer and no answer is pending): they have no overall score and no rank, and are listed after the complete entries, most suites complete first. Their suite scores are shown; scores of suites still in progress are marked \*. **Legacy** answers were generated with an older protocol (not streamed, with client retries, partly through a proxy); they are never merged with current answers and count as pending until they are regenerated. The **lite** set is a fixed 4-tasks-per-suite subset used for effort sweeps; compare lite rows only with lite rows. **No answer** is the share of answers where the model used its whole token budget before answering (or returned nothing); they count as failed. **c@2** is the overall score within two attempts, the second shown what the environment reported about the first (deploy and test errors), with the failed answers it fixed; — until the second attempts are done.
 
 ## Provisional ranking, full set: 8 of 17 suites (110 tasks)
 
@@ -109,11 +109,12 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | 99 | Qwen3.8 27B | AWQ-INT4 | vLLM | low | 6 (2 to 11) |
 | 100 | Nemotron 3.5 Bolt | IQ2_XXS + NVFP4 + Q8_0 mixed (NVIDIA ModelOpt) | TensorFold (Zig) | on | 6 (2 to 11) |
 | 101 | Ornith 1.5 122B | NVFP4 experts, FP8 attention (NVIDIA ModelOpt) | vLLM | on | 5 (1 to 9) |
-| 102 | Nemotron 3.5 Lightning | NVFP4 | Unknown | on | 4 (1 to 9) |
-| 103 | MiniCPM-V 4.7 35B-A3B | BF16 | vLLM | on | 4 (1 to 8) |
-| 104 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | 4 (1 to 8) |
-| 105 | MiniCPM-V 4.7 35B-A3B | INT4 W4A16 experts, BF16 dense | vLLM | on | 4 (1 to 8) |
-| 106 | Qwen3.6 35B-A3B | NVFP4 | vLLM | on | 3 (0 to 6) |
+| 102 | Qwen3.8 27B | NVFP4 mixed precision (NVIDIA ModelOpt) | vLLM | medium | 5 (1 to 8) |
+| 103 | Nemotron 3.5 Lightning | NVFP4 | Unknown | on | 4 (1 to 9) |
+| 104 | MiniCPM-V 4.7 35B-A3B | BF16 | vLLM | on | 4 (1 to 8) |
+| 105 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | 4 (1 to 8) |
+| 106 | MiniCPM-V 4.7 35B-A3B | INT4 W4A16 experts, BF16 dense | vLLM | on | 4 (1 to 8) |
+| 107 | Qwen3.6 35B-A3B | NVFP4 | vLLM | on | 3 (0 to 6) |
 
 ## All entries
 
@@ -162,7 +163,8 @@ Every entry scored on the same suites, the ones all of them have complete: Sales
 | 41 | Claude Haiku 4.5 | Unknown | Unknown | on | full | 26 (22 to 31) | 37 (40/231 fixed) | complete | 34 | 17 | 17 | 25 | 60 | 17 | 35 | 0 | 28 | 73 | 25 | 7 | 36 | 6 | 33 | 19 | 13 | 0 | 7223 | 58 |
 | 42 | Claude Haiku 4.5 | Unknown | Unknown | off | full | 18 (14 to 22) | 29 (39/267 fixed) | complete | 22 | 17 | 33 | 19 | 38 | 17 | 24 | 0 | 6 | 55 | 8 | 7 | 14 | 6 | 11 | 25 | 7 | 0 | 1491 | 12 |
 | 43 | Inkling 2 Mini | NVFP4 + MXFP8 experts (as released) | vLLM | high | full | 17 (13 to 22) | 24 (33/263 fixed) | complete | 28 | 8 | 17 | 12 | 34 | 25 | 0 | 0 | 39 | 36 | 33 | 0 | 14 | 0 | 29 | 12 | 7 | 23 | 20125 | 112 |
-| 44 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | full | 6 (3 to 8) | 8 (14/307 fixed) | complete | 3 | 8 | 0 | 0 | 13 | 8 | 0 | 0 | 0 | 0 | 8 | 7 | 14 | 0 | 11 | 25 | 0 | 30 | 21481 | 153 |
+| 44 | Qwen3.8 27B | NVFP4 mixed precision (NVIDIA ModelOpt) | vLLM | medium | full | 14 (11 to 17) | 22 (32/254 fixed) | complete | 22 | 0 | 0 | 6 | 77 | 0 | 0 | 6 | 28 | 0 | 17 | 7 | 14 | 6 | 36 | 12 | 7 | 2 | 6142 | 43 |
+| 45 | Nemotron-Labs Cascade-3 30B-A3B | NVFP4 post-training quant (NVIDIA ModelOpt) | vLLM | on | full | 6 (3 to 8) | 8 (14/307 fixed) | complete | 3 | 8 | 0 | 0 | 13 | 8 | 0 | 0 | 0 | 0 | 8 | 7 | 14 | 0 | 11 | 25 | 0 | 30 | 21481 | 153 |
 | — | DeepSeek V4 Flash Vision (exp) | FP8 + FP4 experts | vLLM | high | full | — | — | partial (8/17 suites complete) | 17\* | 25 | 27\* | 38 | - | 8 | 6 | 0\* | 58\* | 45 | 0 | 20 | 25\* | 19\* | - | 50\* | 13 | 22 | 18183 | 1057 |
 | — | DeepSeek V4 Pro | FP8 | Unknown | high | full | — | — | partial (8/17 suites complete) | 39\* | 50 | 45\* | 81 | - | 33 | 35 | 0\* | 58\* | 73 | 42 | 13 | 58\* | 25\* | - | 80\* | 60 | 8 | 13290 | 189 |
 | — | DeepSeek V4.1 Flash 1017 | Native FP8, FP4 experts | SGLang | high | full | — | — | partial (8/17 suites complete) | 56\* | 67 | 73\* | 81 | - | 42 | 35 | 20\* | 50\* | 91 | 33 | 33 | 50\* | 19\* | - | 70\* | 73 | 4 | 10691 | 735 |
